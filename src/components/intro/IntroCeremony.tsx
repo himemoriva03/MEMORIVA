@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import {
   COUNTDOWN_START,
+  isIntroCompletedWithProfile,
   nextCountdownValue,
   shouldRunIntroCeremony,
   type AuthCardMode,
@@ -14,6 +15,8 @@ import { GiftBurstOverlay } from './GiftBurstOverlay';
 import {
   INTRO_DONE_STORAGE_KEY,
   ORDER_DRAFT_STORAGE_KEY,
+  PROFILE_STORAGE_KEY,
+  parseStoredProfile,
   type VisitorProfile,
 } from '../../profileRules';
 
@@ -26,7 +29,10 @@ const ORDER_DRAFT_KEY = ORDER_DRAFT_STORAGE_KEY;
 
 function readIntroCompleted(): boolean {
   try {
-    return window.localStorage.getItem(INTRO_DONE_KEY) === '1';
+    const doneFlag = window.localStorage.getItem(INTRO_DONE_KEY);
+    const hasProfile =
+      parseStoredProfile(window.localStorage.getItem(PROFILE_STORAGE_KEY)) !== null;
+    return isIntroCompletedWithProfile(doneFlag, hasProfile);
   } catch {
     return false;
   }

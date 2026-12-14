@@ -8,9 +8,8 @@ import {
 } from '../../introRules';
 import { signInVisitor, signUpVisitor } from '../../lib/supabaseClient';
 
-const PAPER_TEXTURE_URL = '/src/assets/images/memoriva_paper_texture_1797263908479.jpg';
-const PAPER_FALLBACK_GRAIN =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.72 0 0 0 0 0.62 0 0 0 0 0.54 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='240' height='240' fill='%23f8f0e6'/%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E";
+const PAPER_GRAIN_TEXTURE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.72 0 0 0 0 0.62 0 0 0 0 0.54 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' fill='%23f8f0e6'/%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E";
 
 interface GiftBoxAuthStageProps {
   phase: 'box' | 'countdown';
@@ -327,9 +326,9 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
             className="relative z-20 overflow-hidden rounded-[6px] border border-[#d6c2ae] px-5 py-6 sm:px-7 sm:py-7"
             style={{
               backgroundColor: '#f8f0e6',
-              backgroundImage: `linear-gradient(rgba(255, 250, 244, 0.62), rgba(249, 240, 230, 0.7)), url("${PAPER_TEXTURE_URL}"), url("${PAPER_FALLBACK_GRAIN}")`,
-              backgroundSize: '100% 100%, 118%, 240px 240px',
-              backgroundPosition: 'center, center, top left',
+              backgroundImage: `linear-gradient(155deg, rgba(255, 252, 247, 0.72), rgba(246, 236, 224, 0.76)), url("${PAPER_GRAIN_TEXTURE}")`,
+              backgroundSize: '100% 100%, 240px 240px',
+              backgroundPosition: 'center, top left',
               boxShadow:
                 '0 14px 30px rgba(28, 7, 13, 0.36), 0 1px 0 rgba(255, 255, 255, 0.75) inset',
             }}

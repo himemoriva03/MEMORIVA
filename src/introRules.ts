@@ -115,6 +115,13 @@ export function shouldRunIntroCeremony(options: {
   return true;
 }
 
+export function isIntroCompletedWithProfile(
+  introDoneFlag: string | null,
+  hasValidProfile: boolean
+): boolean {
+  return introDoneFlag === '1' && hasValidProfile;
+}
+
 export function nextCountdownValue(current: number): { next: number; finished: boolean } {
   if (current <= 0) return { next: 0, finished: true };
   const next = current - 1;

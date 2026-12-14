@@ -4,6 +4,7 @@ import {
   COUNTDOWN_START,
   createBurstGifts,
   generateLoveBubbles,
+  isIntroCompletedWithProfile,
   nextCountdownValue,
   shouldRunIntroCeremony,
   validateSignInForm,
@@ -63,6 +64,12 @@ test('shouldRunIntroCeremony runs for first-time visitors and respects autostart
     shouldRunIntroCeremony({ search: '?replayIntro=1', hasCompletedBefore: true, isAuthenticated: true }),
     true
   );
+});
+
+test('isIntroCompletedWithProfile requires both done flag and a valid stored profile', () => {
+  assert.equal(isIntroCompletedWithProfile('1', false), false);
+  assert.equal(isIntroCompletedWithProfile(null, true), false);
+  assert.equal(isIntroCompletedWithProfile('1', true), true);
 });
 
 test('nextCountdownValue counts down cleanly from 5 to 0', () => {

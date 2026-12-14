@@ -1,7 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { COUNTDOWN_START, validateSignUpForm } from '../../introRules';
-import { signUpVisitor } from '../../lib/supabaseClient';
+import {
+  COUNTDOWN_START,
+  validateSignInForm,
+  validateSignUpForm,
+  type AuthCardMode,
+} from '../../introRules';
+import { signInVisitor, signUpVisitor } from '../../lib/supabaseClient';
 
 const PAPER_TEXTURE_URL = '/src/assets/images/memoriva_paper_texture_1797263908479.jpg';
 const PAPER_FALLBACK_GRAIN =
@@ -9,17 +14,22 @@ const PAPER_FALLBACK_GRAIN =
 
 interface GiftBoxAuthStageProps {
   phase: 'box' | 'countdown';
+  initialAuthMode?: AuthCardMode;
+  noticeMessage?: string;
   countdownValue: number;
   visitorName: string;
-  onSignUpSuccess: (name: string, email: string) => void;
+  onAuthSuccess: (name: string, email: string, mode: 'supabase' | 'local-fallback') => void;
 }
 
 export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
   phase,
+  initialAuthMode = 'signup',
+  noticeMessage = '',
   countdownValue,
   visitorName,
-  onSignUpSuccess,
+  onAuthSuccess,
 }) => {
+  const [authMode, setAuthMode] = useState<AuthCardMode>(initialAuthMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,11 +49,52 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    setAuthMode(initialAuthMode);
+    setErrors({});
+  }, [initialAuthMode]);
+
+  const switchAuthMode = (nextMode: AuthCardMode) => {
+    if (submitting || nextMode === authMode) return;
+    setAuthMode(nextMode);
+    setErrors({});
+  };
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting || phase !== 'box') return;
 
-    const validation = validateSignUpForm({ name, email, password });
+    if (authMode === 'signup') {
+      const validation = validateSignUpForm({ name, email, password });
+      if (!validation.valid) {
+        setErrors(validation.errors);
+        return;
+      }
+
+      setErrors({});
+      setSubmitting(true);
+
+      const result = await signUpVisitor(
+        validation.sanitized.name,
+        validation.sanitized.email,
+        password
+      );
+
+      if (!mountedRef.current) return;
+      setSubmitting(false);
+
+      if (!result.ok) {
+        setErrors({
+          form: result.errorMessage || 'Could not complete sign-up. Please try again.',
+        });
+        return;
+      }
+
+      onAuthSuccess(result.name, result.email, result.mode);
+      return;
+    }
+
+    const validation = validateSignInForm({ email, password });
     if (!validation.valid) {
       setErrors(validation.errors);
       return;
@@ -52,21 +103,19 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
     setErrors({});
     setSubmitting(true);
 
-    const result = await signUpVisitor(
-      validation.sanitized.name,
-      validation.sanitized.email,
-      password
-    );
+    const result = await signInVisitor(validation.sanitized.email, password);
 
     if (!mountedRef.current) return;
     setSubmitting(false);
 
     if (!result.ok) {
-      setErrors({ form: result.errorMessage || 'Could not complete sign-up. Please try again.' });
+      setErrors({
+        form: result.errorMessage || 'Could not sign in. Please check your details.',
+      });
       return;
     }
 
-    onSignUpSuccess(result.name, result.email);
+    onAuthSuccess(result.name, result.email, result.mode);
   };
 
   // Escalating box anticipation shake as countdown approaches 0
@@ -294,13 +343,13 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
             <AnimatePresence mode="wait">
               {phase === 'box' ? (
                 <motion.div
-                  key="signup-view"
+                  key="auth-view"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12, scale: 0.98 }}
                   transition={{ duration: 0.35 }}
                 >
-                  <div className="mb-5 text-center">
+                  <div className="mb-4 text-center">
                     <p
                       className="text-[11px] font-medium tracking-[0.22em] uppercase"
                       style={{ fontFamily: "'Jost', system-ui, sans-serif", color: '#6f5a58' }}
@@ -314,7 +363,7 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
                         color: '#2a1218',
                       }}
                     >
-                      Open your gift box
+                      {authMode === 'signup' ? 'Open your gift box' : 'Welcome back'}
                     </h2>
                     <p
                       className="mt-1 text-sm italic"
@@ -324,9 +373,59 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
                         fontSize: '1.08rem',
                       }}
                     >
-                      Sign up on this card to begin your surprise.
+                      {authMode === 'signup'
+                        ? 'Sign up on this card to begin your surprise.'
+                        : 'Sign in on this card to unwrap your gift box.'}
                     </p>
                   </div>
+
+                  {/* Clean Sign Up / Sign In switcher on the paper card */}
+                  <div
+                    role="tablist"
+                    aria-label="Choose sign up or sign in"
+                    className="mb-4 grid grid-cols-2 rounded-[40px] border border-[#cdb6a3] bg-[#fffaf5]/75 p-1"
+                    style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={authMode === 'signup'}
+                      data-testid="auth-tab-signup"
+                      onClick={() => switchAuthMode('signup')}
+                      className={`cursor-pointer rounded-[40px] px-3 py-1.5 text-xs font-medium tracking-[0.04em] transition-colors ${
+                        authMode === 'signup'
+                          ? 'bg-[#5a1222] text-[#fbefe6]'
+                          : 'text-[#5a1222] hover:bg-[#5a1222]/8'
+                      }`}
+                    >
+                      Sign up
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={authMode === 'signin'}
+                      data-testid="auth-tab-signin"
+                      onClick={() => switchAuthMode('signin')}
+                      className={`cursor-pointer rounded-[40px] px-3 py-1.5 text-xs font-medium tracking-[0.04em] transition-colors ${
+                        authMode === 'signin'
+                          ? 'bg-[#5a1222] text-[#fbefe6]'
+                          : 'text-[#5a1222] hover:bg-[#5a1222]/8'
+                      }`}
+                    >
+                      Sign in
+                    </button>
+                  </div>
+
+                  {noticeMessage && !errors.form && (
+                    <div
+                      role="status"
+                      data-testid="auth-card-notice"
+                      className="mb-3.5 rounded-[6px] border border-[#cdb6a3] bg-[#fffaf5]/85 px-3.5 py-2 text-center text-xs text-[#5a1222]"
+                      style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
+                    >
+                      {noticeMessage}
+                    </div>
+                  )}
 
                   {errors.form && (
                     <div
@@ -339,38 +438,40 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
                   )}
 
                   <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
-                    <div>
-                      <label
-                        htmlFor="intro-name"
-                        className="mb-1 block text-xs font-medium tracking-[0.06em] uppercase"
-                        style={{ fontFamily: "'Jost', system-ui, sans-serif", color: '#2a1218' }}
-                      >
-                        Name
-                      </label>
-                      <input
-                        id="intro-name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        value={name}
-                        onChange={(e) => {
-                          setName(e.target.value);
-                          if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-                        }}
-                        placeholder="Your name"
-                        className="w-full rounded-[6px] border border-[#cdb6a3] bg-[#fffcf8]/92 px-3.5 py-2.5 text-[15px] text-[#2a1218] placeholder-[#8c7773] transition-colors focus:border-[#5a1222] focus:outline-none"
-                        style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
-                      />
-                      {errors.name && (
-                        <p
-                          className="mt-1 text-xs text-[#7c192f]"
-                          style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
+                    {authMode === 'signup' && (
+                      <div>
+                        <label
+                          htmlFor="intro-name"
+                          className="mb-1 block text-xs font-medium tracking-[0.06em] uppercase"
+                          style={{ fontFamily: "'Jost', system-ui, sans-serif", color: '#2a1218' }}
                         >
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
+                          Name
+                        </label>
+                        <input
+                          id="intro-name"
+                          name="name"
+                          type="text"
+                          autoComplete="name"
+                          required
+                          value={name}
+                          onChange={(e) => {
+                            setName(e.target.value);
+                            if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                          }}
+                          placeholder="Your name"
+                          className="w-full rounded-[6px] border border-[#cdb6a3] bg-[#fffcf8]/92 px-3.5 py-2.5 text-[15px] text-[#2a1218] placeholder-[#8c7773] transition-colors focus:border-[#5a1222] focus:outline-none"
+                          style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
+                        />
+                        {errors.name && (
+                          <p
+                            className="mt-1 text-xs text-[#7c192f]"
+                            style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
+                          >
+                            {errors.name}
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     <div>
                       <label
@@ -417,7 +518,7 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
                         id="intro-password"
                         name="password"
                         type="password"
-                        autoComplete="new-password"
+                        autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'}
                         required
                         value={password}
                         onChange={(e) => {
@@ -426,7 +527,9 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
                             setErrors((prev) => ({ ...prev, password: undefined }));
                           }
                         }}
-                        placeholder="At least 6 characters"
+                        placeholder={
+                          authMode === 'signup' ? 'At least 6 characters' : 'Your password'
+                        }
                         className="w-full rounded-[6px] border border-[#cdb6a3] bg-[#fffcf8]/92 px-3.5 py-2.5 text-[15px] text-[#2a1218] placeholder-[#8c7773] transition-colors focus:border-[#5a1222] focus:outline-none"
                         style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
                       />
@@ -446,7 +549,11 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
                       className="mt-2 w-full cursor-pointer rounded-[40px] bg-[#5a1222] px-6 py-3 text-[15px] font-medium tracking-[0.02em] text-[#fbefe6] shadow-[0_8px_20px_rgba(90,18,34,0.22)] transition-transform duration-150 hover:bg-[#490d1b] active:scale-[0.98] disabled:cursor-wait disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5a1222]"
                       style={{ fontFamily: "'Jost', system-ui, sans-serif" }}
                     >
-                      {submitting ? 'Preparing your gift box…' : 'Sign up & unwrap'}
+                      {submitting
+                        ? 'Preparing your gift box…'
+                        : authMode === 'signup'
+                          ? 'Sign up & unwrap'
+                          : 'Sign in & unwrap'}
                     </button>
                   </form>
                 </motion.div>

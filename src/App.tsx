@@ -109,14 +109,18 @@ export default function App() {
   const handleSignOut = useCallback(() => {
     clearProfileStorage();
     setProfile(null);
+    window.dispatchEvent(
+      new CustomEvent('memoriva:open-box-auth', {
+        detail: {
+          mode: 'signin',
+          notice: 'You have signed out. Sign in or sign up to open your gift box.',
+        },
+      })
+    );
   }, []);
 
   const handleReplayWelcome = useCallback(() => {
     window.dispatchEvent(new CustomEvent('memoriva:replay-intro'));
-  }, []);
-
-  const handleOpenGiftBoxSignUp = useCallback(() => {
-    window.dispatchEvent(new CustomEvent('memoriva:open-box-signup'));
   }, []);
 
   return (
@@ -127,7 +131,6 @@ export default function App() {
         onProfileUpdate={handleProfileUpdate}
         onSignOut={handleSignOut}
         onReplayWelcome={handleReplayWelcome}
-        onOpenGiftBoxSignUp={handleOpenGiftBoxSignUp}
       />
     </>
   );

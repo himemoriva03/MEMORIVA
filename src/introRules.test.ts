@@ -6,6 +6,7 @@ import {
   generateLoveBubbles,
   nextCountdownValue,
   shouldRunIntroCeremony,
+  validateSignInForm,
   validateSignUpForm,
 } from './introRules';
 
@@ -27,6 +28,18 @@ test('validateSignUpForm accepts valid input and normalizes name and email', () 
   assert.deepEqual(res.errors, {});
   assert.equal(res.sanitized.name, 'Aarav Sen');
   assert.equal(res.sanitized.email, 'aarav.sen@example.com');
+});
+
+test('validateSignInForm validates email and password cleanly', () => {
+  const invalid = validateSignInForm({ email: 'bad-email', password: '123' });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.email);
+  assert.ok(invalid.errors.password);
+
+  const valid = validateSignInForm({ email: '  Meera@Example.com ', password: 'secretPassword' });
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.errors, {});
+  assert.equal(valid.sanitized.email, 'meera@example.com');
 });
 
 test('shouldRunIntroCeremony runs for first-time visitors and respects autostart & replayIntro', () => {

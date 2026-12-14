@@ -4,9 +4,10 @@ import {
   COUNTDOWN_START,
   nextCountdownValue,
   shouldRunIntroCeremony,
+  type AuthCardMode,
   type IntroPhase,
 } from '../../introRules';
-import { getActiveSupabaseUser, isSupabaseConfigured } from '../../lib/supabaseClient';
+import { getActiveSupabaseUser } from '../../lib/supabaseClient';
 import { LoveBubblesStage } from './LoveBubblesStage';
 import { GiftBoxAuthStage } from './GiftBoxAuthStage';
 import { GiftBurstOverlay } from './GiftBurstOverlay';
@@ -73,6 +74,8 @@ export const IntroCeremony: React.FC<IntroCeremonyProps> = ({ onProfileCreated }
 
   const [countdownValue, setCountdownValue] = useState<number>(COUNTDOWN_START);
   const [visitorName, setVisitorName] = useState<string>('');
+  const [authCardMode, setAuthCardMode] = useState<AuthCardMode>('signup');
+  const [authNotice, setAuthNotice] = useState<string>('');
   const visitorEmailRef = useRef<string>('');
 
   // Check active Supabase session on mount; skip intro if returning signed-in visitor (unless replayIntro=1)
@@ -100,25 +103,30 @@ export const IntroCeremony: React.FC<IntroCeremonyProps> = ({ onProfileCreated }
     };
   }, []);
 
-  // Listen for footer "Replay welcome" and profile "Sign up on the gift box" triggers
+  // Listen for footer "Replay welcome" and Profile "Sign out" -> open gift box auth card
   useEffect(() => {
     const handleReplay = () => {
       setVisitorName('');
       visitorEmailRef.current = '';
+      setAuthCardMode('signup');
+      setAuthNotice('');
       setCountdownValue(COUNTDOWN_START);
       setPhase('bubbles');
     };
-    const handleOpenBoxSignUp = () => {
+    const handleOpenBoxAuth = (event: Event) => {
+      const custom = event as CustomEvent<{ mode?: AuthCardMode; notice?: string }>;
       setVisitorName('');
       visitorEmailRef.current = '';
+      setAuthCardMode(custom.detail?.mode || 'signin');
+      setAuthNotice(custom.detail?.notice || '');
       setCountdownValue(COUNTDOWN_START);
       setPhase('box');
     };
     window.addEventListener('memoriva:replay-intro', handleReplay);
-    window.addEventListener('memoriva:open-box-signup', handleOpenBoxSignUp);
+    window.addEventListener('memoriva:open-box-auth', handleOpenBoxAuth);
     return () => {
       window.removeEventListener('memoriva:replay-intro', handleReplay);
-      window.removeEventListener('memoriva:open-box-signup', handleOpenBoxSignUp);
+      window.removeEventListener('memoriva:open-box-auth', handleOpenBoxAuth);
     };
   }, []);
 
@@ -168,14 +176,15 @@ export const IntroCeremony: React.FC<IntroCeremonyProps> = ({ onProfileCreated }
     setPhase((prev) => (prev === 'bubbles' ? 'box' : prev));
   }, []);
 
-  const handleSignUpSuccess = useCallback(
-    (name: string, email: string) => {
+  const handleAuthSuccess = useCallback(
+    (name: string, email: string, mode: 'supabase' | 'local-fallback') => {
       setVisitorName(name);
       visitorEmailRef.current = email;
+      setAuthNotice('');
       onProfileCreated?.({
         name,
         email,
-        mode: isSupabaseConfigured ? 'supabase' : 'local-fallback',
+        mode,
         joinedAt: new Date().toISOString(),
       });
       setCountdownValue(COUNTDOWN_START);
@@ -208,9 +217,11 @@ export const IntroCeremony: React.FC<IntroCeremonyProps> = ({ onProfileCreated }
           <GiftBoxAuthStage
             key="box-stage"
             phase={phase}
+            initialAuthMode={authCardMode}
+            noticeMessage={authNotice}
             countdownValue={countdownValue}
             visitorName={visitorName}
-            onSignUpSuccess={handleSignUpSuccess}
+            onAuthSuccess={handleAuthSuccess}
           />
         )}
 

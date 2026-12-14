@@ -63,6 +63,46 @@ export function validateSignUpForm(input: SignUpInput): SignUpValidationResult {
   };
 }
 
+export type AuthCardMode = 'signup' | 'signin';
+
+export interface SignInInput {
+  email: string;
+  password: string;
+}
+
+export interface SignInValidationResult {
+  valid: boolean;
+  errors: {
+    email?: string;
+    password?: string;
+  };
+  sanitized: {
+    email: string;
+  };
+}
+
+export function validateSignInForm(input: SignInInput): SignInValidationResult {
+  const email = (input.email || '').trim().toLowerCase().slice(0, USER_SCHEMA_LIMITS.emailMax);
+  const password = input.password || '';
+  const errors: SignInValidationResult['errors'] = {};
+
+  if (email.length < USER_SCHEMA_LIMITS.emailMin || !EMAIL_RE.test(email)) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  if (password.length < USER_SCHEMA_LIMITS.passwordMin) {
+    errors.password = 'Password must be at least 6 characters.';
+  } else if (password.length > USER_SCHEMA_LIMITS.passwordMax) {
+    errors.password = 'Password is too long.';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+    sanitized: { email },
+  };
+}
+
 export function shouldRunIntroCeremony(options: {
   search: string;
   hasCompletedBefore: boolean;

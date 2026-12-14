@@ -173,3 +173,143 @@ export async function signUpVisitor(
     };
   }
 }
+
+export interface ActiveProfileRecord {
+  id: string;
+  name: string;
+  email: string;
+  joinedAt: string;
+  mode: 'supabase';
+}
+
+export async function getActiveVisitorProfile(): Promise<ActiveProfileRecord | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    const user = data.session?.user;
+    if (!user) return null;
+
+    let resolvedName = String(user.user_metadata?.full_name || '').trim();
+    let resolvedEmail = (user.email || '').trim().toLowerCase();
+    let joinedAt = user.created_at || new Date().toISOString();
+
+    try {
+      const { data: row } = await supabase
+        .from('profiles')
+        .select('name, email, created_at')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (row) {
+        if (typeof row.name === 'string' && row.name.trim()) resolvedName = row.name.trim();
+        if (typeof row.email === 'string' && row.email.trim()) {
+          resolvedEmail = row.email.trim().toLowerCase();
+        }
+        if (typeof row.created_at === 'string' && row.created_at) joinedAt = row.created_at;
+      }
+    } catch {
+      // Fall back to Supabase auth metadata if profiles table is not created yet
+    }
+
+    if (!resolvedName) {
+      resolvedName = resolvedEmail ? resolvedEmail.split('@')[0] : 'Friend';
+    }
+
+    return {
+      id: user.id,
+      name: resolvedName.slice(0, USER_SCHEMA_LIMITS.nameMax),
+      email: resolvedEmail.slice(0, USER_SCHEMA_LIMITS.emailMax),
+      joinedAt,
+      mode: 'supabase',
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function signInVisitor(
+  email: string,
+  password: string
+): Promise<SignUpAccountResult> {
+  const safeEmail = email.trim().toLowerCase().slice(0, USER_SCHEMA_LIMITS.emailMax);
+  const fallbackName = safeEmail.split('@')[0] || 'Friend';
+
+  if (!supabase) {
+    return {
+      ok: true,
+      mode: 'local-fallback',
+      name: fallbackName,
+      email: safeEmail,
+    };
+  }
+
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: safeEmail,
+      password,
+    });
+
+    if (error || !data.user) {
+      return {
+        ok: false,
+        mode: 'supabase',
+        name: fallbackName,
+        email: safeEmail,
+        errorMessage: 'Incorrect email or password. Please try again.',
+      };
+    }
+
+    const active = await getActiveVisitorProfile();
+    return {
+      ok: true,
+      mode: 'supabase',
+      name: active?.name || String(data.user.user_metadata?.full_name || '').trim() || fallbackName,
+      email: active?.email || safeEmail,
+    };
+  } catch {
+    return {
+      ok: false,
+      mode: 'supabase',
+      name: fallbackName,
+      email: safeEmail,
+      errorMessage: 'Could not sign in right now. Please try again.',
+    };
+  }
+}
+
+export async function updateVisitorProfileName(
+  name: string
+): Promise<{ ok: boolean; name: string; errorMessage?: string }> {
+  const safeName = name.trim().slice(0, USER_SCHEMA_LIMITS.nameMax);
+  if (!safeName) {
+    return { ok: false, name: '', errorMessage: 'Please enter your name.' };
+  }
+
+  if (!supabase) {
+    return { ok: true, name: safeName };
+  }
+
+  try {
+    const { data } = await supabase.auth.getSession();
+    const user = data.session?.user;
+    if (!user) {
+      return { ok: true, name: safeName };
+    }
+
+    await supabase.auth.updateUser({ data: { full_name: safeName } });
+    await upsertProfile(user, safeName, (user.email || '').trim().toLowerCase());
+    return { ok: true, name: safeName };
+  } catch {
+    return { ok: true, name: safeName };
+  }
+}
+
+export async function signOutVisitor(): Promise<{ ok: boolean }> {
+  if (!supabase) return { ok: true };
+  try {
+    await supabase.auth.signOut();
+  } catch {
+    // Always allow client sign-out to finish cleanly
+  }
+  return { ok: true };
+}

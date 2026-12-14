@@ -6,13 +6,22 @@ import {
   shouldRunIntroCeremony,
   type IntroPhase,
 } from '../../introRules';
-import { getActiveSupabaseUser } from '../../lib/supabaseClient';
+import { getActiveSupabaseUser, isSupabaseConfigured } from '../../lib/supabaseClient';
 import { LoveBubblesStage } from './LoveBubblesStage';
 import { GiftBoxAuthStage } from './GiftBoxAuthStage';
 import { GiftBurstOverlay } from './GiftBurstOverlay';
+import {
+  INTRO_DONE_STORAGE_KEY,
+  ORDER_DRAFT_STORAGE_KEY,
+  type VisitorProfile,
+} from '../../profileRules';
 
-const INTRO_DONE_KEY = 'memoriva_intro_done_v1';
-const ORDER_DRAFT_KEY = 'memoriva_order_draft_v1';
+interface IntroCeremonyProps {
+  onProfileCreated?: (profile: VisitorProfile) => void;
+}
+
+const INTRO_DONE_KEY = INTRO_DONE_STORAGE_KEY;
+const ORDER_DRAFT_KEY = ORDER_DRAFT_STORAGE_KEY;
 
 function readIntroCompleted(): boolean {
   try {
@@ -51,7 +60,7 @@ function markIntroCompleted(name: string, email: string): void {
   }
 }
 
-export const IntroCeremony: React.FC = () => {
+export const IntroCeremony: React.FC<IntroCeremonyProps> = ({ onProfileCreated }) => {
   const [phase, setPhase] = useState<IntroPhase>(() => {
     if (typeof window === 'undefined') return 'done';
     const shouldRun = shouldRunIntroCeremony({
@@ -91,7 +100,7 @@ export const IntroCeremony: React.FC = () => {
     };
   }, []);
 
-  // Listen for footer "Replay welcome" trigger
+  // Listen for footer "Replay welcome" and profile "Sign up on the gift box" triggers
   useEffect(() => {
     const handleReplay = () => {
       setVisitorName('');
@@ -99,8 +108,18 @@ export const IntroCeremony: React.FC = () => {
       setCountdownValue(COUNTDOWN_START);
       setPhase('bubbles');
     };
+    const handleOpenBoxSignUp = () => {
+      setVisitorName('');
+      visitorEmailRef.current = '';
+      setCountdownValue(COUNTDOWN_START);
+      setPhase('box');
+    };
     window.addEventListener('memoriva:replay-intro', handleReplay);
-    return () => window.removeEventListener('memoriva:replay-intro', handleReplay);
+    window.addEventListener('memoriva:open-box-signup', handleOpenBoxSignUp);
+    return () => {
+      window.removeEventListener('memoriva:replay-intro', handleReplay);
+      window.removeEventListener('memoriva:open-box-signup', handleOpenBoxSignUp);
+    };
   }, []);
 
   // Lock page scroll while overlay ceremony is active
@@ -149,12 +168,21 @@ export const IntroCeremony: React.FC = () => {
     setPhase((prev) => (prev === 'bubbles' ? 'box' : prev));
   }, []);
 
-  const handleSignUpSuccess = useCallback((name: string, email: string) => {
-    setVisitorName(name);
-    visitorEmailRef.current = email;
-    setCountdownValue(COUNTDOWN_START);
-    setPhase('countdown');
-  }, []);
+  const handleSignUpSuccess = useCallback(
+    (name: string, email: string) => {
+      setVisitorName(name);
+      visitorEmailRef.current = email;
+      onProfileCreated?.({
+        name,
+        email,
+        mode: isSupabaseConfigured ? 'supabase' : 'local-fallback',
+        joinedAt: new Date().toISOString(),
+      });
+      setCountdownValue(COUNTDOWN_START);
+      setPhase('countdown');
+    },
+    [onProfileCreated]
+  );
 
   if (phase === 'done' || phase === 'idle') {
     return null;

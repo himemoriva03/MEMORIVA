@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { COUNTDOWN_START, validateSignUpForm } from '../../introRules';
-import { signUpVisitor } from '../../supabase';
+import { signUpVisitor } from '../../lib/supabaseClient';
 import paperTextureUrl from '../../assets/images/memoriva_paper_texture_1797263908479.jpg';
 
 interface GiftBoxAuthStageProps {

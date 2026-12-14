@@ -6,7 +6,7 @@ import {
   shouldRunIntroCeremony,
   type IntroPhase,
 } from '../../introRules';
-import { getActiveSupabaseUser } from '../../supabase';
+import { getActiveSupabaseUser } from '../../lib/supabaseClient';
 import { LoveBubblesStage } from './LoveBubblesStage';
 import { GiftBoxAuthStage } from './GiftBoxAuthStage';
 import { GiftBurstOverlay } from './GiftBurstOverlay';

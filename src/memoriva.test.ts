@@ -1,0 +1,180 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const htmlPath = path.resolve(process.cwd(), 'index.html');
+const html = fs.readFileSync(htmlPath, 'utf8');
+
+function stripNonVisible(markup: string): string {
+  return markup
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+test('HTML is self-contained, under 150 KB, and only loads Google Fonts externally', () => {
+  const bytes = Buffer.byteLength(html, 'utf8');
+  assert.ok(bytes < 150 * 1024, `Expected HTML < 150 KB, got ${bytes} bytes`);
+
+  const externalHrefOrSrc = Array.from(
+    html.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)["']/gi),
+    (m) => m[1]
+  );
+
+  for (const url of externalHrefOrSrc) {
+    const isAllowed =
+      url.startsWith('https://fonts.googleapis.com') ||
+      url.startsWith('https://fonts.gstatic.com') ||
+      url === 'https://www.instagram.com/memoriva03';
+    assert.ok(isAllowed, `Unexpected external resource or link: ${url}`);
+  }
+});
+
+test('Phone number never appears verbatim in HTML or JSON-LD', () => {
+  assert.equal(html.includes('919836385696'), false, 'Full WhatsApp number must not appear verbatim');
+  assert.equal(html.includes('9836385696'), false, '10-digit WhatsApp number must not appear verbatim');
+  assert.equal(html.includes('98363 85696'), false, 'Formatted WhatsApp number must not appear');
+});
+
+test('Exact required brand copy, curly typography, and zero exclamation marks in visible text', () => {
+  const visible = stripNonVisible(html);
+  assert.equal(visible.includes('!'), false, 'Visible copy must contain no exclamation marks');
+
+  const exactLines = [
+    'MEMORIVA',
+    'PERSONALISED GIFTS &amp; EMOTIONAL MEMORIES',
+    'We don’t sell gifts. We sell memories and feelings.',
+    'We turn feelings into forever memories.',
+    '“Beautiful memories, made under your budget.”',
+    '“We don’t sell gifts, we sell feelings.”',
+    'Don’t waste your time. Just place your order.',
+    'For birthdays, anniversaries, proposals and date nights.',
+    'Each step up adds more photos, more words and more surprises.',
+    'You’ll hear from us on WhatsApp to confirm before anything is made.',
+    '₹199',
+    '₹299',
+    '₹499'
+  ];
+
+  for (const phrase of exactLines) {
+    assert.ok(html.includes(phrase), `Missing exact required phrase: ${phrase}`);
+  }
+
+  // No straight apostrophe inside visible prose
+  assert.equal(
+    /[A-Za-z]'[A-Za-z]/.test(visible),
+    false,
+    'Visible text should use real curly apostrophes (’)'
+  );
+});
+
+test('All required CSS design tokens are defined for light, dark, and fixed boxes', () => {
+  const requiredTokens = [
+    '#f6ede4',
+    '#fffaf5',
+    '#2a1218',
+    '#6f5a58',
+    '#5a1222',
+    '#d9c3b3',
+    '#fbefe6',
+    '#1c1215',
+    '#261a1e',
+    '#f3e6dc',
+    '#bfa9a3',
+    '#e7a9b4',
+    '#4a3339',
+    '#f7f2eb',
+    '#17110f',
+    '#1d1a1b',
+    '#3b3436',
+    '#6a1426',
+    '#8c2038',
+    'Cormorant Garamond',
+    'Jost',
+    'prefers-color-scheme: dark',
+    'prefers-reduced-motion: no-preference',
+    'env(safe-area-inset-bottom'
+  ];
+
+  for (const token of requiredTokens) {
+    assert.ok(html.includes(token), `Missing required CSS token or media query: ${token}`);
+  }
+});
+
+test('SEO title (<60 chars), meta description (<155 chars), OG, Twitter, and valid JSON-LD', () => {
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+  assert.ok(titleMatch, 'Missing <title>');
+  const titleText = titleMatch[1].replace(/&amp;/g, '&').trim();
+  assert.ok(titleText.length > 0 && titleText.length < 60, `Title length ${titleText.length} must be < 60`);
+
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  assert.ok(descMatch, 'Missing meta description');
+  assert.ok(
+    descMatch[1].length > 50 && descMatch[1].length < 155,
+    `Description length ${descMatch[1].length} must be < 155`
+  );
+
+  const ldMatch = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+  assert.ok(ldMatch, 'Missing JSON-LD script');
+  const parsed = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(parsed['@graph']), 'JSON-LD should contain @graph');
+  const products = parsed['@graph'].filter((item: { '@type': string }) => item['@type'] === 'Product');
+  assert.equal(products.length, 3, 'JSON-LD must list exactly 3 products');
+  const prices = products.map((p: { offers: { price: string; priceCurrency: string } }) => `${p.offers.priceCurrency}:${p.offers.price}`);
+  assert.deepEqual(prices, ['INR:199', 'INR:299', 'INR:499']);
+  assert.equal(JSON.stringify(parsed).includes('98363'), false, 'JSON-LD must not include phone number');
+});
+
+test('Zero prohibited hype badges or fabricated claims', () => {
+  const lower = stripNonVisible(html).toLowerCase();
+  const forbidden = ['best seller', 'most loved', 'only 3 left', 'as seen on', '5.0 stars', '1000+ orders'];
+  for (const term of forbidden) {
+    assert.equal(lower.includes(term), false, `Found forbidden hype/fabricated term: ${term}`);
+  }
+});
+
+test('Production ready: zero unresolved placeholders, valid local image assets, favicon and theme-color', () => {
+  const visible = stripNonVisible(html);
+  assert.equal(/\[[^\]]*(?:Add|Customer|ADD_OPEN_GRAPH)[^\]]*\]/i.test(html), false, 'No unresolved placeholder brackets may remain');
+  assert.equal(/Add a photo of the/i.test(visible), false, 'No empty photo slot text may remain');
+  assert.ok(html.includes('rel="icon"'), 'Favicon must be defined');
+  assert.ok(html.includes('name="theme-color"'), 'Theme color meta must be defined');
+
+  const assetPaths = Array.from(
+    html.matchAll(/\/src\/assets\/images\/[a-zA-Z0-9_.-]+\.(?:jpg|jpeg|png|webp)/g),
+    (m) => m[0]
+  );
+  assert.ok(assetPaths.length >= 4, 'Expected generated studio box and OG image assets');
+  for (const rel of assetPaths) {
+    const abs = path.resolve(process.cwd(), rel.replace(/^\//, ''));
+    assert.ok(fs.existsSync(abs), `Referenced asset missing on disk: ${rel}`);
+  }
+});
+
+test('Dedicated personalised box pages exist for Classic, Premium, and Luxury', () => {
+  const requiredMarkers = [
+    'id="storefront-view"',
+    'id="box-page-view"',
+    'href="#box/classic"',
+    'href="#box/premium"',
+    'href="#box/luxury"',
+    'data-tier-fields="Classic"',
+    'data-tier-fields="Premium"',
+    'data-tier-fields="Luxury"',
+    'class="bp-preview-card"',
+    'id="bp-preview-title"',
+    'id="bp-form"',
+    'id="bp-summary"',
+    'value="Keychain"',
+    'value="Bracelet"',
+    'openBoxPage('
+  ];
+  for (const marker of requiredMarkers) {
+    assert.ok(html.includes(marker), `Missing dedicated box page marker: ${marker}`);
+  }
+});
+

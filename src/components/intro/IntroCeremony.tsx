@@ -1,0 +1,195 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence } from 'motion/react';
+import {
+  COUNTDOWN_START,
+  nextCountdownValue,
+  shouldRunIntroCeremony,
+  type IntroPhase,
+} from '../../introRules';
+import { getActiveSupabaseUser } from '../../supabase';
+import { LoveBubblesStage } from './LoveBubblesStage';
+import { GiftBoxAuthStage } from './GiftBoxAuthStage';
+import { GiftBurstOverlay } from './GiftBurstOverlay';
+
+const INTRO_DONE_KEY = 'memoriva_intro_done_v1';
+const ORDER_DRAFT_KEY = 'memoriva_order_draft_v1';
+
+function readIntroCompleted(): boolean {
+  try {
+    return window.localStorage.getItem(INTRO_DONE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markIntroCompleted(name: string, email: string): void {
+  try {
+    window.localStorage.setItem(INTRO_DONE_KEY, '1');
+    const rawDraft = window.localStorage.getItem(ORDER_DRAFT_KEY);
+    const draft = rawDraft ? (JSON.parse(rawDraft) as Record<string, string>) : {};
+    if (name && !draft.name) draft.name = name;
+    if (email && !draft.contact) draft.contact = email;
+    window.localStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    // Ignore storage errors in private browsing modes
+  }
+
+  // Warmly pre-fill storefront & box-page order fields if currently blank
+  try {
+    const nameIds = ['order-name', 'bp-name'];
+    const contactIds = ['order-contact', 'bp-contact'];
+    for (const id of nameIds) {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (el && !el.value && name) el.value = name;
+    }
+    for (const id of contactIds) {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (el && !el.value && email) el.value = email;
+    }
+  } catch {
+    // Ignore DOM access issues
+  }
+}
+
+export const IntroCeremony: React.FC = () => {
+  const [phase, setPhase] = useState<IntroPhase>(() => {
+    if (typeof window === 'undefined') return 'done';
+    const shouldRun = shouldRunIntroCeremony({
+      search: window.location.search,
+      hasCompletedBefore: readIntroCompleted(),
+      isAuthenticated: false,
+    });
+    return shouldRun ? 'bubbles' : 'done';
+  });
+
+  const [countdownValue, setCountdownValue] = useState<number>(COUNTDOWN_START);
+  const [visitorName, setVisitorName] = useState<string>('');
+  const visitorEmailRef = useRef<string>('');
+
+  // Check active Supabase session on mount; skip intro if returning signed-in visitor (unless replayIntro=1)
+  useEffect(() => {
+    let active = true;
+    const params = new URLSearchParams(window.location.search || '');
+    if (params.get('replayIntro') === '1' || params.get('autostart') === '1') {
+      return;
+    }
+
+    getActiveSupabaseUser().then((user) => {
+      if (!active || !user) return;
+      const run = shouldRunIntroCeremony({
+        search: window.location.search,
+        hasCompletedBefore: readIntroCompleted(),
+        isAuthenticated: true,
+      });
+      if (!run) {
+        setPhase('done');
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Listen for footer "Replay welcome" trigger
+  useEffect(() => {
+    const handleReplay = () => {
+      setVisitorName('');
+      visitorEmailRef.current = '';
+      setCountdownValue(COUNTDOWN_START);
+      setPhase('bubbles');
+    };
+    window.addEventListener('memoriva:replay-intro', handleReplay);
+    return () => window.removeEventListener('memoriva:replay-intro', handleReplay);
+  }, []);
+
+  // Lock page scroll while overlay ceremony is active
+  useEffect(() => {
+    if (phase === 'done' || phase === 'idle') {
+      document.body.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [phase]);
+
+  // 5 -> 4 -> 3 -> 2 -> 1 -> 0 countdown timer on the gift box paper surface
+  useEffect(() => {
+    if (phase !== 'countdown') return;
+
+    if (countdownValue <= 0) {
+      const burstTimer = window.setTimeout(() => {
+        setPhase('burst');
+      }, 360);
+      return () => window.clearTimeout(burstTimer);
+    }
+
+    const tickTimer = window.setTimeout(() => {
+      setCountdownValue((current) => nextCountdownValue(current).next);
+    }, 1000);
+
+    return () => window.clearTimeout(tickTimer);
+  }, [phase, countdownValue]);
+
+  // Dramatic gift burst duration -> smooth reveal into MEMORIVA landing page
+  useEffect(() => {
+    if (phase !== 'burst') return;
+    markIntroCompleted(visitorName, visitorEmailRef.current);
+
+    const finishTimer = window.setTimeout(() => {
+      setPhase('done');
+    }, 2400);
+
+    return () => window.clearTimeout(finishTimer);
+  }, [phase, visitorName]);
+
+  const handleBubblesComplete = useCallback(() => {
+    setPhase((prev) => (prev === 'bubbles' ? 'box' : prev));
+  }, []);
+
+  const handleSignUpSuccess = useCallback((name: string, email: string) => {
+    setVisitorName(name);
+    visitorEmailRef.current = email;
+    setCountdownValue(COUNTDOWN_START);
+    setPhase('countdown');
+  }, []);
+
+  if (phase === 'done' || phase === 'idle') {
+    return null;
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[1000]"
+      style={{
+        backgroundColor: phase === 'burst' ? 'transparent' : '#f6ede4',
+      }}
+      data-intro-phase={phase}
+      role="dialog"
+      aria-modal="true"
+      aria-label="MEMORIVA welcome experience"
+    >
+      <AnimatePresence mode="sync">
+        {phase === 'bubbles' && (
+          <LoveBubblesStage key="bubbles" onComplete={handleBubblesComplete} />
+        )}
+
+        {(phase === 'box' || phase === 'countdown') && (
+          <GiftBoxAuthStage
+            key="box-stage"
+            phase={phase}
+            countdownValue={countdownValue}
+            visitorName={visitorName}
+            onSignUpSuccess={handleSignUpSuccess}
+          />
+        )}
+
+        {phase === 'burst' && (
+          <GiftBurstOverlay key="burst-stage" visitorName={visitorName} />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};

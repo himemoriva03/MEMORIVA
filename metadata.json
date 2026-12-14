@@ -1,0 +1,6 @@
+{
+  "name": "MEMORIVA",
+  "description": "Personalised gift boxes and emotional memories in India. Choose Classic, Premium or Luxury and place your order on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

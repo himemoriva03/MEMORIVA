@@ -1,0 +1,2746 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MEMORIVA — Personalised Gift Boxes &amp; Memories</title>
+  <meta name="description" content="Personalised gift boxes in India starting at ₹199. Photo prints, handwritten letters, QR music cards and keepsakes. Order easily on WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6ede4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1c1215" media="(prefers-color-scheme: dark)" />
+
+  <!-- Branded inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a1222'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23fbefe6'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph social share card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MEMORIVA" />
+  <meta property="og:title" content="MEMORIVA — Personalised Gift Boxes &amp; Memories" />
+  <meta property="og:description" content="We don’t sell gifts. We sell memories and feelings. Personalised gift boxes in Classic (₹199), Premium (₹299) and Luxury (₹499)." />
+  <meta property="og:image" content="/src/assets/images/memoriva_og_share_1797260920667.jpg" />
+  <meta property="og:image:alt" content="Three MEMORIVA personalised gift boxes in white, matte black and burgundy with satin ribbons." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MEMORIVA — Personalised Gift Boxes &amp; Memories" />
+  <meta name="twitter:description" content="We don’t sell gifts. We sell memories and feelings. Personalised gift boxes from ₹199." />
+  <meta name="twitter:image" content="/src/assets/images/memoriva_og_share_1797260920667.jpg" />
+
+  <!-- Google Fonts (loaded with display=swap for fast mobile first paint) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data (JSON-LD: business, three products, and FAQ; no phone number) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "MEMORIVA",
+        "description": "Personalised gifts and emotional memories in India.",
+        "email": "hi.memoriva03@gmail.com",
+        "sameAs": [
+          "https://www.instagram.com/memoriva03"
+        ],
+        "areaServed": "IN"
+      },
+      {
+        "@type": "Product",
+        "name": "MEMORIVA Classic Box",
+        "image": "/src/assets/images/memoriva_classic_box_1797260917607.jpg",
+        "description": "A small box filled with beautiful memories. White box with black satin ribbon containing 2 personalised photo prints, 1 handwritten love or message card, 1 QR music card, 1 chocolate, white decorative paper filler and small MEMORIVA brand card.",
+        "brand": {
+          "@type": "Brand",
+          "name": "MEMORIVA"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "199",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "MEMORIVA Premium Box",
+        "image": "/src/assets/images/memoriva_premium_box_1797260918741.jpg",
+        "description": "Your story, your photographs and your emotions in one box. Matte black box with black ribbon containing 4 personalised photo prints, 1 mini personalised newspaper of your story, 2 handwritten message cards, 1 QR music card, 2 chocolates, 1 personalised photo strip, black decorative filler and MEMORIVA brand card.",
+        "brand": {
+          "@type": "Brand",
+          "name": "MEMORIVA"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "299",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "MEMORIVA Luxury Box",
+        "image": "/src/assets/images/memoriva_luxury_box_1797260921294.jpg",
+        "description": "A complete emotional experience that someone can keep forever. Burgundy box with matching burgundy satin ribbon containing 6 personalised photo prints, 1 premium personalised mini magazine, 3 handwritten letters, 1 QR music card, 1 QR voice-message card, 3 chocolates, 1 personalised keychain or bracelet, 1 special surprise envelope, burgundy decorative filler and premium MEMORIVA brand card.",
+        "brand": {
+          "@type": "Brand",
+          "name": "MEMORIVA"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "499",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+@layer theme, base, storefront, components, utilities;
+@layer storefront {
+:root { --bg: #f6ede4; --surface: #fffaf5; --ink: #2a1218; --muted: #6f5a58; --wine: #5a1222; --line: #d9c3b3; --text-on-wine: #fbefe6; --box-white: #f7f2eb; --ribbon-white: #17110f; --box-black: #1d1a1b; --ribbon-black: #3b3436; --box-burgundy: #6a1426; --ribbon-burgundy: #8c2038; --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif; --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 40px; --space-6: 48px; --space-7: 56px; --space-9: 72px; --max-w: 1040px; --radius-card: 6px; --radius-btn: 40px; --shadow-warm: 0 12px 32px rgba(90, 18, 34, 0.14); --shadow-soft: 0 6px 18px rgba(90, 18, 34, 0.10); --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --header-bg: rgba(246, 237, 228, 0.94); --box-rim: rgba(42, 18, 24, 0.12); --error-bg: rgba(90, 18, 34, 0.06); }
+@media (prefers-color-scheme: dark) { :root { --bg: #1c1215; --surface: #261a1e; --ink: #f3e6dc; --muted: #bfa9a3; --wine: #e7a9b4; --line: #4a3339; --text-on-wine: #2a1218; --header-bg: rgba(28, 18, 21, 0.94); --box-rim: rgba(243, 230, 220, 0.22); --error-bg: rgba(231, 169, 180, 0.10); } }
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.65; font-weight: 400; overflow-x: clip; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+@media (prefers-color-scheme: dark) { body { letter-spacing: 0.01em; } }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.skip-link { position: absolute; left: 16px; top: -120px; z-index: 200; background: var(--wine); color: var(--text-on-wine); padding: 12px 24px; border-radius: var(--radius-btn); font-weight: 500; text-decoration: none; }
+.skip-link:focus { top: 16px; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; color: var(--ink); margin: 0; line-height: 1.12; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.5rem, 2.8vw, 1.85rem); }
+p { margin: 0; }
+a { color: inherit; }
+.italic-line { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+.price-figure { font-variant-numeric: tabular-nums; }
+.container { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: var(--space-2); }
+@media (min-width: 640px) { .container { padding-inline: var(--space-3); } }
+section { padding-block: var(--space-7); scroll-margin-top: 76px; }
+@media (min-width: 768px) { section { padding-block: var(--space-9); } }
+.section-head { max-width: 640px; margin-bottom: var(--space-4); }
+.section-head--center { margin-inline: auto; text-align: center; }
+.section-lead { margin-top: var(--space-1); color: var(--muted); }
+.divider-top { border-top: 1px solid var(--line); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 28px; border-radius: var(--radius-btn); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; border: 1px solid transparent; -webkit-tap-highlight-color: transparent; }
+.btn--primary { background-color: var(--wine); color: var(--text-on-wine); border-color: var(--wine); }
+.btn--primary:hover { opacity: 0.92; }
+.btn--secondary { background-color: transparent; color: var(--ink); border-color: var(--line); }
+.btn--secondary:hover { border-color: var(--wine); color: var(--wine); }
+.btn--compact { min-height: 44px; padding: 10px 20px; font-size: 15px; }
+.btn--full { width: 100%; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; color: var(--wine); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; white-space: nowrap; background: none; border: 0; font-family: var(--font-body); font-size: 16px; cursor: pointer; }
+.text-link:hover { text-decoration-thickness: 2px; }
+.site-header { position: sticky; top: 0; z-index: 100; background-color: var(--header-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 64px; }
+.brand-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.14em; text-decoration: none; color: var(--ink); white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; }
+.nav-desktop { display: none; align-items: center; gap: var(--space-4); }
+.nav-desktop a { font-size: 15px; font-weight: 400; color: var(--muted); text-decoration: none; white-space: nowrap; padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center; }
+.nav-desktop a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+.header-actions { display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; }
+.menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: var(--radius-btn); border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.nav-mobile { display: none; border-top: 1px solid var(--line); padding-block: var(--space-2); background-color: var(--bg); }
+.nav-mobile.is-open { display: block; }
+.nav-mobile-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.nav-mobile-list a { display: flex; align-items: center; min-height: 44px; padding: 8px 4px; text-decoration: none; color: var(--ink); font-size: 16px; }
+@media (min-width: 768px) { .nav-desktop { display: flex; }
+.menu-toggle,
+.nav-mobile,
+.nav-mobile.is-open { display: none; } }
+.hero { padding-top: var(--space-4); padding-bottom: var(--space-6); text-align: center; }
+@media (min-width: 768px) { .hero { padding-top: var(--space-5); padding-bottom: var(--space-7); } }
+.hero-wordmark { font-family: var(--font-display); font-size: clamp(3.15rem, 11vw, 8rem); font-weight: 500; letter-spacing: 0.14em; line-height: 0.96; text-indent: 0.14em; color: var(--ink); margin-bottom: var(--space-2); }
+.hero-subtitle { font-family: var(--font-body); font-size: clamp(0.75rem, 1.5vw, 0.875rem); font-weight: 500; letter-spacing: 0.22em; color: var(--muted); margin-bottom: var(--space-2); text-transform: uppercase; text-wrap: balance; }
+.hero-line { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(1.625rem, 3.8vw, 2.5rem); line-height: 1.24; color: var(--wine); max-width: 24ch; margin-inline: auto; margin-bottom: var(--space-3); text-wrap: balance; }
+.hero-cta-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
+.hero-quiet { font-size: 15px; color: var(--muted); margin-bottom: var(--space-3); text-wrap: balance; }
+.hero-artwork { max-width: 560px; margin-inline: auto; padding-inline: var(--space-1); }
+.hero-pyramid-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.box-tone--white { --bx-base: var(--box-white); --bx-ribbon: var(--ribbon-white); --bx-stroke: var(--box-rim); }
+.box-tone--black { --bx-base: var(--box-black); --bx-ribbon: var(--ribbon-black); --bx-stroke: rgba(243, 230, 220, 0.20); }
+.box-tone--burgundy { --bx-base: var(--box-burgundy); --bx-ribbon: var(--ribbon-burgundy); --bx-stroke: rgba(251, 239, 230, 0.16); }
+.occasions-section { padding-block: var(--space-4); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background-color: var(--surface); }
+.occasions-inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.occasions-label { font-size: 15px; color: var(--muted); }
+.occasion-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.occasion-chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: var(--radius-btn); border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 400; cursor: pointer; white-space: nowrap; }
+.occasion-chip:hover,
+.occasion-chip[aria-pressed="true"] { border-color: var(--wine); background-color: var(--wine); color: var(--text-on-wine); }
+.helper-card { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); }
+@media (min-width: 768px) { .helper-card { padding: var(--space-5); } }
+.helper-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
+.helper-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 768px) { .helper-grid { grid-template-columns: 1fr 1fr; gap: var(--space-5); } }
+.helper-question { font-size: 15px; font-weight: 500; color: var(--muted); margin-bottom: var(--space-2); }
+.helper-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: var(--radius-btn); border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 400; cursor: pointer; white-space: nowrap; }
+.choice-btn:hover { border-color: var(--wine); }
+.choice-btn[aria-pressed="true"] { background-color: var(--wine); color: var(--text-on-wine); border-color: var(--wine); }
+.helper-result { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-2); }
+@media (min-width: 768px) { .helper-result { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-4); } }
+.helper-result[hidden] { display: none; }
+.helper-rec-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; color: var(--wine); }
+.helper-rec-reason { color: var(--ink); margin-top: 4px; max-width: 54ch; }
+.collections-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+@media (min-width: 900px) { .collections-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); } }
+.box-card { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); display: flex; flex-direction: column; }
+.box-card.is-recommended { border-color: var(--wine); box-shadow: var(--shadow-soft); }
+.box-card-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; background-color: var(--bg); margin-bottom: var(--space-3); display: flex; align-items: center; justify-content: center; }
+.box-card-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.box-card-fallback { width: 168px; height: auto; display: none; }
+.box-card-media.is-fallback .box-card-photo { display: none; }
+.box-card-media.is-fallback .box-card-fallback { display: block; }
+.box-card-header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: 4px; }
+.box-card-meta { font-size: 13px; color: var(--muted); margin-bottom: var(--space-2); }
+.box-card-price { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: var(--wine); white-space: nowrap; }
+.box-card-feeling { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; line-height: 1.35; color: var(--ink); margin-bottom: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+.box-card-list-label { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.box-card-list { list-style: none; margin: 0 0 var(--space-4) 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: var(--ink); flex-grow: 1; }
+.box-card-list li { padding-left: 16px; position: relative; }
+.box-card-list li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background-color: var(--wine); }
+.collections-compare { margin-top: var(--space-4); text-align: center; font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--muted); }
+.inside-shell { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); }
+@media (min-width: 768px) { .inside-shell { padding: var(--space-5); } }
+.inside-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.inside-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: var(--radius-btn); border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.tab-btn:hover { border-color: var(--wine); }
+.tab-btn[aria-pressed="true"] { background-color: var(--wine); color: var(--text-on-wine); border-color: var(--wine); }
+.inside-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); align-items: center; }
+@media (min-width: 820px) { .inside-grid { grid-template-columns: 1.05fr 0.95fr; gap: var(--space-6); } }
+.inside-stage { background-color: var(--bg); border-radius: var(--radius-card); padding: var(--space-3) var(--space-2); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.stage-svg { width: 100%; max-width: 380px; height: auto; display: block; overflow: visible; }
+.stage-caption { margin-top: var(--space-2); font-size: 14px; color: var(--muted); text-align: center; }
+.stage-lid { transform-box: fill-box; transform-origin: 20% 80%; transform: translate(0, 0) rotate(0deg); }
+.stage-svg.is-open .stage-lid { transform: translate(-18px, -110px) rotate(-17deg); }
+.stage-gift { opacity: 0; transform: translate(0, 74px) scale(0.84); transform-box: fill-box; transform-origin: center bottom; pointer-events: none; }
+.stage-gift.is-hidden-tier { display: none; }
+.stage-svg.is-open .stage-gift:not(.is-hidden-tier) { opacity: 1; transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(1); }
+.inside-info-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-1); }
+.inside-price { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--wine); }
+.inside-feeling { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--muted); margin-bottom: var(--space-3); }
+.inside-list { list-style: none; margin: 0 0 var(--space-4) 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 15px; }
+.inside-list li { padding-left: 16px; position: relative; }
+.inside-list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 1px; background-color: var(--wine); }
+.steps-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+@media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); } }
+.step-item { padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.step-num { font-family: var(--font-display); font-size: 2rem; font-weight: 500; color: var(--wine); line-height: 1; margin-bottom: var(--space-2); display: block; }
+.step-item h3 { margin-bottom: var(--space-1); }
+.step-item p { color: var(--muted); font-size: 16px; }
+.owner-note-grid { margin-top: var(--space-4); display: grid; grid-template-columns: 1fr; gap: var(--space-2); }
+@media (min-width: 768px) { .owner-note-grid { grid-template-columns: 1fr 1fr; } }
+.info-note-box { border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-2) var(--space-3); background-color: var(--surface); font-size: 15px; color: var(--muted); }
+.info-note-box strong { color: var(--ink); font-weight: 500; }
+.send-card { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); }
+@media (min-width: 768px) { .send-card { padding: var(--space-5); } }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-2); }
+@media (min-width: 768px) { .checklist { grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-5); } }
+.checklist li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; }
+.check-mark { flex-shrink: 0; width: 20px; height: 20px; margin-top: 4px; color: var(--wine); }
+.send-whatsapp-note { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.trust-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
+@media (min-width: 768px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
+.craft-card { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
+.craft-index { font-family: var(--font-display); font-size: 1.5rem; color: var(--wine); line-height: 1; margin-bottom: 4px; }
+.craft-card p { color: var(--muted); font-size: 15.5px; }
+.trust-instagram-note { margin-top: var(--space-3); font-size: 15px; color: var(--muted); }
+.trust-instagram-note a { color: var(--wine); text-decoration: underline; text-underline-offset: 4px; }
+.faq-list { max-width: 780px; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 56px; padding-block: var(--space-2); font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--ink); cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus { flex-shrink: 0; width: 24px; height: 24px; position: relative; color: var(--wine); }
+.faq-plus::before,
+.faq-plus::after { content: ""; position: absolute; left: 50%; top: 50%; background-color: currentColor; transform: translate(-50%, -50%); }
+.faq-plus::before { width: 14px; height: 1.5px; }
+.faq-plus::after { width: 1.5px; height: 14px; }
+.faq-item[open] .faq-plus::after { opacity: 0; }
+.faq-answer { padding-bottom: var(--space-3); color: var(--muted); font-size: 16px; max-width: 64ch; }
+.faq-placeholder { display: inline-block; padding: 4px 10px; border: 1px dashed var(--line); border-radius: var(--radius-card); background-color: var(--surface); color: var(--muted); font-size: 15px; }
+.quote-band { background-color: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.quote-primary { font-family: var(--font-display); font-style: italic; font-size: clamp(1.75rem, 4.2vw, 2.75rem); line-height: 1.25; color: var(--ink); max-width: 28ch; margin-inline: auto; }
+.quote-secondary { font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--wine); margin-top: var(--space-2); }
+.order-closing { font-family: var(--font-display); font-style: italic; font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--wine); margin-bottom: var(--space-1); }
+.order-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-bottom: var(--space-4); list-style: none; padding: 0; }
+.progress-step { padding-top: 10px; border-top: 2px solid var(--line); font-size: 14px; color: var(--muted); }
+.progress-step.is-done { border-top-color: var(--wine); color: var(--ink); }
+.progress-step strong { display: block; font-weight: 500; color: inherit; }
+.order-form { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); }
+@media (min-width: 768px) { .order-form { padding: var(--space-5); } }
+.form-step { border: 0; padding: 0; margin: 0 0 var(--space-4) 0; padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+.form-step:last-of-type { border-bottom: 0; padding-bottom: 0; margin-bottom: var(--space-3); }
+.form-step legend { font-family: var(--font-display); font-size: 1.55rem; font-weight: 500; color: var(--ink); margin-bottom: var(--space-2); padding: 0; width: 100%; }
+.radio-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: var(--space-3); }
+@media (min-width: 640px) { .radio-cards { grid-template-columns: repeat(3, 1fr); } }
+.radio-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; min-height: 72px; border: 1px solid var(--line); border-radius: var(--radius-card); background-color: var(--bg); cursor: pointer; }
+.radio-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.radio-card:has(input:checked) { border-color: var(--wine); background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--wine); }
+.radio-card:has(input:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; }
+.radio-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.radio-card-name { font-weight: 500; color: var(--ink); }
+.radio-card-price { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--wine); }
+.radio-card-sub { font-size: 14px; color: var(--muted); }
+.fields-row { display: grid; grid-template-columns: 1fr; gap: var(--space-2); }
+@media (min-width: 640px) { .fields-row--2 { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.fields-row--3 { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); } }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 15px; font-weight: 500; color: var(--ink); }
+.field-optional { font-weight: 400; color: var(--muted); font-size: 14px; }
+.field input,
+.field select,
+.field textarea { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: var(--radius-card); border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+.field textarea { min-height: 112px; resize: vertical; }
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] { border-color: var(--wine); background-color: var(--error-bg); }
+.field-hint { font-size: 13.5px; color: var(--muted); }
+.field-hint:empty { display: none; }
+.field-error { font-size: 14px; color: var(--wine); min-height: 0; }
+.field-error:empty { display: none; }
+.form-errors-banner { margin-bottom: var(--space-3); padding: 12px 16px; border-radius: var(--radius-card); border: 1px solid var(--wine); background-color: var(--error-bg); color: var(--ink); font-size: 15px; }
+.form-errors-banner[hidden] { display: none; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.draft-status { font-size: 14px; color: var(--muted); margin-left: auto; }
+.reassurance-line { margin-top: var(--space-3); font-size: 15px; color: var(--muted); }
+.order-summary { margin-top: var(--space-4); padding: var(--space-3); border: 1px solid var(--wine); border-radius: var(--radius-card); background-color: var(--bg); }
+@media (min-width: 768px) { .order-summary { padding: var(--space-4); } }
+.order-summary[hidden] { display: none; }
+.summary-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); margin-top: var(--space-2); margin-bottom: var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+@media (min-width: 640px) { .summary-meta { grid-template-columns: repeat(4, 1fr); } }
+.summary-meta dt { font-size: 13px; color: var(--muted); }
+.summary-meta dd { margin: 2px 0 0 0; font-weight: 500; color: var(--ink); }
+.message-preview { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-2); font-family: var(--font-body); font-size: 15px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; margin: 0 0 var(--space-3) 0; color: var(--ink); }
+.summary-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.copy-feedback { margin-top: var(--space-2); font-size: 15px; color: var(--wine); min-height: 24px; }
+.site-footer { border-top: 1px solid var(--line); padding-top: var(--space-7); padding-bottom: calc(var(--space-7) + env(safe-area-inset-bottom, 0px)); background-color: var(--bg); }
+.footer-inner { display: flex; flex-direction: column; gap: var(--space-3); }
+@media (min-width: 768px) { .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); } }
+.footer-line { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--muted); margin-top: 6px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
+@media (min-width: 768px) { .footer-links { margin-top: 0; align-items: center; } }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; color: var(--ink); font-size: 15px; }
+.footer-links a:hover { color: var(--wine); }
+.footer-policy { padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+.mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background-color: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--shadow-soft); padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px)) 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mobile-bar.is-hidden { opacity: 0; pointer-events: none; transform: translateY(100%); }
+.mobile-bar-price { font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+@media (min-width: 768px) { .mobile-bar { display: none; } }
+@media (prefers-reduced-motion: no-preference) { @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); } }
+@keyframes boxRise { from { opacity: 0; transform: translateY(34px); }
+to { opacity: 1; transform: translateY(0); } }
+@keyframes boxDrop { from { opacity: 0; transform: translateY(-28px); }
+to { opacity: 1; transform: translateY(0); } }
+.hero-wordmark { animation: fadeUp 0.9s var(--ease-out) 0s both; }
+.hero-subtitle { animation: fadeUp 0.9s var(--ease-out) 0.12s both; }
+.hero-line { animation: fadeUp 0.9s var(--ease-out) 0.24s both; }
+.hero-cta-group { animation: fadeUp 0.9s var(--ease-out) 0.36s both; }
+.hero-quiet { animation: fadeUp 0.9s var(--ease-out) 0.44s both; }
+.hero-box--white { animation: boxRise 0.9s var(--ease-out) 0.56s both; }
+.hero-box--black { animation: boxRise 0.9s var(--ease-out) 0.68s both; }
+.hero-box--burgundy { animation: boxDrop 0.9s var(--ease-out) 0.84s both; }
+.box-card { transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.2s ease; }
+.box-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-warm); }
+.box-card-photo { transition: transform 0.5s var(--ease-out); }
+.box-card:hover .box-card-photo { transform: scale(1.03); }
+.btn,
+.occasion-chip,
+.choice-btn,
+.tab-btn { transition: transform 0.14s var(--ease-out), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease; }
+.btn:active,
+.occasion-chip:active,
+.choice-btn:active,
+.tab-btn:active { transform: scale(0.97); }
+.stage-lid { transition: transform 0.65s var(--ease-out); }
+.stage-gift { transition: transform 0.62s var(--ease-out) var(--delay, 0s), opacity 0.45s var(--ease-out) var(--delay, 0s); }
+.stage-svg:not(.is-open) .stage-gift { transition: transform 0.28s ease 0s, opacity 0.22s ease 0s; }
+.mobile-bar { transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out); }
+.faq-plus::after { transition: opacity 0.2s ease; } }
+.box-page[hidden],
+#storefront-view[hidden] { display: none; }
+.box-page { padding-top: var(--space-3); padding-bottom: var(--space-9); }
+.bp-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding-bottom: var(--space-3); margin-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+.bp-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 4px; background: none; border: 0; color: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 500; cursor: pointer; }
+.bp-back:hover { color: var(--wine); }
+.bp-switcher { display: flex; flex-wrap: wrap; gap: 8px; }
+.bp-switch-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: var(--radius-btn); border: 1px solid var(--line); background-color: var(--surface); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.bp-switch-link:hover { border-color: var(--wine); }
+.bp-switch-link[aria-current="page"] { background-color: var(--wine); border-color: var(--wine); color: var(--text-on-wine); }
+.bp-layout { display: grid; grid-template-columns: 1fr; gap: var(--space-4); align-items: start; }
+@media (min-width: 900px) { .bp-layout { grid-template-columns: 0.92fr 1.08fr; gap: var(--space-5); }
+.bp-left { position: sticky; top: 84px; } }
+.bp-showcase { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-3); }
+.bp-media-frame { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; background-color: var(--bg); display: flex; align-items: center; justify-content: center; }
+.bp-media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bp-media-frame[hidden],
+.bp-art-frame[hidden] { display: none; }
+.bp-art-frame { aspect-ratio: 4 / 3; border-radius: var(--radius-card); background-color: var(--bg); display: flex; align-items: center; justify-content: center; padding: var(--space-2); }
+.bp-art-frame svg { width: 210px; height: auto; display: block; }
+.bp-media-toggle { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.bp-swatches { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.bp-swatch-pair { display: inline-flex; align-items: center; }
+.bp-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; }
+.bp-swatch + .bp-swatch { margin-left: -6px; }
+.bp-preview-card { background-color: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); }
+.bp-preview-kicker { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.bp-preview-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--ink); line-height: 1.2; margin-bottom: 6px; }
+.bp-preview-body { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--muted); line-height: 1.4; margin-bottom: 10px; word-break: break-word; }
+.bp-preview-meta { font-size: 13.5px; color: var(--wine); padding-top: 8px; border-top: 1px solid var(--line); }
+.bp-contents-title { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.bp-studio { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); }
+@media (min-width: 768px) { .bp-studio { padding: var(--space-5); } }
+.bp-header { padding-bottom: var(--space-3); margin-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+.bp-header-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.bp-title { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 500; line-height: 1.06; }
+.bp-price { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 600; color: var(--wine); white-space: nowrap; }
+.bp-feeling { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--muted); margin-top: 8px; }
+.bp-tier-fields[hidden] { display: none; }
+.bp-photo-note { margin-top: var(--space-2); padding: 12px 14px; border-radius: var(--radius-card); background-color: var(--bg); border: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+.bp-keepsake-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bp-choice-card { position: relative; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-card); background-color: var(--bg); font-size: 15px; font-weight: 500; cursor: pointer; }
+.bp-choice-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bp-choice-card:has(input:checked) { border-color: var(--wine); background-color: var(--wine); color: var(--text-on-wine); }
+.bp-choice-card:has(input:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; }
+.bp-studio .fields-row--2, .bp-studio .fields-row--3 { align-items: end; }
+.footer-replay-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.footer-replay-btn:hover { color: var(--wine); }
+}
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Shared Reusable Inline SVG Box Symbols -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Neutral translucent lighting gradients so one symbol works for all 3 box colours -->
+      <linearGradient id="shade-body" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+        <stop offset="55%" stop-color="#000000" stop-opacity="0" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22" />
+      </linearGradient>
+      <linearGradient id="shade-lid-top" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.04" />
+      </linearGradient>
+      <linearGradient id="shade-lid-front" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10" />
+        <stop offset="65%" stop-color="#000000" stop-opacity="0.02" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.20" />
+      </linearGradient>
+      <linearGradient id="shade-ribbon" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.22" />
+        <stop offset="32%" stop-color="#ffffff" stop-opacity="0.24" />
+        <stop offset="68%" stop-color="#ffffff" stop-opacity="0.06" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.26" />
+      </linearGradient>
+      <linearGradient id="shade-lip" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.26" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="ground-shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#5a1222" stop-opacity="0.24" />
+        <stop offset="100%" stop-color="#5a1222" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Reusable Box Base -->
+      <symbol id="memoriva-box-base" viewBox="0 0 220 180">
+        <ellipse cx="110" cy="166" rx="88" ry="11" fill="url(#ground-shadow)" />
+        <!-- Base body -->
+        <rect x="28" y="64" width="164" height="100" rx="3" fill="var(--bx-base)" stroke="var(--bx-stroke)" stroke-width="1" />
+        <rect x="28" y="64" width="164" height="100" rx="3" fill="url(#shade-body)" />
+        <!-- Side bevel lines -->
+        <rect x="28" y="64" width="5" height="100" fill="#ffffff" fill-opacity="0.10" />
+        <rect x="186" y="64" width="6" height="100" fill="#000000" fill-opacity="0.12" />
+        <!-- Lid overhang cast shadow -->
+        <rect x="28" y="64" width="164" height="14" fill="url(#shade-lip)" />
+        <!-- Vertical satin ribbon -->
+        <rect x="97" y="64" width="26" height="100" fill="var(--bx-ribbon)" />
+        <rect x="97" y="64" width="26" height="100" fill="url(#shade-ribbon)" />
+        <!-- Ribbon cast shadow on right -->
+        <rect x="123" y="64" width="4" height="100" fill="#000000" fill-opacity="0.10" />
+      </symbol>
+
+      <!-- Reusable Box Lid & Satin Bow -->
+      <symbol id="memoriva-box-lid" viewBox="0 0 220 100">
+        <!-- Lid top perspective bevel -->
+        <polygon points="30,44 190,44 200,56 20,56" fill="var(--bx-base)" stroke="var(--bx-stroke)" stroke-width="1" />
+        <polygon points="30,44 190,44 200,56 20,56" fill="url(#shade-lid-top)" />
+        <!-- Top ribbon band -->
+        <polygon points="99,44 121,44 123,56 97,56" fill="var(--bx-ribbon)" />
+        <polygon points="99,44 121,44 123,56 97,56" fill="url(#shade-ribbon)" />
+        <!-- Front overhanging lid wall -->
+        <rect x="20" y="56" width="180" height="28" rx="2.5" fill="var(--bx-base)" stroke="var(--bx-stroke)" stroke-width="1" />
+        <rect x="20" y="56" width="180" height="28" rx="2.5" fill="url(#shade-lid-front)" />
+        <!-- Front lid ribbon -->
+        <rect x="97" y="56" width="26" height="28" fill="var(--bx-ribbon)" />
+        <rect x="97" y="56" width="26" height="28" fill="url(#shade-ribbon)" />
+        <!-- Flowing satin tails -->
+        <path d="M104 49 C93 58 84 68 77 77 L88 79 C95 70 102 61 108 53 Z" fill="var(--bx-ribbon)" />
+        <path d="M104 49 C93 58 84 68 77 77 L88 79 C95 70 102 61 108 53 Z" fill="url(#shade-ribbon)" />
+        <path d="M116 49 C127 58 136 68 143 77 L132 79 C125 70 118 61 112 53 Z" fill="var(--bx-ribbon)" />
+        <path d="M116 49 C127 58 136 68 143 77 L132 79 C125 70 118 61 112 53 Z" fill="url(#shade-ribbon)" />
+        <!-- Left satin bow loop -->
+        <path d="M107 45 C92 20 62 16 60 35 C58 51 86 52 106 49 Z" fill="var(--bx-ribbon)" />
+        <path d="M107 45 C92 20 62 16 60 35 C58 51 86 52 106 49 Z" fill="url(#shade-ribbon)" />
+        <path d="M102 45 C91 31 72 29 70 38 C69 44 84 46 101 46 Z" fill="#000000" fill-opacity="0.22" />
+        <!-- Right satin bow loop -->
+        <path d="M113 45 C128 20 158 16 160 35 C162 51 134 52 114 49 Z" fill="var(--bx-ribbon)" />
+        <path d="M113 45 C128 20 158 16 160 35 C162 51 134 52 114 49 Z" fill="url(#shade-ribbon)" />
+        <path d="M118 45 C129 31 148 29 150 38 C151 44 136 46 119 46 Z" fill="#000000" fill-opacity="0.22" />
+        <!-- Center knot -->
+        <rect x="102" y="38" width="16" height="16" rx="5" fill="var(--bx-ribbon)" />
+        <rect x="102" y="38" width="16" height="16" rx="5" fill="url(#shade-ribbon)" />
+      </symbol>
+
+      <!-- Complete closed box composed from base + lid -->
+      <symbol id="memoriva-box-full" viewBox="0 0 220 200">
+        <use href="#memoriva-box-base" x="0" y="20" width="220" height="180" />
+        <use href="#memoriva-box-lid" x="0" y="2" width="220" height="100" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="MEMORIVA home">MEMORIVA</a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#collections">Collections</a>
+        <a href="#inside">Inside the box</a>
+        <a href="#faq">FAQ</a>
+        <a href="#order">Order</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#order" class="btn btn--primary btn--compact">Order</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation">
+      <div class="container">
+        <ul class="nav-mobile-list">
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#inside">Inside the box</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#order">Order</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div id="storefront-view">
+    <!-- 2. HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 class="hero-wordmark" id="hero-heading">MEMORIVA</h1>
+        <p class="hero-subtitle">PERSONALISED GIFTS &amp; EMOTIONAL MEMORIES</p>
+        <p class="hero-line">We don’t sell gifts. We sell memories and feelings.</p>
+
+        <div class="hero-cta-group">
+          <a href="#order" class="btn btn--primary">Place your order</a>
+          <a href="#inside" class="text-link">See what’s inside</a>
+        </div>
+        <p class="hero-quiet">For birthdays, anniversaries, proposals and date nights.</p>
+
+        <!-- Three-box pyramid: White and Black side by side in front, Burgundy centred behind and above -->
+        <div class="hero-artwork">
+          <svg
+            class="hero-pyramid-svg"
+            viewBox="0 0 560 300"
+            role="img"
+            aria-label="Three MEMORIVA gift boxes arranged in a pyramid: the burgundy Luxury box centred behind the white Classic box on the left and the matte black Premium box on the right."
+          >
+            <!-- Burgundy box behind & above -->
+            <g class="hero-box hero-box--burgundy box-tone--burgundy">
+              <use href="#memoriva-box-full" x="170" y="8" width="220" height="200" />
+            </g>
+            <!-- White box left front -->
+            <g class="hero-box hero-box--white box-tone--white">
+              <use href="#memoriva-box-full" x="48" y="92" width="220" height="200" />
+            </g>
+            <!-- Matte black box right front -->
+            <g class="hero-box hero-box--black box-tone--black">
+              <use href="#memoriva-box-full" x="292" y="92" width="220" height="200" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OCCASION CHIPS -->
+    <section class="occasions-section" aria-label="Choose an occasion">
+      <div class="container occasions-inner">
+        <p class="occasions-label">What are you celebrating? Tap an occasion to start your order.</p>
+        <div class="occasion-list" role="group" aria-label="Gift occasions">
+          <button type="button" class="occasion-chip" data-occasion="Birthday" aria-pressed="false">Birthday</button>
+          <button type="button" class="occasion-chip" data-occasion="Anniversary" aria-pressed="false">Anniversary</button>
+          <button type="button" class="occasion-chip" data-occasion="Date night" aria-pressed="false">Date night</button>
+          <button type="button" class="occasion-chip" data-occasion="Proposal" aria-pressed="false">Proposal</button>
+          <button type="button" class="occasion-chip" data-occasion="Thank you" aria-pressed="false">Thank you</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. "WHICH BOX IS RIGHT FOR ME?" HELPER -->
+    <section id="helper" aria-labelledby="helper-heading">
+      <div class="container">
+        <div class="helper-card">
+          <div class="helper-top">
+            <div>
+              <h2 id="helper-heading">Which box is right for me?</h2>
+              <p class="section-lead">Two quick taps to find the box that fits what you want to say.</p>
+            </div>
+            <a href="#collections" class="text-link">Skip</a>
+          </div>
+
+          <div class="helper-grid">
+            <div>
+              <p class="helper-question" id="q-recipient">1. Who is it for?</p>
+              <div class="helper-options" role="group" aria-labelledby="q-recipient">
+                <button type="button" class="choice-btn" data-helper-who="Couple" aria-pressed="false">Couple</button>
+                <button type="button" class="choice-btn" data-helper-who="Friend" aria-pressed="false">Friend</button>
+                <button type="button" class="choice-btn" data-helper-who="Family" aria-pressed="false">Family</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="helper-question" id="q-depth">2. How much do you want to say?</p>
+              <div class="helper-options" role="group" aria-labelledby="q-depth">
+                <button type="button" class="choice-btn" data-helper-say="A little" aria-pressed="false">A little</button>
+                <button type="button" class="choice-btn" data-helper-say="A lot" aria-pressed="false">A lot</button>
+                <button type="button" class="choice-btn" data-helper-say="Everything" aria-pressed="false">Everything</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="helper-result" id="helper-result" aria-live="polite" hidden>
+            <div>
+              <p class="helper-rec-title" id="helper-rec-title"></p>
+              <p class="helper-rec-reason" id="helper-rec-reason"></p>
+            </div>
+            <button type="button" class="btn btn--primary" id="helper-choose-btn">Choose this box</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COLLECTIONS -->
+    <section id="collections" class="divider-top" aria-labelledby="collections-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="collections-heading">Three boxes, each made around your story</h2>
+          <p class="section-lead">Choose how many photographs, words and keepsakes you want to hold inside.</p>
+        </div>
+
+        <div class="collections-grid">
+          <!-- CLASSIC -->
+          <article class="box-card" data-box-card="Classic">
+            <div class="box-card-media">
+              <img
+                src="/src/assets/images/memoriva_classic_box_1797260917607.jpg"
+                alt="MEMORIVA Classic white keepsake box with black satin ribbon, two photo prints, handwritten card, QR music card and chocolate"
+                class="box-card-photo"
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+              <svg viewBox="0 0 220 200" class="box-card-fallback box-tone--white" role="img" aria-label="MEMORIVA Classic white gift box with black satin ribbon">
+                <use href="#memoriva-box-full" x="0" y="0" width="220" height="200" />
+              </svg>
+            </div>
+            <div class="box-card-header">
+              <h3>Classic</h3>
+              <span class="box-card-price price-figure">₹199</span>
+            </div>
+            <p class="box-card-meta">White box · Black satin ribbon</p>
+            <p class="box-card-feeling">A small box filled with beautiful memories.</p>
+            <p class="box-card-list-label">Inside the box</p>
+            <ul class="box-card-list">
+              <li>2 personalised photo prints</li>
+              <li>1 handwritten love/message card</li>
+              <li>1 QR music card (favourite song)</li>
+              <li>1 chocolate</li>
+              <li>White decorative paper filler</li>
+              <li>Small MEMORIVA brand card</li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--full" data-choose-box="Classic">Choose this box</button>
+          </article>
+
+          <!-- PREMIUM -->
+          <article class="box-card" data-box-card="Premium">
+            <div class="box-card-media">
+              <img
+                src="/src/assets/images/memoriva_premium_box_1797260918741.jpg"
+                alt="MEMORIVA Premium matte black keepsake box with black ribbon, mini newspaper, four photo prints, photo strip, message cards, QR music card and two chocolates"
+                class="box-card-photo"
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+              <svg viewBox="0 0 220 200" class="box-card-fallback box-tone--black" role="img" aria-label="MEMORIVA Premium matte black gift box with black ribbon">
+                <use href="#memoriva-box-full" x="0" y="0" width="220" height="200" />
+              </svg>
+            </div>
+            <div class="box-card-header">
+              <h3>Premium</h3>
+              <span class="box-card-price price-figure">₹299</span>
+            </div>
+            <p class="box-card-meta">Matte black box · Black ribbon</p>
+            <p class="box-card-feeling">Your story, your photographs and your emotions in one box.</p>
+            <p class="box-card-list-label">Inside the box</p>
+            <ul class="box-card-list">
+              <li>4 personalised photo prints</li>
+              <li>1 mini personalised newspaper of your story</li>
+              <li>2 handwritten message cards</li>
+              <li>1 QR music card</li>
+              <li>2 chocolates</li>
+              <li>1 personalised photo strip</li>
+              <li>Black decorative filler</li>
+              <li>MEMORIVA brand card</li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--full" data-choose-box="Premium">Choose this box</button>
+          </article>
+
+          <!-- LUXURY -->
+          <article class="box-card" data-box-card="Luxury">
+            <div class="box-card-media">
+              <img
+                src="/src/assets/images/memoriva_luxury_box_1797260921294.jpg"
+                alt="MEMORIVA Luxury burgundy keepsake box with matching satin ribbon, mini magazine, six photo prints, three handwritten letters, surprise envelope, QR cards, chocolates and bracelet"
+                class="box-card-photo"
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+              <svg viewBox="0 0 220 200" class="box-card-fallback box-tone--burgundy" role="img" aria-label="MEMORIVA Luxury burgundy gift box with matching burgundy satin ribbon">
+                <use href="#memoriva-box-full" x="0" y="0" width="220" height="200" />
+              </svg>
+            </div>
+            <div class="box-card-header">
+              <h3>Luxury</h3>
+              <span class="box-card-price price-figure">₹499</span>
+            </div>
+            <p class="box-card-meta">Burgundy box · Matching burgundy satin ribbon</p>
+            <p class="box-card-feeling">A complete emotional experience that someone can keep forever.</p>
+            <p class="box-card-list-label">Inside the box</p>
+            <ul class="box-card-list">
+              <li>6 personalised photo prints</li>
+              <li>1 premium personalised mini magazine</li>
+              <li>3 handwritten letters</li>
+              <li>1 QR music card</li>
+              <li>1 QR voice-message card</li>
+              <li>3 chocolates</li>
+              <li>1 personalised keychain or bracelet</li>
+              <li>1 special surprise envelope</li>
+              <li>Burgundy decorative filler</li>
+              <li>Premium MEMORIVA brand card</li>
+            </ul>
+            <button type="button" class="btn btn--primary btn--full" data-choose-box="Luxury">Choose this box</button>
+          </article>
+        </div>
+
+        <p class="collections-compare">Each step up adds more photos, more words and more surprises.</p>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE "SEE WHAT'S INSIDE" -->
+    <section id="inside" class="divider-top" aria-labelledby="inside-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="inside-heading">See what’s inside</h2>
+          <p class="section-lead">Switch between the three boxes to lift the lid and look inside.</p>
+        </div>
+
+        <div class="inside-shell">
+          <div class="inside-controls">
+            <div class="inside-tabs" role="group" aria-label="Select a box to inspect">
+              <button type="button" class="tab-btn" data-inside-tab="Classic" aria-pressed="true">Classic</button>
+              <button type="button" class="tab-btn" data-inside-tab="Premium" aria-pressed="false">Premium</button>
+              <button type="button" class="tab-btn" data-inside-tab="Luxury" aria-pressed="false">Luxury</button>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn--secondary btn--compact"
+              id="box-toggle-btn"
+              aria-expanded="false"
+              aria-controls="interactive-box-stage"
+            >
+              Open the box
+            </button>
+          </div>
+
+          <div class="inside-grid">
+            <div class="inside-stage" id="interactive-box-stage">
+              <svg
+                id="stage-svg"
+                class="stage-svg box-tone--white"
+                viewBox="0 0 360 365"
+                role="img"
+                aria-label="Interactive illustration of the Classic gift box"
+              >
+                <!-- Rising gift items behind the front of the box base -->
+                <g class="stage-gifts" aria-hidden="true">
+                  <!-- Luxury: Mini Magazine (back centre-left) -->
+                  <g class="stage-gift gift--luxury is-hidden-tier" style="--tx:-44px; --ty:-34px; --rot:-9deg; --delay:0.14s;">
+                    <rect x="148" y="168" width="64" height="86" rx="3" fill="#fffaf5" stroke="#5a1222" stroke-width="1.2" />
+                    <rect x="154" y="176" width="52" height="10" fill="#6a1426" />
+                    <rect x="154" y="192" width="52" height="36" fill="#d9c3b3" />
+                    <line x1="154" y1="235" x2="196" y2="235" stroke="#6f5a58" stroke-width="2" />
+                    <line x1="154" y1="242" x2="184" y2="242" stroke="#6f5a58" stroke-width="1.5" />
+                  </g>
+
+                  <!-- Luxury: Special Surprise Envelope (back right) -->
+                  <g class="stage-gift gift--luxury is-hidden-tier" style="--tx:64px; --ty:-28px; --rot:11deg; --delay:0.22s;">
+                    <rect x="152" y="186" width="76" height="52" rx="3" fill="#6a1426" stroke="#fbefe6" stroke-width="1" />
+                    <polyline points="153,187 190,215 227,187" fill="none" stroke="#fbefe6" stroke-width="1.2" />
+                    <circle cx="190" cy="214" r="6" fill="#e7a9b4" />
+                  </g>
+
+                  <!-- Premium: Mini Personalised Newspaper -->
+                  <g class="stage-gift gift--premium is-hidden-tier" style="--tx:-52px; --ty:-32px; --rot:-10deg; --delay:0.16s;">
+                    <rect x="146" y="174" width="70" height="82" rx="2" fill="#f6ede4" stroke="#6f5a58" stroke-width="1.2" />
+                    <line x1="154" y1="184" x2="208" y2="184" stroke="#2a1218" stroke-width="2.5" />
+                    <line x1="154" y1="190" x2="208" y2="190" stroke="#6f5a58" stroke-width="0.9" />
+                    <rect x="154" y="196" width="24" height="24" fill="#d9c3b3" />
+                    <line x1="183" y1="199" x2="208" y2="199" stroke="#6f5a58" stroke-width="1.4" />
+                    <line x1="183" y1="206" x2="208" y2="206" stroke="#6f5a58" stroke-width="1.4" />
+                    <line x1="183" y1="213" x2="202" y2="213" stroke="#6f5a58" stroke-width="1.4" />
+                    <line x1="154" y1="228" x2="208" y2="228" stroke="#6f5a58" stroke-width="1.4" />
+                    <line x1="154" y1="235" x2="196" y2="235" stroke="#6f5a58" stroke-width="1.4" />
+                  </g>
+
+                  <!-- Premium: Photo Strip -->
+                  <g class="stage-gift gift--premium is-hidden-tier" style="--tx:68px; --ty:-36px; --rot:12deg; --delay:0.24s;">
+                    <rect x="166" y="168" width="32" height="90" rx="2" fill="#fffaf5" stroke="#2a1218" stroke-width="1" />
+                    <rect x="171" y="174" width="22" height="22" fill="#d9c3b3" />
+                    <rect x="171" y="201" width="22" height="22" fill="#bfa9a3" />
+                    <rect x="171" y="228" width="22" height="22" fill="#d9c3b3" />
+                  </g>
+
+                  <!-- All tiers: Photo Prints -->
+                  <g class="stage-gift gift--all" style="--tx:-64px; --ty:-14px; --rot:-14deg; --delay:0.26s;">
+                    <rect x="148" y="188" width="52" height="62" rx="2" fill="#fffaf5" stroke="#d9c3b3" stroke-width="1.2" />
+                    <rect x="154" y="194" width="40" height="38" fill="#d9c3b3" />
+                    <path d="M154 224 L167 211 L178 221 L185 215 L194 224 L194 232 L154 232 Z" fill="#6f5a58" fill-opacity="0.45" />
+                    <circle cx="183" cy="204" r="4" fill="#fffaf5" fill-opacity="0.7" />
+                  </g>
+
+                  <!-- All tiers: Handwritten Message Card -->
+                  <g class="stage-gift gift--all" style="--tx:4px; --ty:-24px; --rot:2deg; --delay:0.34s;">
+                    <rect x="150" y="186" width="60" height="66" rx="3" fill="#fffaf5" stroke="#5a1222" stroke-width="1.1" />
+                    <line x1="160" y1="202" x2="198" y2="202" stroke="#6f5a58" stroke-width="1.4" />
+                    <line x1="160" y1="211" x2="200" y2="211" stroke="#6f5a58" stroke-width="1.4" />
+                    <line x1="160" y1="220" x2="192" y2="220" stroke="#6f5a58" stroke-width="1.4" />
+                    <line x1="160" y1="229" x2="184" y2="229" stroke="#6f5a58" stroke-width="1.4" />
+                    <circle cx="195" cy="239" r="4.5" fill="#5a1222" />
+                  </g>
+
+                  <!-- All tiers: QR Music Card -->
+                  <g class="stage-gift gift--all" style="--tx:58px; --ty:-10px; --rot:10deg; --delay:0.42s;">
+                    <rect x="154" y="192" width="48" height="58" rx="3" fill="#2a1218" stroke="#d9c3b3" stroke-width="1" />
+                    <rect x="163" y="200" width="30" height="30" rx="1.5" fill="#fffaf5" />
+                    <rect x="166" y="203" width="8" height="8" fill="#2a1218" />
+                    <rect x="182" y="203" width="8" height="8" fill="#2a1218" />
+                    <rect x="166" y="219" width="8" height="8" fill="#2a1218" />
+                    <rect x="177" y="212" width="4" height="4" fill="#5a1222" />
+                    <rect x="184" y="217" width="6" height="6" fill="#2a1218" />
+                    <line x1="164" y1="238" x2="192" y2="238" stroke="#e7a9b4" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+
+                  <!-- All tiers: Chocolate -->
+                  <g class="stage-gift gift--all" style="--tx:-20px; --ty:-6px; --rot:-5deg; --delay:0.50s;">
+                    <rect x="152" y="216" width="56" height="28" rx="3" fill="#4a2820" stroke="#d9c3b3" stroke-width="1" />
+                    <rect x="166" y="216" width="28" height="28" fill="#f6ede4" />
+                    <line x1="173" y1="228" x2="187" y2="228" stroke="#5a1222" stroke-width="1.6" />
+                    <line x1="176" y1="233" x2="184" y2="233" stroke="#6f5a58" stroke-width="1.2" />
+                  </g>
+                </g>
+
+                <!-- Box Base in Foreground -->
+                <use href="#memoriva-box-base" x="70" y="170" width="220" height="180" />
+
+                <!-- Animated Box Lid -->
+                <g class="stage-lid">
+                  <use href="#memoriva-box-lid" x="70" y="152" width="220" height="100" />
+                </g>
+              </svg>
+              <p class="stage-caption" id="stage-caption">Classic · White box with black satin ribbon</p>
+            </div>
+
+            <div class="inside-info" aria-live="polite">
+              <div class="inside-info-head">
+                <h3 id="inside-box-name">Classic</h3>
+                <span class="inside-price price-figure" id="inside-box-price">₹199</span>
+              </div>
+              <p class="inside-feeling" id="inside-box-feeling">A small box filled with beautiful memories.</p>
+              <ul class="inside-list" id="inside-box-list">
+                <li>2 personalised photo prints</li>
+                <li>1 handwritten love/message card</li>
+                <li>1 QR music card (favourite song)</li>
+                <li>1 chocolate</li>
+                <li>White decorative paper filler</li>
+                <li>Small MEMORIVA brand card</li>
+              </ul>
+              <button type="button" class="btn btn--primary" id="inside-order-btn" data-choose-box="Classic">Order this box</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOW IT WORKS -->
+    <section id="how-it-works" class="divider-top" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-heading">How it works</h2>
+          <p class="section-lead">Three calm steps from choosing a box to handing it over.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <h3>Pick your box</h3>
+            <p>Choose Classic (₹199), Premium (₹299) or Luxury (₹499) depending on how much of your story you want to hold inside.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <h3>Tell us the story</h3>
+            <p>Fill in the short order form below, send the message to us on WhatsApp and share your photographs in the same chat.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <h3>We make it, you give it</h3>
+            <p>We confirm every detail with you on WhatsApp before anything is made, then prepare your box with care.</p>
+          </div>
+        </div>
+
+        <div class="owner-note-grid">
+          <div class="info-note-box">
+            <strong>Making &amp; delivery:</strong> Every box is handmade to order. Dispatch and delivery timing for your city are confirmed on WhatsApp before you pay.
+          </div>
+          <div class="info-note-box">
+            <strong>Payment:</strong> No payment is taken on this website. UPI and payment options are shared on WhatsApp once your order details are confirmed.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WHAT TO SEND US -->
+    <section id="what-to-send" class="divider-top" aria-labelledby="send-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="send-heading">What to send us</h2>
+          <p class="section-lead">Keep these ready once you place your order so we can begin smoothly.</p>
+        </div>
+
+        <div class="send-card">
+          <ul class="checklist">
+            <li>
+              <svg class="check-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Your photographs (2 for Classic, 4 for Premium, 6 for Luxury)</span>
+            </li>
+            <li>
+              <svg class="check-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Names and special dates you want included</span>
+            </li>
+            <li>
+              <svg class="check-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Your favourite song link or song name (for the QR music card)</span>
+            </li>
+            <li>
+              <svg class="check-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>The message or letters you want handwritten inside</span>
+            </li>
+            <li>
+              <svg class="check-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>A short voice note (if you choose the Luxury box)</span>
+            </li>
+          </ul>
+
+          <p class="send-whatsapp-note">
+            Photos are sent directly on WhatsApp after your order message, because this page does not upload files.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TRUST & CRAFT PROMISE -->
+    <section id="reviews" class="divider-top" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="reviews-heading">Made around one person, never off a shelf</h2>
+          <p class="section-lead">How every MEMORIVA box is prepared from your first message to delivery.</p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="craft-card">
+            <span class="craft-index">01</span>
+            <h3>Confirmed before making</h3>
+            <p>We review your photographs, song choice, names and dates with you on WhatsApp before anything is printed or packed.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-index">02</span>
+            <h3>Handwritten for your story</h3>
+            <p>Every message card and letter is prepared with your own words, paired with your chosen photographs and favourite song.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-index">03</span>
+            <h3>Ready to gift on arrival</h3>
+            <p>Each keepsake sits in a rigid white, matte black or burgundy box finished with satin ribbon and matching filler.</p>
+          </article>
+        </div>
+
+        <p class="trust-instagram-note">
+          Follow our latest boxes and stories on Instagram at <a href="https://www.instagram.com/memoriva03" target="_blank" rel="noopener noreferrer">@memoriva03</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section id="faq" class="divider-top" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-heading">Questions you may have</h2>
+          <p class="section-lead">Clear answers before you place your order.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>How do I order?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Pick Classic, Premium or Luxury, fill in the short form below and tap “Prepare my order”. Send the ready-made message to us on WhatsApp, then share your photographs in the same chat.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What do I need to send?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Send your photographs, names, dates, the song name or link for the QR music card, and the message you want handwritten. If you choose Luxury, you can also send a voice note for the QR voice-message card.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I choose the song?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Yes. Share any favourite song name or link and we include it on the QR music card inside your box.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I add a surprise note?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Yes. Every box includes handwritten message cards or letters, and the Luxury box also includes a special surprise envelope.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How long does it take?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Every box is handmade to order. Share your city and needed-by date in the form below and we will confirm the exact making and delivery timeline on WhatsApp before beginning your box.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I change my order?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Yes. You can update your photographs, song choice or message on WhatsApp anytime before we confirm your final details and begin making your box.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I send it to someone else?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              Yes. Share the recipient’s name, city and delivery details with us on WhatsApp and we can prepare it as a surprise gift straight to them.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. QUOTE BAND -->
+    <section class="quote-band" aria-label="Brand philosophy">
+      <div class="container">
+        <p class="quote-primary">“Beautiful memories, made under your budget.”</p>
+        <p class="quote-secondary">“We don’t sell gifts, we sell feelings.”</p>
+      </div>
+    </section>
+
+    <!-- 12. ORDER FORM -->
+    <section id="order" aria-labelledby="order-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="order-closing">Don’t waste your time. Just place your order.</p>
+          <h2 id="order-heading">Prepare your WhatsApp order</h2>
+          <p class="section-lead">Three short steps. Takes less than a minute.</p>
+        </div>
+
+        <ol class="order-progress" aria-label="Order steps progress">
+          <li class="progress-step is-done" id="prog-1"><strong>1. Box &amp; occasion</strong>Pick your box</li>
+          <li class="progress-step" id="prog-2"><strong>2. You</strong>Your details</li>
+          <li class="progress-step" id="prog-3"><strong>3. Story</strong>Personalisation</li>
+        </ol>
+
+        <form class="order-form" id="order-form" novalidate>
+          <div id="form-errors-banner" class="form-errors-banner" role="alert" aria-live="assertive" hidden></div>
+
+          <!-- Step 1: Box and occasion -->
+          <fieldset class="form-step">
+            <legend>Step 1 · Box and occasion</legend>
+
+            <div class="radio-cards" role="radiogroup" aria-label="Choose your gift box">
+              <label class="radio-card">
+                <input type="radio" name="box" value="Classic" checked />
+                <span class="radio-card-top">
+                  <span class="radio-card-name">Classic</span>
+                  <span class="radio-card-price price-figure">₹199</span>
+                </span>
+                <span class="radio-card-sub">White box · 2 photos</span>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="box" value="Premium" />
+                <span class="radio-card-top">
+                  <span class="radio-card-name">Premium</span>
+                  <span class="radio-card-price price-figure">₹299</span>
+                </span>
+                <span class="radio-card-sub">Matte black · 4 photos</span>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="box" value="Luxury" />
+                <span class="radio-card-top">
+                  <span class="radio-card-name">Luxury</span>
+                  <span class="radio-card-price price-figure">₹499</span>
+                </span>
+                <span class="radio-card-sub">Burgundy · 6 photos</span>
+              </label>
+            </div>
+
+            <div class="fields-row fields-row--2">
+              <div class="field">
+                <label for="order-occasion">Occasion</label>
+                <select id="order-occasion" name="occasion" required>
+                  <option value="">Select an occasion</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Anniversary">Anniversary</option>
+                  <option value="Date night">Date night</option>
+                  <option value="Proposal">Proposal</option>
+                  <option value="Thank you">Thank you</option>
+                  <option value="Just because">Just because</option>
+                </select>
+                <span class="field-error" id="err-occasion" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="order-date">Needed by <span class="field-optional">(optional)</span></label>
+                <input type="date" id="order-date" name="date" />
+                <span class="field-hint" id="hint-date" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: You -->
+          <fieldset class="form-step">
+            <legend>Step 2 · You</legend>
+
+            <div class="fields-row fields-row--3">
+              <div class="field">
+                <label for="order-name">Your name</label>
+                <input type="text" id="order-name" name="name" autocomplete="name" required placeholder="e.g. Aarav" />
+                <span class="field-error" id="err-name" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="order-contact">Phone or email</label>
+                <input type="text" id="order-contact" name="contact" autocomplete="tel" required placeholder="Phone number or email" />
+                <span class="field-error" id="err-contact" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="order-city">City</label>
+                <input type="text" id="order-city" name="city" autocomplete="address-level2" required placeholder="e.g. Kolkata" />
+                <span class="field-error" id="err-city" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Story -->
+          <fieldset class="form-step">
+            <legend>Step 3 · Story</legend>
+
+            <div class="field">
+              <label for="order-story">Personalisation details <span class="field-optional">(optional now, you can also share on WhatsApp)</span></label>
+              <textarea
+                id="order-story"
+                name="story"
+                placeholder="Names, dates, a message, a song, anything you want inside"
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary" id="prepare-order-btn">Prepare my order</button>
+            <button type="button" class="text-link" id="clear-draft-btn" hidden>Clear saved draft</button>
+            <span class="draft-status" id="draft-status" aria-live="polite"></span>
+          </div>
+
+          <p class="reassurance-line">You’ll hear from us on WhatsApp to confirm before anything is made.</p>
+
+          <!-- Generated Order Summary -->
+          <div class="order-summary" id="order-summary" aria-live="polite" hidden>
+            <h3>Your order message is ready</h3>
+            <dl class="summary-meta">
+              <div>
+                <dt>Box</dt>
+                <dd id="sum-box"></dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd id="sum-price" class="price-figure"></dd>
+              </div>
+              <div>
+                <dt>Occasion</dt>
+                <dd id="sum-occasion"></dd>
+              </div>
+              <div>
+                <dt>Needed by</dt>
+                <dd id="sum-date"></dd>
+              </div>
+            </dl>
+
+            <pre class="message-preview" id="message-preview"></pre>
+
+            <div class="summary-buttons">
+              <a
+                href="#order"
+                id="send-whatsapp-btn"
+                class="btn btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Send on WhatsApp</a>
+              <a href="mailto:hi.memoriva03@gmail.com" id="send-email-btn" class="btn btn--secondary">Send by email</a>
+              <button type="button" id="copy-message-btn" class="btn btn--secondary">Copy message</button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    </div><!-- /#storefront-view -->
+
+    <!-- DEDICATED PERSONALISED BOX PAGE VIEW (Classic / Premium / Luxury) -->
+    <section id="box-page-view" class="box-page" aria-labelledby="bp-heading" hidden>
+      <div class="container">
+        <div class="bp-topbar">
+          <button type="button" class="bp-back" id="bp-back-btn">
+            <span aria-hidden="true">←</span>
+            <span>All boxes</span>
+          </button>
+
+          <nav class="bp-switcher" aria-label="Switch gift box page">
+            <a href="#box/classic" class="bp-switch-link" data-box-route="Classic">Classic · ₹199</a>
+            <a href="#box/premium" class="bp-switch-link" data-box-route="Premium">Premium · ₹299</a>
+            <a href="#box/luxury" class="bp-switch-link" data-box-route="Luxury">Luxury · ₹499</a>
+          </nav>
+        </div>
+
+        <div class="bp-layout">
+          <!-- Left: Sticky Visual Showcase, Live Keepsake Preview & Contents -->
+          <div class="bp-left">
+            <div class="bp-showcase">
+              <div class="bp-media-frame" id="bp-photo-wrap">
+                <img
+                  id="bp-photo"
+                  src="/src/assets/images/memoriva_classic_box_1797260917607.jpg"
+                  alt="MEMORIVA Classic gift box"
+                  width="640"
+                  height="480"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+
+              <div class="bp-art-frame" id="bp-art-wrap" hidden>
+                <svg id="bp-art-svg" viewBox="0 0 220 200" class="box-tone--white" role="img" aria-label="Illustrated MEMORIVA box">
+                  <use href="#memoriva-box-full" x="0" y="0" width="220" height="200" />
+                </svg>
+              </div>
+
+              <div class="bp-media-toggle">
+                <div class="bp-swatches">
+                  <span class="bp-swatch-pair" aria-hidden="true">
+                    <span class="bp-swatch" id="bp-swatch-box"></span>
+                    <span class="bp-swatch" id="bp-swatch-ribbon"></span>
+                  </span>
+                  <span id="bp-finish-text">White box · Black satin ribbon</span>
+                </div>
+                <button type="button" class="text-link" id="bp-view-toggle" aria-pressed="false">View box illustration</button>
+              </div>
+
+              <!-- Live Personalised Keepsake Preview -->
+              <div class="bp-preview-card" aria-live="polite">
+                <p class="bp-preview-kicker" id="bp-preview-kicker">Your keepsake preview</p>
+                <p class="bp-preview-title" id="bp-preview-title">For someone special</p>
+                <p class="bp-preview-body" id="bp-preview-body">Your handwritten note and chosen keepsakes will appear here as you type.</p>
+                <p class="bp-preview-meta" id="bp-preview-meta">QR music card · Your favourite song</p>
+              </div>
+
+              <div>
+                <p class="bp-contents-title" id="bp-contents-heading">Inside your Classic box</p>
+                <ul class="inside-list" id="bp-contents-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Box-Specific Personalisation Studio & Order Form -->
+          <div class="bp-right">
+            <div class="bp-studio">
+              <header class="bp-header">
+                <div class="bp-header-row">
+                  <h2 class="bp-title" id="bp-heading">Classic Box</h2>
+                  <span class="bp-price price-figure" id="bp-price">₹199</span>
+                </div>
+                <p class="bp-feeling" id="bp-feeling">A small box filled with beautiful memories.</p>
+              </header>
+
+              <form id="bp-form" novalidate>
+                <div id="bp-errors-banner" class="form-errors-banner" role="alert" aria-live="assertive" hidden></div>
+
+                <!-- Step 1: Who & When -->
+                <fieldset class="form-step">
+                  <legend>1 · Who is this box for?</legend>
+                  <div class="fields-row">
+                    <div class="fields-row fields-row--2">
+                      <div class="field">
+                        <label for="bp-recipient">Recipient’s name <span class="field-optional">(optional)</span></label>
+                        <input type="text" id="bp-recipient" name="recipient" placeholder="e.g. Meera" />
+                      </div>
+
+                      <div class="field">
+                        <label for="bp-occasion">Occasion</label>
+                        <select id="bp-occasion" name="occasion" required>
+                          <option value="">Select an occasion</option>
+                          <option value="Birthday">Birthday</option>
+                          <option value="Anniversary">Anniversary</option>
+                          <option value="Date night">Date night</option>
+                          <option value="Proposal">Proposal</option>
+                          <option value="Thank you">Thank you</option>
+                          <option value="Just because">Just because</option>
+                        </select>
+                        <span class="field-error" id="bp-err-occasion" aria-live="polite"></span>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label for="bp-date">Needed by <span class="field-optional">(optional)</span></label>
+                      <input type="date" id="bp-date" name="date" />
+                      <span class="field-hint" id="bp-hint-date" aria-live="polite"></span>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Step 2: Tailored Personalisation Fields per Box -->
+                <fieldset class="form-step">
+                  <legend id="bp-personalise-legend">2 · Personalise your Classic box</legend>
+
+                  <!-- CLASSIC SPECIFIC -->
+                  <div class="bp-tier-fields" data-tier-fields="Classic">
+                    <div class="fields-row">
+                      <div class="field">
+                        <label for="bp-classic-song">Favourite song for your QR music card</label>
+                        <input type="text" id="bp-classic-song" placeholder="Song name or Spotify / YouTube link" />
+                      </div>
+                      <div class="field">
+                        <label for="bp-classic-card">Your handwritten love or message card</label>
+                        <textarea id="bp-classic-card" placeholder="Write the message you want us to handwrite on the card inside"></textarea>
+                      </div>
+                    </div>
+                    <p class="bp-photo-note">Includes 2 personalised photo prints — you’ll share your 2 favourite photographs on WhatsApp right after sending this order.</p>
+                  </div>
+
+                  <!-- PREMIUM SPECIFIC -->
+                  <div class="bp-tier-fields" data-tier-fields="Premium" hidden>
+                    <div class="fields-row">
+                      <div class="field">
+                        <label for="bp-premium-headline">Mini personalised newspaper headline &amp; story</label>
+                        <textarea id="bp-premium-headline" placeholder="A headline, how you met, special dates or inside jokes for your mini newspaper"></textarea>
+                      </div>
+                      <div class="field">
+                        <label for="bp-premium-song">Favourite song for your QR music card</label>
+                        <input type="text" id="bp-premium-song" placeholder="Song name or Spotify / YouTube link" />
+                      </div>
+                      <div class="field">
+                        <label for="bp-premium-cards">Notes for your 2 handwritten message cards</label>
+                        <textarea id="bp-premium-cards" placeholder="Write what you want on each of the two handwritten cards"></textarea>
+                      </div>
+                    </div>
+                    <p class="bp-photo-note">Includes 4 personalised photo prints and 1 photo strip — you’ll share your photographs on WhatsApp right after sending this order.</p>
+                  </div>
+
+                  <!-- LUXURY SPECIFIC -->
+                  <div class="bp-tier-fields" data-tier-fields="Luxury" hidden>
+                    <div class="fields-row">
+                      <div class="field">
+                        <label for="bp-luxury-mag">Mini magazine cover title &amp; story chapters</label>
+                        <textarea id="bp-luxury-mag" placeholder="A cover title, milestones, special dates or memories for your mini magazine"></textarea>
+                      </div>
+                      <div class="field">
+                        <label for="bp-luxury-letters">Notes for your 3 handwritten letters</label>
+                        <textarea id="bp-luxury-letters" placeholder="Share the words or themes for your three handwritten letters"></textarea>
+                      </div>
+                      <div class="fields-row fields-row--2">
+                        <div class="field">
+                          <label>Personalised keepsake choice</label>
+                          <div class="bp-keepsake-row" role="radiogroup" aria-label="Choose keychain or bracelet">
+                            <label class="bp-choice-card">
+                              <input type="radio" name="bp-keepsake" value="Keychain" checked />
+                              <span>Keychain</span>
+                            </label>
+                            <label class="bp-choice-card">
+                              <input type="radio" name="bp-keepsake" value="Bracelet" />
+                              <span>Bracelet</span>
+                            </label>
+                          </div>
+                        </div>
+                        <div class="field">
+                          <label for="bp-luxury-engrave">Engraving or initials <span class="field-optional">(optional)</span></label>
+                          <input type="text" id="bp-luxury-engrave" placeholder="e.g. A &amp; M" />
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="bp-luxury-song">Favourite song for your QR music card</label>
+                        <input type="text" id="bp-luxury-song" placeholder="Song name or Spotify / YouTube link" />
+                      </div>
+                      <div class="field">
+                        <label for="bp-luxury-voice">QR voice-message card</label>
+                        <select id="bp-luxury-voice">
+                          <option value="I will send a voice note on WhatsApp">I’ll send a voice note on WhatsApp</option>
+                          <option value="I will record the voice note after confirmation">I’ll record it after we confirm</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="bp-luxury-envelope">Special surprise envelope note <span class="field-optional">(optional)</span></label>
+                        <input type="text" id="bp-luxury-envelope" placeholder="A secret line or wish tucked inside the surprise envelope" />
+                      </div>
+                    </div>
+                    <p class="bp-photo-note">Includes 6 personalised photo prints and your QR voice-message card — you’ll share your photos and voice note on WhatsApp right after sending this order.</p>
+                  </div>
+                </fieldset>
+
+                <!-- Step 3: Your details -->
+                <fieldset class="form-step">
+                  <legend>3 · Your details</legend>
+                  <div class="fields-row fields-row--3">
+                    <div class="field">
+                      <label for="bp-name">Your name</label>
+                      <input type="text" id="bp-name" name="name" autocomplete="name" required placeholder="e.g. Aarav" />
+                      <span class="field-error" id="bp-err-name" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="bp-contact">Phone or email</label>
+                      <input type="text" id="bp-contact" name="contact" autocomplete="tel" required placeholder="Phone number or email" />
+                      <span class="field-error" id="bp-err-contact" aria-live="polite"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="bp-city">City</label>
+                      <input type="text" id="bp-city" name="city" autocomplete="address-level2" required placeholder="e.g. Kolkata" />
+                      <span class="field-error" id="bp-err-city" aria-live="polite"></span>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="form-actions" id="bp-submit-area">
+                  <button type="submit" class="btn btn--primary" id="bp-prepare-btn">Prepare my Classic order</button>
+                  <span class="draft-status" id="bp-draft-status" aria-live="polite"></span>
+                </div>
+
+                <p class="reassurance-line">You’ll hear from us on WhatsApp to confirm before anything is made.</p>
+
+                <!-- Box Page Generated Order Summary -->
+                <div class="order-summary" id="bp-summary" aria-live="polite" hidden>
+                  <h3>Your personalised order message is ready</h3>
+                  <dl class="summary-meta">
+                    <div>
+                      <dt>Box</dt>
+                      <dd id="bp-sum-box"></dd>
+                    </div>
+                    <div>
+                      <dt>Price</dt>
+                      <dd id="bp-sum-price" class="price-figure"></dd>
+                    </div>
+                    <div>
+                      <dt>Occasion</dt>
+                      <dd id="bp-sum-occasion"></dd>
+                    </div>
+                    <div>
+                      <dt>Needed by</dt>
+                      <dd id="bp-sum-date"></dd>
+                    </div>
+                  </dl>
+
+                  <pre class="message-preview" id="bp-message-preview"></pre>
+
+                  <div class="summary-buttons">
+                    <a
+                      href="#box/classic"
+                      id="bp-send-whatsapp"
+                      class="btn btn--primary"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >Send on WhatsApp</a>
+                    <a href="mailto:hi.memoriva03@gmail.com" id="bp-send-email" class="btn btn--secondary">Send by email</a>
+                    <button type="button" id="bp-copy-btn" class="btn btn--secondary">Copy message</button>
+                  </div>
+                  <p class="copy-feedback" id="bp-copy-feedback" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. FOOTER -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-logo">MEMORIVA</a>
+          <p class="footer-line">We turn feelings into forever memories.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#order" id="footer-whatsapp-link" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+          <a href="mailto:hi.memoriva03@gmail.com">hi.memoriva03@gmail.com</a>
+          <a href="https://www.instagram.com/memoriva03" target="_blank" rel="noopener noreferrer">@memoriva03</a>
+        </div>
+      </div>
+
+      <div class="footer-policy">
+        <span>Made to order in India · Every personalised box is confirmed on WhatsApp before production.</span>
+        <button type="button" id="replay-intro-btn" class="footer-replay-btn">Replay welcome</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 14. MOBILE-ONLY SLIM FIXED BOTTOM BAR -->
+  <aside class="mobile-bar" id="mobile-bar" aria-label="Quick order bar">
+    <a href="#order" class="mobile-bar-price price-figure">Order from ₹199</a>
+    <a
+      href="#order"
+      id="mobile-whatsapp-btn"
+      class="btn btn--primary btn--compact"
+      target="_blank"
+      rel="noopener noreferrer"
+    >WhatsApp</a>
+  </aside>
+
+  <script>
+(function () {
+"use strict";
+var BOXES = {
+Classic: {
+name: "Classic",
+slug: "classic",
+price: "₹199",
+toneClass: "box-tone--white",
+boxHex: "#f7f2eb",
+ribbonHex: "#17110f",
+finish: "White box · black satin ribbon",
+photo: "/src/assets/images/memoriva_classic_box_1797260917607.jpg",
+photoAlt: "MEMORIVA Classic white gift box tied with a black satin ribbon, photo prints, handwritten card and QR music card",
+caption: "Classic · White box with black satin ribbon",
+feeling: "A small box filled with beautiful memories.",
+items: [
+"2 personalised photo prints",
+"1 handwritten love/message card",
+"1 QR music card (favourite song)",
+"1 chocolate",
+"White decorative paper filler",
+"Small MEMORIVA brand card"
+]
+},
+Premium: {
+name: "Premium",
+slug: "premium",
+price: "₹299",
+toneClass: "box-tone--black",
+boxHex: "#1d1a1b",
+ribbonHex: "#3b3436",
+finish: "Matte black box · black ribbon",
+photo: "/src/assets/images/memoriva_premium_box_1797260918741.jpg",
+photoAlt: "MEMORIVA Premium matte black gift box with black ribbon, mini personalised newspaper, photo prints and photo strip",
+caption: "Premium · Matte black box with black ribbon",
+feeling: "Your story, your photographs and your emotions in one box.",
+items: [
+"4 personalised photo prints",
+"1 mini personalised newspaper of your story",
+"2 handwritten message cards",
+"1 QR music card",
+"2 chocolates",
+"1 personalised photo strip",
+"Black decorative filler",
+"MEMORIVA brand card"
+]
+},
+Luxury: {
+name: "Luxury",
+slug: "luxury",
+price: "₹499",
+toneClass: "box-tone--burgundy",
+boxHex: "#6a1426",
+ribbonHex: "#8c2038",
+finish: "Burgundy box · matching burgundy satin ribbon",
+photo: "/src/assets/images/memoriva_luxury_box_1797260921294.jpg",
+photoAlt: "MEMORIVA Luxury burgundy gift box with matching burgundy satin ribbon, mini magazine, handwritten letters, QR voice card and keepsake",
+caption: "Luxury · Burgundy box with matching burgundy satin ribbon",
+feeling: "A complete emotional experience that someone can keep forever.",
+items: [
+"6 personalised photo prints",
+"1 premium personalised mini magazine",
+"3 handwritten letters",
+"1 QR music card",
+"1 QR voice-message card",
+"3 chocolates",
+"1 personalised keychain or bracelet",
+"1 special surprise envelope",
+"Burgundy decorative filler",
+"Premium MEMORIVA brand card"
+]
+}
+};
+var EMAIL_ADDR = ["hi.memoriva03", "gmail.com"].join("@");
+var STORAGE_KEY = "memoriva_order_draft_v1";
+function buildWaUrl(text) {
+var parts = ["91", "983", "638", "5696"];
+var base = "https://wa.me/" + parts.join("");
+if (!text) return base;
+return base + "?text=" + encodeURIComponent(text);
+}
+function prefersReducedMotion() {
+try {
+return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+} catch (e) {
+return false;
+}
+}
+var defaultChatGreeting = "Hello MEMORIVA, I\u2019d like to know more about ordering a personalised gift box.";
+var footerWa = document.getElementById("footer-whatsapp-link");
+var mobileWa = document.getElementById("mobile-whatsapp-btn");
+if (footerWa) footerWa.href = buildWaUrl(defaultChatGreeting);
+if (mobileWa) mobileWa.href = buildWaUrl(defaultChatGreeting);
+document.querySelectorAll(".box-card-photo").forEach(function (img) {
+img.addEventListener("error", function () {
+if (img.parentElement) img.parentElement.classList.add("is-fallback");
+});
+});
+try {
+var pageUrl = window.location.origin + window.location.pathname;
+var canonical = document.createElement("link");
+canonical.rel = "canonical";
+canonical.href = pageUrl;
+document.head.appendChild(canonical);
+var ogUrl = document.createElement("meta");
+ogUrl.setAttribute("property", "og:url");
+ogUrl.setAttribute("content", pageUrl);
+document.head.appendChild(ogUrl);
+} catch (e) {
+}
+var menuToggle = document.getElementById("menu-toggle");
+var mobileNav = document.getElementById("mobile-nav");
+if (menuToggle && mobileNav) {
+menuToggle.addEventListener("click", function () {
+var expanded = menuToggle.getAttribute("aria-expanded") === "true";
+menuToggle.setAttribute("aria-expanded", String(!expanded));
+mobileNav.classList.toggle("is-open", !expanded);
+});
+mobileNav.querySelectorAll("a").forEach(function (link) {
+link.addEventListener("click", function () {
+menuToggle.setAttribute("aria-expanded", "false");
+mobileNav.classList.remove("is-open");
+});
+});
+document.addEventListener("keydown", function (e) {
+if (e.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+menuToggle.setAttribute("aria-expanded", "false");
+mobileNav.classList.remove("is-open");
+menuToggle.focus();
+}
+});
+}
+var orderSection = document.getElementById("order");
+var occasionSelect = document.getElementById("order-occasion");
+function scrollToOrder(focusEl) {
+if (!orderSection) return;
+try {
+orderSection.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+} catch (e) {
+orderSection.scrollIntoView();
+}
+if (focusEl && typeof focusEl.focus === "function") {
+setTimeout(function () {
+try {
+focusEl.focus({ preventScroll: true });
+} catch (e) {
+focusEl.focus();
+}
+}, prefersReducedMotion() ? 0 : 420);
+}
+}
+function selectBoxInForm(boxName) {
+if (!BOXES[boxName]) return;
+var radio = document.querySelector('input[name="box"][value="' + boxName + '"]');
+if (radio) {
+radio.checked = true;
+updateProgress();
+saveDraft();
+}
+scrollToOrder(radio);
+}
+var occasionChips = document.querySelectorAll(".occasion-chip");
+occasionChips.forEach(function (chip) {
+chip.addEventListener("click", function () {
+var val = chip.getAttribute("data-occasion");
+occasionChips.forEach(function (c) {
+c.setAttribute("aria-pressed", String(c === chip));
+});
+if (occasionSelect && val) {
+occasionSelect.value = val;
+clearFieldError(occasionSelect, "err-occasion");
+updateProgress();
+saveDraft();
+}
+scrollToOrder(occasionSelect);
+});
+});
+document.querySelectorAll("[data-choose-box]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+var boxName = btn.getAttribute("data-choose-box");
+openBoxPage(boxName, true);
+});
+});
+var helperWho = null;
+var helperSay = null;
+var helperResult = document.getElementById("helper-result");
+var helperRecTitle = document.getElementById("helper-rec-title");
+var helperRecReason = document.getElementById("helper-rec-reason");
+var helperChooseBtn = document.getElementById("helper-choose-btn");
+function computeRecommendation(who, say) {
+if (!who || !say) return null;
+if (say === "Everything") {
+var luxReasons = {
+Couple: "Luxury holds six photographs, a mini magazine, three handwritten letters and a voice-message card to tell your whole story together.",
+Friend: "Luxury brings six photos, a mini magazine, three handwritten letters, a voice note and a keepsake bracelet or keychain in one box.",
+Family: "Luxury keeps six family photos, a mini magazine, three handwritten letters and your own voice message for them to keep forever."
+};
+return { box: "Luxury", reason: luxReasons[who] };
+}
+if (say === "A lot") {
+var premReasons = {
+Couple: "Premium pairs four photographs with a mini newspaper of your story, two handwritten cards and a photo strip.",
+Friend: "Premium turns your memories together into a mini newspaper, four photo prints, a photo strip and two handwritten cards.",
+Family: "Premium gathers four family photographs, a mini newspaper of your story and two handwritten message cards in one matte black box."
+};
+return { box: "Premium", reason: premReasons[who] };
+}
+var classicReasons = {
+Couple: "Classic keeps it intimate with two photographs, a handwritten love card, your favourite song on a QR card and a chocolate.",
+Friend: "Classic is a thoughtful small box with two photo prints, a handwritten message card, a QR music card and a chocolate.",
+Family: "Classic offers a warm gesture with two photo prints, a handwritten message card, a favourite song card and a chocolate."
+};
+return { box: "Classic", reason: classicReasons[who] };
+}
+function renderHelperRecommendation() {
+var rec = computeRecommendation(helperWho, helperSay);
+if (!rec || !helperResult) return;
+var info = BOXES[rec.box];
+helperRecTitle.textContent = info.name + " (" + info.price + ")";
+helperRecReason.textContent = rec.reason;
+helperChooseBtn.textContent = "Choose " + info.name;
+helperChooseBtn.setAttribute("data-rec-box", info.name);
+helperResult.hidden = false;
+document.querySelectorAll("[data-box-card]").forEach(function (card) {
+card.classList.toggle("is-recommended", card.getAttribute("data-box-card") === info.name);
+});
+}
+document.querySelectorAll("[data-helper-who]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+helperWho = btn.getAttribute("data-helper-who");
+document.querySelectorAll("[data-helper-who]").forEach(function (b) {
+b.setAttribute("aria-pressed", String(b === btn));
+});
+renderHelperRecommendation();
+});
+});
+document.querySelectorAll("[data-helper-say]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+helperSay = btn.getAttribute("data-helper-say");
+document.querySelectorAll("[data-helper-say]").forEach(function (b) {
+b.setAttribute("aria-pressed", String(b === btn));
+});
+renderHelperRecommendation();
+});
+});
+if (helperChooseBtn) {
+helperChooseBtn.addEventListener("click", function () {
+var boxName = helperChooseBtn.getAttribute("data-rec-box");
+if (boxName) openBoxPage(boxName, true);
+});
+}
+var stageSvg = document.getElementById("stage-svg");
+var stageCaption = document.getElementById("stage-caption");
+var boxToggleBtn = document.getElementById("box-toggle-btn");
+var insideTabs = document.querySelectorAll("[data-inside-tab]");
+var insideName = document.getElementById("inside-box-name");
+var insidePrice = document.getElementById("inside-box-price");
+var insideFeeling = document.getElementById("inside-box-feeling");
+var insideList = document.getElementById("inside-box-list");
+var insideOrderBtn = document.getElementById("inside-order-btn");
+var currentBox = "Classic";
+var isBoxOpen = false;
+var switchTimer = null;
+function setBoxOpenState(open) {
+isBoxOpen = Boolean(open);
+if (stageSvg) stageSvg.classList.toggle("is-open", isBoxOpen);
+if (boxToggleBtn) {
+boxToggleBtn.setAttribute("aria-expanded", String(isBoxOpen));
+boxToggleBtn.textContent = isBoxOpen ? "Close the box" : "Open the box";
+}
+}
+function applyInsideBoxData(boxKey) {
+var info = BOXES[boxKey];
+if (!info || !stageSvg) return;
+currentBox = boxKey;
+stageSvg.classList.remove("box-tone--white", "box-tone--black", "box-tone--burgundy");
+stageSvg.classList.add(info.toneClass);
+stageSvg.setAttribute("aria-label", "Interactive illustration of the " + info.name + " gift box");
+stageSvg.querySelectorAll(".gift--premium").forEach(function (el) {
+el.classList.toggle("is-hidden-tier", boxKey !== "Premium");
+});
+stageSvg.querySelectorAll(".gift--luxury").forEach(function (el) {
+el.classList.toggle("is-hidden-tier", boxKey !== "Luxury");
+});
+if (stageCaption) stageCaption.textContent = info.caption;
+if (insideName) insideName.textContent = info.name;
+if (insidePrice) insidePrice.textContent = info.price;
+if (insideFeeling) insideFeeling.textContent = info.feeling;
+if (insideOrderBtn) insideOrderBtn.setAttribute("data-choose-box", info.name);
+if (insideList) {
+insideList.innerHTML = "";
+info.items.forEach(function (itemText) {
+var li = document.createElement("li");
+li.textContent = itemText;
+insideList.appendChild(li);
+});
+}
+}
+insideTabs.forEach(function (tab) {
+tab.addEventListener("click", function () {
+var targetBox = tab.getAttribute("data-inside-tab");
+if (!targetBox || targetBox === currentBox) return;
+insideTabs.forEach(function (t) {
+t.setAttribute("aria-pressed", String(t === tab));
+});
+if (switchTimer) {
+clearTimeout(switchTimer);
+switchTimer = null;
+}
+if (prefersReducedMotion()) {
+applyInsideBoxData(targetBox);
+setBoxOpenState(true);
+return;
+}
+var wasOpen = isBoxOpen;
+setBoxOpenState(false);
+switchTimer = setTimeout(function () {
+applyInsideBoxData(targetBox);
+requestAnimationFrame(function () {
+setBoxOpenState(true);
+});
+}, wasOpen ? 360 : 60);
+});
+});
+if (boxToggleBtn) {
+boxToggleBtn.addEventListener("click", function () {
+setBoxOpenState(!isBoxOpen);
+});
+}
+var autoOpened = false;
+var insideSection = document.getElementById("inside");
+if (insideSection) {
+try {
+if ("IntersectionObserver" in window) {
+var boxObserver = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.isIntersecting && !autoOpened) {
+autoOpened = true;
+setBoxOpenState(true);
+boxObserver.disconnect();
+}
+});
+}, { threshold: 0.35 });
+boxObserver.observe(insideSection);
+} else {
+setBoxOpenState(true);
+}
+} catch (e) {
+setBoxOpenState(true);
+}
+}
+var form = document.getElementById("order-form");
+var nameInput = document.getElementById("order-name");
+var contactInput = document.getElementById("order-contact");
+var cityInput = document.getElementById("order-city");
+var dateInput = document.getElementById("order-date");
+var storyInput = document.getElementById("order-story");
+var errorsBanner = document.getElementById("form-errors-banner");
+var draftStatus = document.getElementById("draft-status");
+var clearDraftBtn = document.getElementById("clear-draft-btn");
+var orderSummary = document.getElementById("order-summary");
+var sumBox = document.getElementById("sum-box");
+var sumPrice = document.getElementById("sum-price");
+var sumOccasion = document.getElementById("sum-occasion");
+var sumDate = document.getElementById("sum-date");
+var messagePreview = document.getElementById("message-preview");
+var sendWhatsappBtn = document.getElementById("send-whatsapp-btn");
+var sendEmailBtn = document.getElementById("send-email-btn");
+var copyMessageBtn = document.getElementById("copy-message-btn");
+var copyFeedback = document.getElementById("copy-feedback");
+var prog1 = document.getElementById("prog-1");
+var prog2 = document.getElementById("prog-2");
+var prog3 = document.getElementById("prog-3");
+var lastGeneratedMessage = "";
+function getSelectedBoxName() {
+var checked = document.querySelector('input[name="box"]:checked');
+return checked ? checked.value : "Classic";
+}
+function getFormData() {
+return {
+box: getSelectedBoxName(),
+occasion: occasionSelect ? occasionSelect.value.trim() : "",
+date: dateInput ? dateInput.value.trim() : "",
+name: nameInput ? nameInput.value.trim() : "",
+contact: contactInput ? contactInput.value.trim() : "",
+city: cityInput ? cityInput.value.trim() : "",
+story: storyInput ? storyInput.value.trim() : ""
+};
+}
+function updateProgress() {
+var data = getFormData();
+if (prog1) prog1.classList.toggle("is-done", Boolean(data.box && data.occasion));
+if (prog2) prog2.classList.toggle("is-done", Boolean(data.name && data.contact && data.city));
+if (prog3) prog3.classList.toggle("is-done", Boolean(data.story));
+}
+function saveDraft() {
+var data = getFormData();
+var hasContent = Boolean(data.occasion || data.date || data.name || data.contact || data.city || data.story || data.box !== "Classic");
+try {
+if (hasContent) {
+window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+if (draftStatus) draftStatus.textContent = "Draft saved on this device";
+if (clearDraftBtn) clearDraftBtn.hidden = false;
+}
+} catch (e) {
+}
+}
+function restoreDraft() {
+try {
+var raw = window.localStorage.getItem(STORAGE_KEY);
+if (!raw) return;
+var data = JSON.parse(raw);
+if (!data || typeof data !== "object") return;
+if (data.box && BOXES[data.box]) {
+var radio = document.querySelector('input[name="box"][value="' + data.box + '"]');
+if (radio) radio.checked = true;
+}
+if (occasionSelect && typeof data.occasion === "string") occasionSelect.value = data.occasion;
+if (dateInput && typeof data.date === "string") dateInput.value = data.date;
+if (nameInput && typeof data.name === "string") nameInput.value = data.name;
+if (contactInput && typeof data.contact === "string") contactInput.value = data.contact;
+if (cityInput && typeof data.city === "string") cityInput.value = data.city;
+if (storyInput && typeof data.story === "string") storyInput.value = data.story;
+if (draftStatus) draftStatus.textContent = "Saved draft restored";
+if (clearDraftBtn) clearDraftBtn.hidden = false;
+updateProgress();
+} catch (e) {
+}
+}
+function clearFieldError(inputEl, errorId) {
+if (inputEl) inputEl.removeAttribute("aria-invalid");
+var errEl = document.getElementById(errorId);
+if (errEl) errEl.textContent = "";
+}
+function setFieldError(inputEl, errorId, message) {
+if (inputEl) inputEl.setAttribute("aria-invalid", "true");
+var errEl = document.getElementById(errorId);
+if (errEl) errEl.textContent = message;
+}
+function buildOrderMessage(data) {
+var boxInfo = BOXES[data.box] || BOXES.Classic;
+var dateText = data.date || "Flexible";
+var storyText = data.story || "I'll share the details soon";
+return [
+"Hello MEMORIVA, I'd like to order a personalised gift.",
+"Box: " + boxInfo.name + " (" + boxInfo.price + ")",
+"Occasion: " + data.occasion,
+"Needed by: " + dateText,
+"Name: " + data.name,
+"Contact: " + data.contact,
+"City: " + data.city,
+"My story: " + storyText,
+"I'll send my photos here next."
+].join("\n");
+}
+var dateHint = document.getElementById("hint-date");
+function getTodayIso() {
+var now = new Date();
+var y = now.getFullYear();
+var m = String(now.getMonth() + 1).padStart(2, "0");
+var d = String(now.getDate()).padStart(2, "0");
+return y + "-" + m + "-" + d;
+}
+if (dateInput) {
+dateInput.min = getTodayIso();
+}
+function updateDateHint() {
+if (!dateInput || !dateHint) return;
+var val = dateInput.value;
+if (!val) {
+dateHint.textContent = "";
+return;
+}
+var chosen = new Date(val + "T00:00:00");
+var today = new Date(getTodayIso() + "T00:00:00");
+var diffDays = Math.round((chosen - today) / 86400000);
+if (diffDays >= 0 && diffDays <= 3) {
+dateHint.textContent = "Need it soon? Send your WhatsApp message right away so we can check availability for your date.";
+} else {
+dateHint.textContent = "";
+}
+}
+function isValidContact(val) {
+if (!val) return false;
+var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+var digits = val.replace(/\D/g, "");
+var isPhone = digits.length >= 10 && digits.length <= 15;
+return isEmail || isPhone;
+}
+if (form) {
+form.addEventListener("input", function (e) {
+var target = e.target;
+if (target === nameInput) clearFieldError(nameInput, "err-name");
+if (target === contactInput) clearFieldError(contactInput, "err-contact");
+if (target === cityInput) clearFieldError(cityInput, "err-city");
+if (target === occasionSelect) clearFieldError(occasionSelect, "err-occasion");
+if (target === dateInput) updateDateHint();
+updateProgress();
+saveDraft();
+});
+form.addEventListener("change", function (e) {
+if (e.target === occasionSelect) clearFieldError(occasionSelect, "err-occasion");
+if (e.target === dateInput) updateDateHint();
+updateProgress();
+saveDraft();
+});
+form.addEventListener("submit", function (e) {
+e.preventDefault();
+var data = getFormData();
+var errors = [];
+var firstInvalid = null;
+if (!data.occasion) {
+setFieldError(occasionSelect, "err-occasion", "Please choose an occasion so we know what you are celebrating.");
+errors.push("occasion");
+if (!firstInvalid) firstInvalid = occasionSelect;
+} else {
+clearFieldError(occasionSelect, "err-occasion");
+}
+if (!data.name) {
+setFieldError(nameInput, "err-name", "Please enter your name.");
+errors.push("name");
+if (!firstInvalid) firstInvalid = nameInput;
+} else {
+clearFieldError(nameInput, "err-name");
+}
+if (!isValidContact(data.contact)) {
+setFieldError(contactInput, "err-contact", "Please enter a 10-digit phone number or a valid email address.");
+errors.push("phone or email");
+if (!firstInvalid) firstInvalid = contactInput;
+} else {
+clearFieldError(contactInput, "err-contact");
+}
+if (!data.city) {
+setFieldError(cityInput, "err-city", "Please enter your city.");
+errors.push("city");
+if (!firstInvalid) firstInvalid = cityInput;
+} else {
+clearFieldError(cityInput, "err-city");
+}
+if (errors.length > 0) {
+if (errorsBanner) {
+errorsBanner.textContent = "Please fill in your " + errors.join(", ") + " before preparing the order.";
+errorsBanner.hidden = false;
+}
+if (orderSummary) orderSummary.hidden = true;
+if (firstInvalid) firstInvalid.focus();
+return;
+}
+if (errorsBanner) {
+errorsBanner.hidden = true;
+errorsBanner.textContent = "";
+}
+var boxInfo = BOXES[data.box] || BOXES.Classic;
+var message = buildOrderMessage(data);
+lastGeneratedMessage = message;
+if (sumBox) sumBox.textContent = boxInfo.name;
+if (sumPrice) sumPrice.textContent = boxInfo.price;
+if (sumOccasion) sumOccasion.textContent = data.occasion;
+if (sumDate) sumDate.textContent = data.date || "Flexible";
+if (messagePreview) messagePreview.textContent = message;
+if (sendWhatsappBtn) sendWhatsappBtn.href = buildWaUrl(message);
+if (sendEmailBtn) {
+var subject = "MEMORIVA Order — " + boxInfo.name + " (" + boxInfo.price + ")";
+sendEmailBtn.href = "mailto:" + EMAIL_ADDR + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+}
+if (copyFeedback) copyFeedback.textContent = "";
+if (orderSummary) {
+orderSummary.hidden = false;
+try {
+orderSummary.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+} catch (err) {
+orderSummary.scrollIntoView();
+}
+}
+saveDraft();
+});
+}
+if (clearDraftBtn) {
+clearDraftBtn.addEventListener("click", function () {
+try {
+window.localStorage.removeItem(STORAGE_KEY);
+} catch (e) {
+}
+if (form) form.reset();
+if (orderSummary) orderSummary.hidden = true;
+if (errorsBanner) errorsBanner.hidden = true;
+if (draftStatus) draftStatus.textContent = "Draft cleared";
+clearDraftBtn.hidden = true;
+occasionChips.forEach(function (c) {
+c.setAttribute("aria-pressed", "false");
+});
+updateProgress();
+});
+}
+if (copyMessageBtn) {
+copyMessageBtn.addEventListener("click", function () {
+if (!lastGeneratedMessage) return;
+function showCopied(ok) {
+if (!copyFeedback) return;
+copyFeedback.textContent = ok
+? "Message copied. You can paste it into WhatsApp or email."
+: "Could not copy automatically. Please select the message above and copy it.";
+}
+function fallbackCopy(text) {
+try {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.left = "-9999px";
+document.body.appendChild(ta);
+ta.select();
+var copied = document.execCommand("copy");
+document.body.removeChild(ta);
+showCopied(Boolean(copied));
+} catch (err) {
+showCopied(false);
+}
+}
+try {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+navigator.clipboard.writeText(lastGeneratedMessage).then(function () {
+showCopied(true);
+}).catch(function () {
+fallbackCopy(lastGeneratedMessage);
+});
+} else {
+fallbackCopy(lastGeneratedMessage);
+}
+} catch (e) {
+fallbackCopy(lastGeneratedMessage);
+}
+});
+}
+if (sendWhatsappBtn) {
+sendWhatsappBtn.addEventListener("click", function () {
+if (copyFeedback) {
+copyFeedback.textContent = "WhatsApp opened. Send the pre-filled message, then attach your photographs in the same chat.";
+}
+});
+}
+restoreDraft();
+updateDateHint();
+updateProgress();
+var storefrontView = document.getElementById("storefront-view");
+var boxPageView = document.getElementById("box-page-view");
+var bpBackBtn = document.getElementById("bp-back-btn");
+var bpPhotoWrap = document.getElementById("bp-photo-wrap");
+var bpArtWrap = document.getElementById("bp-art-wrap");
+var bpPhoto = document.getElementById("bp-photo");
+var bpArtSvg = document.getElementById("bp-art-svg");
+var bpViewToggle = document.getElementById("bp-view-toggle");
+var bpSwatchBox = document.getElementById("bp-swatch-box");
+var bpSwatchRibbon = document.getElementById("bp-swatch-ribbon");
+var bpFinishText = document.getElementById("bp-finish-text");
+var bpContentsHeading = document.getElementById("bp-contents-heading");
+var bpContentsList = document.getElementById("bp-contents-list");
+var bpHeading = document.getElementById("bp-heading");
+var bpPrice = document.getElementById("bp-price");
+var bpFeeling = document.getElementById("bp-feeling");
+var bpLegend = document.getElementById("bp-personalise-legend");
+var bpPrepareBtn = document.getElementById("bp-prepare-btn");
+var bpPreviewKicker = document.getElementById("bp-preview-kicker");
+var bpPreviewTitle = document.getElementById("bp-preview-title");
+var bpPreviewBody = document.getElementById("bp-preview-body");
+var bpPreviewMeta = document.getElementById("bp-preview-meta");
+var bpForm = document.getElementById("bp-form");
+var bpErrorsBanner = document.getElementById("bp-errors-banner");
+var bpRecipient = document.getElementById("bp-recipient");
+var bpOccasion = document.getElementById("bp-occasion");
+var bpDate = document.getElementById("bp-date");
+var bpDateHint = document.getElementById("bp-hint-date");
+var bpName = document.getElementById("bp-name");
+var bpContact = document.getElementById("bp-contact");
+var bpCity = document.getElementById("bp-city");
+var bpDraftStatus = document.getElementById("bp-draft-status");
+var bpClassicSong = document.getElementById("bp-classic-song");
+var bpClassicCard = document.getElementById("bp-classic-card");
+var bpPremiumHeadline = document.getElementById("bp-premium-headline");
+var bpPremiumSong = document.getElementById("bp-premium-song");
+var bpPremiumCards = document.getElementById("bp-premium-cards");
+var bpLuxuryMag = document.getElementById("bp-luxury-mag");
+var bpLuxuryLetters = document.getElementById("bp-luxury-letters");
+var bpLuxuryEngrave = document.getElementById("bp-luxury-engrave");
+var bpLuxurySong = document.getElementById("bp-luxury-song");
+var bpLuxuryVoice = document.getElementById("bp-luxury-voice");
+var bpLuxuryEnvelope = document.getElementById("bp-luxury-envelope");
+var bpSummary = document.getElementById("bp-summary");
+var bpSumBox = document.getElementById("bp-sum-box");
+var bpSumPrice = document.getElementById("bp-sum-price");
+var bpSumOccasion = document.getElementById("bp-sum-occasion");
+var bpSumDate = document.getElementById("bp-sum-date");
+var bpMessagePreview = document.getElementById("bp-message-preview");
+var bpSendWhatsapp = document.getElementById("bp-send-whatsapp");
+var bpSendEmail = document.getElementById("bp-send-email");
+var bpCopyBtn = document.getElementById("bp-copy-btn");
+var bpCopyFeedback = document.getElementById("bp-copy-feedback");
+var bpSubmitArea = document.getElementById("bp-submit-area");
+var mobileBarPriceLink = document.querySelector(".mobile-bar-price");
+var DEFAULT_TITLE = "MEMORIVA — Personalised Gift Boxes & Memories";
+var activeBoxPage = null;
+var lastBoxPageMessage = "";
+if (bpDate) bpDate.min = getTodayIso();
+function syncSharedFieldsToBoxPage() {
+if (bpOccasion && occasionSelect && occasionSelect.value && !bpOccasion.value) {
+bpOccasion.value = occasionSelect.value;
+}
+if (bpDate && dateInput && dateInput.value && !bpDate.value) {
+bpDate.value = dateInput.value;
+}
+if (bpName && nameInput && nameInput.value && !bpName.value) {
+bpName.value = nameInput.value;
+}
+if (bpContact && contactInput && contactInput.value && !bpContact.value) {
+bpContact.value = contactInput.value;
+}
+if (bpCity && cityInput && cityInput.value && !bpCity.value) {
+bpCity.value = cityInput.value;
+}
+}
+function syncSharedFieldsFromBoxPage() {
+if (activeBoxPage) {
+var radio = document.querySelector('input[name="box"][value="' + activeBoxPage + '"]');
+if (radio) radio.checked = true;
+}
+if (occasionSelect && bpOccasion && bpOccasion.value) occasionSelect.value = bpOccasion.value;
+if (dateInput && bpDate && bpDate.value) dateInput.value = bpDate.value;
+if (nameInput && bpName && bpName.value) nameInput.value = bpName.value;
+if (contactInput && bpContact && bpContact.value) contactInput.value = bpContact.value;
+if (cityInput && bpCity && bpCity.value) cityInput.value = bpCity.value;
+updateProgress();
+saveDraft();
+if (bpDraftStatus) bpDraftStatus.textContent = "Details saved on this device";
+}
+function getSelectedKeepsake() {
+var checked = document.querySelector('input[name="bp-keepsake"]:checked');
+return checked ? checked.value : "Keychain";
+}
+function updateBoxDateHint() {
+if (!bpDate || !bpDateHint) return;
+var val = bpDate.value;
+if (!val) {
+bpDateHint.textContent = "";
+return;
+}
+var chosen = new Date(val + "T00:00:00");
+var today = new Date(getTodayIso() + "T00:00:00");
+var diffDays = Math.round((chosen - today) / 86400000);
+bpDateHint.textContent = (diffDays >= 0 && diffDays <= 3)
+? "Need it soon? Send your WhatsApp message right away so we can check availability for your date."
+: "";
+}
+function updateLivePreview() {
+if (!activeBoxPage) return;
+var recipient = (bpRecipient && bpRecipient.value.trim()) || "Someone special";
+var occasion = (bpOccasion && bpOccasion.value) || "A special day";
+if (activeBoxPage === "Classic") {
+var songC = (bpClassicSong && bpClassicSong.value.trim()) || "Your favourite song";
+var msgC = (bpClassicCard && bpClassicCard.value.trim()) || "Your handwritten message card will be written with care in your own words.";
+if (bpPreviewKicker) bpPreviewKicker.textContent = "Classic handwritten card preview";
+if (bpPreviewTitle) bpPreviewTitle.textContent = "For " + recipient + " · " + occasion;
+if (bpPreviewBody) bpPreviewBody.textContent = "\u201c" + msgC.slice(0, 140) + (msgC.length > 140 ? "\u2026" : "") + "\u201d";
+if (bpPreviewMeta) bpPreviewMeta.textContent = "QR music card · " + songC + " · 2 photo prints";
+return;
+}
+if (activeBoxPage === "Premium") {
+var songP = (bpPremiumSong && bpPremiumSong.value.trim()) || "Your favourite song";
+var storyP = (bpPremiumHeadline && bpPremiumHeadline.value.trim()) || "Your mini personalised newspaper headline and favourite memories together.";
+if (bpPreviewKicker) bpPreviewKicker.textContent = "Premium mini newspaper preview";
+if (bpPreviewTitle) bpPreviewTitle.textContent = "The Story of " + recipient;
+if (bpPreviewBody) bpPreviewBody.textContent = "\u201c" + storyP.slice(0, 140) + (storyP.length > 140 ? "\u2026" : "") + "\u201d";
+if (bpPreviewMeta) bpPreviewMeta.textContent = "QR music card · " + songP + " · 4 prints + photo strip";
+return;
+}
+var songL = (bpLuxurySong && bpLuxurySong.value.trim()) || "Your favourite song";
+var magL = (bpLuxuryMag && bpLuxuryMag.value.trim()) || "Your custom mini magazine cover, three handwritten letters and voice-message keepsake.";
+var keepsake = getSelectedKeepsake();
+var engrave = bpLuxuryEngrave && bpLuxuryEngrave.value.trim();
+if (bpPreviewKicker) bpPreviewKicker.textContent = "Luxury mini magazine preview";
+if (bpPreviewTitle) bpPreviewTitle.textContent = recipient + " · " + occasion + " Edition";
+if (bpPreviewBody) bpPreviewBody.textContent = "\u201c" + magL.slice(0, 140) + (magL.length > 140 ? "\u2026" : "") + "\u201d";
+if (bpPreviewMeta) bpPreviewMeta.textContent = "Personalised " + keepsake + (engrave ? " (" + engrave + ")" : "") + " · QR music (" + songL + ") & voice card";
+}
+function composeBoxPersonalisedStory(boxName) {
+var lines = [];
+var recipient = bpRecipient ? bpRecipient.value.trim() : "";
+if (recipient) lines.push("For: " + recipient);
+if (boxName === "Classic") {
+var cSong = bpClassicSong ? bpClassicSong.value.trim() : "";
+var cCard = bpClassicCard ? bpClassicCard.value.trim() : "";
+if (cSong) lines.push("QR song: " + cSong);
+if (cCard) lines.push("Handwritten card: " + cCard);
+} else if (boxName === "Premium") {
+var pNews = bpPremiumHeadline ? bpPremiumHeadline.value.trim() : "";
+var pSong = bpPremiumSong ? bpPremiumSong.value.trim() : "";
+var pCards = bpPremiumCards ? bpPremiumCards.value.trim() : "";
+if (pNews) lines.push("Mini newspaper: " + pNews);
+if (pSong) lines.push("QR song: " + pSong);
+if (pCards) lines.push("2 handwritten cards: " + pCards);
+} else if (boxName === "Luxury") {
+var lMag = bpLuxuryMag ? bpLuxuryMag.value.trim() : "";
+var lLetters = bpLuxuryLetters ? bpLuxuryLetters.value.trim() : "";
+var lKeep = getSelectedKeepsake();
+var lEngrave = bpLuxuryEngrave ? bpLuxuryEngrave.value.trim() : "";
+var lSong = bpLuxurySong ? bpLuxurySong.value.trim() : "";
+var lVoice = bpLuxuryVoice ? bpLuxuryVoice.value : "";
+var lEnv = bpLuxuryEnvelope ? bpLuxuryEnvelope.value.trim() : "";
+lines.push("Keepsake: " + lKeep + (lEngrave ? " (" + lEngrave + ")" : ""));
+if (lMag) lines.push("Mini magazine: " + lMag);
+if (lLetters) lines.push("3 handwritten letters: " + lLetters);
+if (lSong) lines.push("QR song: " + lSong);
+if (lVoice) lines.push("QR voice card: " + lVoice);
+if (lEnv) lines.push("Surprise envelope: " + lEnv);
+}
+return lines.length > 0 ? lines.join(" | ") : "";
+}
+function renderBoxPage(boxName) {
+var info = BOXES[boxName];
+if (!info || !boxPageView || !storefrontView) return;
+activeBoxPage = info.name;
+storefrontView.hidden = true;
+boxPageView.hidden = false;
+document.title = "MEMORIVA " + info.name + " Box (" + info.price + ") — Personalise & Order";
+if (bpPhoto) {
+bpPhoto.src = info.photo;
+bpPhoto.alt = info.photoAlt;
+}
+if (bpArtSvg) {
+bpArtSvg.classList.remove("box-tone--white", "box-tone--black", "box-tone--burgundy");
+bpArtSvg.classList.add(info.toneClass);
+bpArtSvg.setAttribute("aria-label", "Illustrated MEMORIVA " + info.name + " gift box");
+}
+if (bpPhotoWrap) bpPhotoWrap.hidden = false;
+if (bpArtWrap) bpArtWrap.hidden = true;
+if (bpViewToggle) {
+bpViewToggle.setAttribute("aria-pressed", "false");
+bpViewToggle.textContent = "View box illustration";
+}
+if (bpSwatchBox) bpSwatchBox.style.backgroundColor = info.boxHex;
+if (bpSwatchRibbon) bpSwatchRibbon.style.backgroundColor = info.ribbonHex;
+if (bpFinishText) bpFinishText.textContent = info.finish;
+if (bpHeading) bpHeading.textContent = info.name + " Box";
+if (bpPrice) bpPrice.textContent = info.price;
+if (bpFeeling) bpFeeling.textContent = info.feeling;
+if (bpLegend) bpLegend.textContent = "2 · Personalise your " + info.name + " box";
+if (bpPrepareBtn) bpPrepareBtn.textContent = "Prepare my " + info.name + " order";
+if (bpContentsHeading) bpContentsHeading.textContent = "Inside your " + info.name + " box";
+if (bpContentsList) {
+bpContentsList.innerHTML = "";
+info.items.forEach(function (itemText) {
+var li = document.createElement("li");
+li.textContent = itemText;
+bpContentsList.appendChild(li);
+});
+}
+document.querySelectorAll("[data-box-route]").forEach(function (link) {
+if (link.getAttribute("data-box-route") === info.name) {
+link.setAttribute("aria-current", "page");
+} else {
+link.removeAttribute("aria-current");
+}
+});
+document.querySelectorAll("[data-tier-fields]").forEach(function (group) {
+group.hidden = group.getAttribute("data-tier-fields") !== info.name;
+});
+if (bpSummary) bpSummary.hidden = true;
+if (bpErrorsBanner) bpErrorsBanner.hidden = true;
+if (mobileBarPriceLink) {
+mobileBarPriceLink.textContent = info.name + " · " + info.price;
+mobileBarPriceLink.setAttribute("href", "#bp-form");
+}
+syncSharedFieldsToBoxPage();
+updateBoxDateHint();
+updateLivePreview();
+window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+function showStorefront(scrollTargetId) {
+activeBoxPage = null;
+if (boxPageView) boxPageView.hidden = true;
+if (storefrontView) storefrontView.hidden = false;
+document.title = DEFAULT_TITLE;
+if (mobileBarPriceLink) {
+mobileBarPriceLink.textContent = "Order from ₹199";
+mobileBarPriceLink.setAttribute("href", "#order");
+}
+if (scrollTargetId) {
+var target = document.getElementById(scrollTargetId);
+if (target) {
+try {
+target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+} catch (e) {
+target.scrollIntoView();
+}
+return;
+}
+}
+window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+function openBoxPage(boxName, pushHash) {
+var info = BOXES[boxName];
+if (!info) return;
+if (pushHash) {
+var targetHash = "#box/" + info.slug;
+if (window.location.hash !== targetHash) {
+window.location.hash = targetHash;
+return;
+}
+}
+renderBoxPage(info.name);
+}
+function resolveHashRoute() {
+var h = (window.location.hash || "").toLowerCase();
+if (h === "#box/classic") {
+renderBoxPage("Classic");
+return;
+}
+if (h === "#box/premium") {
+renderBoxPage("Premium");
+return;
+}
+if (h === "#box/luxury") {
+renderBoxPage("Luxury");
+return;
+}
+if (activeBoxPage) {
+var targetId = h.replace(/^#/, "");
+showStorefront(targetId && targetId !== "top" ? targetId : null);
+}
+}
+window.addEventListener("hashchange", resolveHashRoute);
+if (bpBackBtn) {
+bpBackBtn.addEventListener("click", function () {
+try {
+window.location.hash = "#collections";
+} catch (e) {
+showStorefront("collections");
+}
+});
+}
+if (bpViewToggle && bpPhotoWrap && bpArtWrap) {
+bpViewToggle.addEventListener("click", function () {
+var showingArt = bpViewToggle.getAttribute("aria-pressed") === "true";
+bpViewToggle.setAttribute("aria-pressed", String(!showingArt));
+bpPhotoWrap.hidden = !showingArt;
+bpArtWrap.hidden = showingArt;
+bpViewToggle.textContent = showingArt ? "View box illustration" : "View studio photo";
+});
+}
+document.querySelectorAll('.site-header a[href^="#"], .site-footer a[href^="#"]').forEach(function (anchor) {
+anchor.addEventListener("click", function () {
+var href = anchor.getAttribute("href") || "";
+if (activeBoxPage && !href.startsWith("#box/")) {
+var targetId = href.replace(/^#/, "");
+showStorefront(targetId && targetId !== "top" ? targetId : null);
+}
+});
+});
+if (bpForm) {
+bpForm.addEventListener("input", function (e) {
+var t = e.target;
+if (t === bpName) clearFieldError(bpName, "bp-err-name");
+if (t === bpContact) clearFieldError(bpContact, "bp-err-contact");
+if (t === bpCity) clearFieldError(bpCity, "bp-err-city");
+if (t === bpOccasion) clearFieldError(bpOccasion, "bp-err-occasion");
+if (t === bpDate) updateBoxDateHint();
+updateLivePreview();
+syncSharedFieldsFromBoxPage();
+});
+bpForm.addEventListener("change", function (e) {
+if (e.target === bpOccasion) clearFieldError(bpOccasion, "bp-err-occasion");
+if (e.target === bpDate) updateBoxDateHint();
+updateLivePreview();
+syncSharedFieldsFromBoxPage();
+});
+bpForm.addEventListener("submit", function (e) {
+e.preventDefault();
+var boxName = activeBoxPage || "Classic";
+var info = BOXES[boxName] || BOXES.Classic;
+var data = {
+box: info.name,
+occasion: bpOccasion ? bpOccasion.value.trim() : "",
+date: bpDate ? bpDate.value.trim() : "",
+name: bpName ? bpName.value.trim() : "",
+contact: bpContact ? bpContact.value.trim() : "",
+city: bpCity ? bpCity.value.trim() : "",
+story: composeBoxPersonalisedStory(info.name)
+};
+var errors = [];
+var firstInvalid = null;
+if (!data.occasion) {
+setFieldError(bpOccasion, "bp-err-occasion", "Please choose an occasion so we know what you are celebrating.");
+errors.push("occasion");
+if (!firstInvalid) firstInvalid = bpOccasion;
+} else {
+clearFieldError(bpOccasion, "bp-err-occasion");
+}
+if (!data.name) {
+setFieldError(bpName, "bp-err-name", "Please enter your name.");
+errors.push("name");
+if (!firstInvalid) firstInvalid = bpName;
+} else {
+clearFieldError(bpName, "bp-err-name");
+}
+if (!isValidContact(data.contact)) {
+setFieldError(bpContact, "bp-err-contact", "Please enter a 10-digit phone number or a valid email address.");
+errors.push("phone or email");
+if (!firstInvalid) firstInvalid = bpContact;
+} else {
+clearFieldError(bpContact, "bp-err-contact");
+}
+if (!data.city) {
+setFieldError(bpCity, "bp-err-city", "Please enter your city.");
+errors.push("city");
+if (!firstInvalid) firstInvalid = bpCity;
+} else {
+clearFieldError(bpCity, "bp-err-city");
+}
+if (errors.length > 0) {
+if (bpErrorsBanner) {
+bpErrorsBanner.textContent = "Please fill in your " + errors.join(", ") + " before preparing your " + info.name + " order.";
+bpErrorsBanner.hidden = false;
+}
+if (bpSummary) bpSummary.hidden = true;
+if (firstInvalid) firstInvalid.focus();
+return;
+}
+if (bpErrorsBanner) {
+bpErrorsBanner.hidden = true;
+bpErrorsBanner.textContent = "";
+}
+var message = buildOrderMessage(data);
+lastBoxPageMessage = message;
+if (bpSumBox) bpSumBox.textContent = info.name;
+if (bpSumPrice) bpSumPrice.textContent = info.price;
+if (bpSumOccasion) bpSumOccasion.textContent = data.occasion;
+if (bpSumDate) bpSumDate.textContent = data.date || "Flexible";
+if (bpMessagePreview) bpMessagePreview.textContent = message;
+if (bpSendWhatsapp) bpSendWhatsapp.href = buildWaUrl(message);
+if (bpSendEmail) {
+var subject = "MEMORIVA Order — " + info.name + " (" + info.price + ")";
+bpSendEmail.href = "mailto:" + EMAIL_ADDR + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+}
+if (bpCopyFeedback) bpCopyFeedback.textContent = "";
+if (bpSummary) {
+bpSummary.hidden = false;
+try {
+bpSummary.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+} catch (err) {
+bpSummary.scrollIntoView();
+}
+}
+syncSharedFieldsFromBoxPage();
+});
+}
+if (bpSendWhatsapp) {
+bpSendWhatsapp.addEventListener("click", function () {
+if (bpCopyFeedback) {
+bpCopyFeedback.textContent = "WhatsApp opened. Send the pre-filled message, then attach your photographs in the same chat.";
+}
+});
+}
+if (bpCopyBtn) {
+bpCopyBtn.addEventListener("click", function () {
+if (!lastBoxPageMessage) return;
+function showBpCopied(ok) {
+if (!bpCopyFeedback) return;
+bpCopyFeedback.textContent = ok
+? "Message copied. You can paste it into WhatsApp or email."
+: "Could not copy automatically. Please select the message above and copy it.";
+}
+function fallbackBpCopy(text) {
+try {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.left = "-9999px";
+document.body.appendChild(ta);
+ta.select();
+var copied = document.execCommand("copy");
+document.body.removeChild(ta);
+showBpCopied(Boolean(copied));
+} catch (err) {
+showBpCopied(false);
+}
+}
+try {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+navigator.clipboard.writeText(lastBoxPageMessage).then(function () {
+showBpCopied(true);
+}).catch(function () {
+fallbackBpCopy(lastBoxPageMessage);
+});
+} else {
+fallbackBpCopy(lastBoxPageMessage);
+}
+} catch (e) {
+fallbackBpCopy(lastBoxPageMessage);
+}
+});
+}
+var mobileBar = document.getElementById("mobile-bar");
+var footerEl = document.getElementById("site-footer");
+if (mobileBar && orderSection) {
+var orderVisible = false;
+var bpSubmitVisible = false;
+var footerVisible = false;
+function syncMobileBar() {
+mobileBar.classList.toggle("is-hidden", orderVisible || bpSubmitVisible || footerVisible);
+}
+try {
+if ("IntersectionObserver" in window) {
+var barObserver = new IntersectionObserver(function (entries) {
+entries.forEach(function (entry) {
+if (entry.target === orderSection) orderVisible = entry.isIntersecting;
+if (entry.target === bpSubmitArea) bpSubmitVisible = entry.isIntersecting;
+if (entry.target === footerEl) footerVisible = entry.isIntersecting;
+});
+syncMobileBar();
+}, { threshold: 0.05 });
+barObserver.observe(orderSection);
+if (bpSubmitArea) barObserver.observe(bpSubmitArea);
+if (footerEl) barObserver.observe(footerEl);
+}
+} catch (e) {
+}
+}
+var replayIntroBtn = document.getElementById("replay-intro-btn");
+if (replayIntroBtn) {
+replayIntroBtn.addEventListener("click", function () {
+window.dispatchEvent(new CustomEvent("memoriva:replay-intro"));
+});
+}
+resolveHashRoute();
+})();
+</script>
+<div id="intro-root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

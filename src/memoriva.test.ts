@@ -184,6 +184,11 @@ test('Dedicated personalised box pages exist for Classic, Premium, and Luxury', 
   for (const marker of requiredMarkers) {
     assert.ok(html.includes(marker), `Missing dedicated box page marker: ${marker}`);
   }
+
+  const storefrontEnd = html.indexOf('</div><!-- /#storefront-view -->');
+  const orderSectionIdx = html.indexOf('<section id="order"');
+  assert.ok(storefrontEnd > 0 && orderSectionIdx > storefrontEnd, 'Order page must sit outside #storefront-view');
+  assert.ok(html.includes('<h2 id="order-heading">Place your order</h2>'), 'Order page heading must be "Place your order"');
 });
 
 test('Christmas Edition event config, compressed assets, placement, accessibility, and copy rules hold', () => {

@@ -119,9 +119,8 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
 
   const handleContinueOrder = () => {
     setOpen(false);
-    const orderEl = document.getElementById('order');
-    if (orderEl) {
-      orderEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.location.hash.toLowerCase() === '#order') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       window.location.hash = '#order';
     }
@@ -140,7 +139,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
       aria-label={`Open profile for ${profile.name}`}
       aria-haspopup="dialog"
       aria-expanded={open}
-      className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-[40px] border px-2.5 text-[14px] font-medium transition-colors sm:px-3.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[40px] border px-2.5 text-[14px] font-medium transition-colors sm:px-3.5 focus-visible:outline-2 focus-visible:outline-offset-2"
       style={{
         fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
         backgroundColor: 'var(--surface, #fffaf5)',
@@ -226,7 +225,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close profile panel"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors"
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors"
                   style={{
                     borderColor: 'var(--line, #d9c3b3)',
                     color: 'var(--ink, #2a1218)',
@@ -317,7 +316,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                         setStatusNotice('');
                         setEditingName(true);
                       }}
-                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+                      className="mt-2 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-medium underline underline-offset-4"
                       style={{
                         fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
                         color: 'var(--wine, #5a1222)',
@@ -347,7 +346,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                             setNameInput(e.target.value);
                             if (nameError) setNameError('');
                           }}
-                          className="w-full rounded-[6px] border px-3 py-2 text-[15px] focus:outline-none"
+                          className="min-h-[44px] w-full rounded-[6px] border px-3 py-2 text-[15px] focus:outline-none"
                           style={{
                             fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
                             backgroundColor: 'var(--surface, #fffaf5)',
@@ -372,7 +371,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                         <button
                           type="submit"
                           disabled={savingName}
-                          className="cursor-pointer rounded-[40px] px-4 py-2 text-sm font-medium disabled:opacity-70"
+                          className="min-h-[44px] cursor-pointer rounded-[40px] px-4 py-2 text-sm font-medium disabled:opacity-70"
                           style={{
                             fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
                             backgroundColor: 'var(--wine, #5a1222)',
@@ -387,7 +386,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                             setEditingName(false);
                             setNameError('');
                           }}
-                          className="cursor-pointer rounded-[40px] border px-4 py-2 text-sm font-medium"
+                          className="min-h-[44px] cursor-pointer rounded-[40px] border px-4 py-2 text-sm font-medium"
                           style={{
                             fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
                             borderColor: 'var(--line, #d9c3b3)',
@@ -453,7 +452,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                   <button
                     type="button"
                     onClick={handleContinueOrder}
-                    className="mt-4 w-full cursor-pointer rounded-[40px] px-5 py-2.5 text-sm font-medium"
+                    className="mt-4 min-h-[44px] w-full cursor-pointer rounded-[40px] px-5 py-2.5 text-sm font-medium"
                     style={{
                       fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
                       backgroundColor: 'var(--wine, #5a1222)',
@@ -475,7 +474,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                       setOpen(false);
                       onReplayWelcome();
                     }}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[40px] border px-5 py-2.5 text-sm font-medium transition-colors"
+                    className="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-[40px] border px-5 py-2.5 text-sm font-medium transition-colors"
                     style={{
                       fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
                       borderColor: 'var(--line, #d9c3b3)',
@@ -492,7 +491,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                     onClick={handleSignOutClick}
                     disabled={signingOut}
                     data-testid="sign-out-button"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[40px] border px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-70"
+                    className="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-[40px] border px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-70"
                     style={{
                       fontFamily: 'var(--font-body, "Jost", system-ui, sans-serif)',
                       borderColor: 'var(--wine, #5a1222)',

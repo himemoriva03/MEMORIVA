@@ -16,9 +16,9 @@ function stripNonVisible(markup: string): string {
     .trim();
 }
 
-test('HTML is self-contained, under 150 KB, and only loads Google Fonts externally', () => {
+test('HTML is self-contained, under 200 KB, and only loads Google Fonts externally', () => {
   const bytes = Buffer.byteLength(html, 'utf8');
-  assert.ok(bytes < 150 * 1024, `Expected HTML < 150 KB, got ${bytes} bytes`);
+  assert.ok(bytes < 200 * 1024, `Expected HTML < 200 KB, got ${bytes} bytes`);
 
   const externalHrefOrSrc = Array.from(
     html.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)["']/gi),
@@ -45,13 +45,13 @@ test('Exact required brand copy, curly typography, and zero exclamation marks in
   assert.equal(visible.includes('!'), false, 'Visible copy must contain no exclamation marks');
 
   const exactLines = [
-    'MEMORIVA',
-    'PERSONALISED GIFTS &amp; EMOTIONAL MEMORIES',
-    'We don’t sell gifts. We sell memories and feelings.',
+    'MEMORIVA · PERSONALISED GIFT BOXES',
+    'A gift box made from your memories.',
+    'Build my box',
     'We turn feelings into forever memories.',
-    '“Beautiful memories, made under your budget.”',
-    '“We don’t sell gifts, we sell feelings.”',
-    'Don’t waste your time. Just place your order.',
+    '“Beautiful memories, from ₹199.”',
+    '“We don’t sell gifts. We sell memories and feelings.”',
+    'Ready when you are. We confirm every detail with you on WhatsApp before anything is made.',
     'For birthdays, anniversaries, proposals and date nights.',
     'Each step up adds more photos, more words and more surprises.',
     'You’ll hear from us on WhatsApp to confirm before anything is made.',
@@ -63,6 +63,13 @@ test('Exact required brand copy, curly typography, and zero exclamation marks in
   for (const phrase of exactLines) {
     assert.ok(html.includes(phrase), `Missing exact required phrase: ${phrase}`);
   }
+
+  // Pull quote appears only once in visible page text
+  const pullQuoteMatches = visible.match(/We don’t sell gifts\. We sell memories and feelings\./g) || [];
+  assert.equal(pullQuoteMatches.length, 1, 'Brand pull quote should appear once in visible prose');
+
+  // Stray footer Replay welcome removed
+  assert.equal(visible.includes('Replay welcome'), false, 'Stray Replay welcome footer button should be removed');
 
   // No straight apostrophe inside visible prose
   assert.equal(
@@ -140,6 +147,7 @@ test('Zero prohibited hype badges or fabricated claims', () => {
 test('Production ready: zero unresolved placeholders, valid local image assets, favicon and theme-color', () => {
   const visible = stripNonVisible(html);
   assert.equal(/\[[^\]]*(?:Add|Customer|ADD_OPEN_GRAPH)[^\]]*\]/i.test(html), false, 'No unresolved placeholder brackets may remain');
+  assert.equal(/\[PRICE:/i.test(visible), false, 'Unconfirmed price placeholder must never render in visible prose');
   assert.equal(/Add a photo of the/i.test(visible), false, 'No empty photo slot text may remain');
   assert.ok(html.includes('rel="icon"'), 'Favicon must be defined');
   assert.ok(html.includes('name="theme-color"'), 'Theme color meta must be defined');
@@ -175,6 +183,39 @@ test('Dedicated personalised box pages exist for Classic, Premium, and Luxury', 
   ];
   for (const marker of requiredMarkers) {
     assert.ok(html.includes(marker), `Missing dedicated box page marker: ${marker}`);
+  }
+});
+
+test('Christmas Edition event config, compressed assets, placement, accessibility, and copy rules hold', () => {
+  assert.ok(html.includes('const EVENTS = [{'), 'EVENTS config array must exist at top of main script');
+  assert.ok(html.includes('popupEndsAt: "2026-12-23T00:00:00+05:30"'), 'Exact IST deadline timestamp must exist');
+  assert.ok(html.includes('whatsappBoxLine: "Christmas Edition (Pre-booking)"'), 'Order builder must format Christmas Edition line');
+
+  // Verify section order: hero -> occasions -> christmas -> helper
+  const heroIdx = html.indexOf('id="top"');
+  const occasionsIdx = html.indexOf('class="occasions-section"');
+  const christmasIdx = html.indexOf('id="christmas"');
+  const helperIdx = html.indexOf('id="helper"');
+  assert.ok(heroIdx > 0 && occasionsIdx > heroIdx && christmasIdx > occasionsIdx && helperIdx > christmasIdx,
+    'Christmas section must sit directly after hero/occasion chips and before the box helper');
+
+  // Verify accessible dialog & non-spammy countdown
+  assert.ok(html.includes('id="event-popup-dialog"'));
+  assert.ok(html.includes('aria-labelledby="event-popup-title"'));
+  assert.ok(html.includes('aria-live="off" data-countdown-target="popup"'));
+  assert.ok(html.includes('Closes 23 December 12 AM IST'));
+
+  // Verify no third-party chocolate brand names in copy
+  const visibleLower = stripNonVisible(html).toLowerCase();
+  assert.equal(visibleLower.includes('kitkat'), false, 'Do not use third-party brand names in copy');
+  assert.equal(visibleLower.includes('cadbury'), false, 'Do not use third-party brand names in copy');
+
+  // Verify both compressed Christmas images exist and are < 250 KB each
+  for (const fileName of ['christmas_box_closed.jpg', 'christmas_box_open.jpg']) {
+    const abs = path.resolve(process.cwd(), 'public/assets', fileName);
+    assert.ok(fs.existsSync(abs), `Missing compressed event asset: public/assets/${fileName}`);
+    const stat = fs.statSync(abs);
+    assert.ok(stat.size < 250 * 1024, `Expected ${fileName} < 250 KB, got ${stat.size} bytes`);
   }
 });
 

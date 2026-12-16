@@ -102,8 +102,8 @@
   <style>
 @layer theme, base, storefront, components, utilities;
 @layer storefront {
-:root { --bg: #f6ede4; --surface: #fffaf5; --ink: #2a1218; --muted: #6f5a58; --wine: #5a1222; --line: #d9c3b3; --text-on-wine: #fbefe6; --box-white: #f7f2eb; --ribbon-white: #17110f; --box-black: #1d1a1b; --ribbon-black: #3b3436; --box-burgundy: #6a1426; --ribbon-burgundy: #8c2038; --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif; --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 40px; --space-6: 48px; --space-7: 56px; --space-9: 72px; --max-w: 1040px; --radius-card: 6px; --radius-btn: 40px; --shadow-warm: 0 12px 32px rgba(90, 18, 34, 0.14); --shadow-soft: 0 6px 18px rgba(90, 18, 34, 0.10); --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --header-bg: rgba(246, 237, 228, 0.94); --box-rim: rgba(42, 18, 24, 0.12); --error-bg: rgba(90, 18, 34, 0.06); }
-@media (prefers-color-scheme: dark) { :root { --bg: #1c1215; --surface: #261a1e; --ink: #f3e6dc; --muted: #bfa9a3; --wine: #e7a9b4; --line: #4a3339; --text-on-wine: #2a1218; --header-bg: rgba(28, 18, 21, 0.94); --box-rim: rgba(243, 230, 220, 0.22); --error-bg: rgba(231, 169, 180, 0.10); } }
+:root { --bg: #f6ede4; --surface: #fffaf5; --ink: #2a1218; --muted: #6f5a58; --wine: #5a1222; --line: #d9c3b3; --text-on-wine: #fbefe6; --gold: #9a6f24; --gold-line: rgba(154, 111, 36, 0.36); --gold-soft: rgba(154, 111, 36, 0.10); --box-white: #f7f2eb; --ribbon-white: #17110f; --box-black: #1d1a1b; --ribbon-black: #3b3436; --box-burgundy: #6a1426; --ribbon-burgundy: #8c2038; --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif; --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 40px; --space-6: 48px; --space-7: 56px; --space-9: 72px; --max-w: 1040px; --radius-card: 6px; --radius-btn: 40px; --shadow-warm: 0 12px 32px rgba(90, 18, 34, 0.14); --shadow-soft: 0 6px 18px rgba(90, 18, 34, 0.10); --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --header-bg: rgba(246, 237, 228, 0.94); --box-rim: rgba(42, 18, 24, 0.12); --error-bg: rgba(90, 18, 34, 0.06); }
+@media (prefers-color-scheme: dark) { :root { --bg: #1c1215; --surface: #261a1e; --ink: #f3e6dc; --muted: #bfa9a3; --wine: #e7a9b4; --line: #4a3339; --text-on-wine: #2a1218; --gold: #dfb86c; --gold-line: rgba(223, 184, 108, 0.34); --gold-soft: rgba(223, 184, 108, 0.10); --header-bg: rgba(28, 18, 21, 0.94); --box-rim: rgba(243, 230, 220, 0.22); --error-bg: rgba(231, 169, 180, 0.10); } }
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -158,9 +158,9 @@ section { padding-block: var(--space-7); scroll-margin-top: 76px; }
 .nav-mobile.is-open { display: none; } }
 .hero { padding-top: var(--space-4); padding-bottom: var(--space-6); text-align: center; }
 @media (min-width: 768px) { .hero { padding-top: var(--space-5); padding-bottom: var(--space-7); } }
-.hero-wordmark { font-family: var(--font-display); font-size: clamp(3.15rem, 11vw, 8rem); font-weight: 500; letter-spacing: 0.14em; line-height: 0.96; text-indent: 0.14em; color: var(--ink); margin-bottom: var(--space-2); }
 .hero-subtitle { font-family: var(--font-body); font-size: clamp(0.75rem, 1.5vw, 0.875rem); font-weight: 500; letter-spacing: 0.22em; color: var(--muted); margin-bottom: var(--space-2); text-transform: uppercase; text-wrap: balance; }
-.hero-line { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: clamp(1.625rem, 3.8vw, 2.5rem); line-height: 1.24; color: var(--wine); max-width: 24ch; margin-inline: auto; margin-bottom: var(--space-3); text-wrap: balance; }
+.hero-headline { font-family: var(--font-display); font-size: clamp(2.55rem, 6.4vw, 4.65rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.07; color: var(--ink); max-width: 17ch; margin-inline: auto; margin-bottom: var(--space-2); }
+.hero-sub { font-family: var(--font-body); font-size: clamp(1rem, 1.8vw, 1.125rem); line-height: 1.6; color: var(--muted); max-width: 48ch; margin-inline: auto; margin-bottom: var(--space-3); text-wrap: balance; }
 .hero-cta-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
 .hero-quiet { font-size: 15px; color: var(--muted); margin-bottom: var(--space-3); text-wrap: balance; }
 .hero-artwork { max-width: 560px; margin-inline: auto; padding-inline: var(--space-1); }
@@ -281,7 +281,9 @@ section { padding-block: var(--space-7); scroll-margin-top: 76px; }
 .form-step:last-of-type { border-bottom: 0; padding-bottom: 0; margin-bottom: var(--space-3); }
 .form-step legend { font-family: var(--font-display); font-size: 1.55rem; font-weight: 500; color: var(--ink); margin-bottom: var(--space-2); padding: 0; width: 100%; }
 .radio-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: var(--space-3); }
-@media (min-width: 640px) { .radio-cards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) { .radio-cards { grid-template-columns: repeat(3, 1fr); }
+.radio-cards.has-event-card { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 920px) { .radio-cards.has-event-card { grid-template-columns: repeat(4, 1fr); } }
 .radio-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; min-height: 72px; border: 1px solid var(--line); border-radius: var(--radius-card); background-color: var(--bg); cursor: pointer; }
 .radio-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .radio-card:has(input:checked) { border-color: var(--wine); background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--wine); }
@@ -341,9 +343,9 @@ to { opacity: 1; transform: translateY(0); } }
 to { opacity: 1; transform: translateY(0); } }
 @keyframes boxDrop { from { opacity: 0; transform: translateY(-28px); }
 to { opacity: 1; transform: translateY(0); } }
-.hero-wordmark { animation: fadeUp 0.9s var(--ease-out) 0s both; }
-.hero-subtitle { animation: fadeUp 0.9s var(--ease-out) 0.12s both; }
-.hero-line { animation: fadeUp 0.9s var(--ease-out) 0.24s both; }
+.hero-subtitle { animation: fadeUp 0.9s var(--ease-out) 0s both; }
+.hero-headline { animation: fadeUp 0.9s var(--ease-out) 0.12s both; }
+.hero-sub { animation: fadeUp 0.9s var(--ease-out) 0.24s both; }
 .hero-cta-group { animation: fadeUp 0.9s var(--ease-out) 0.36s both; }
 .hero-quiet { animation: fadeUp 0.9s var(--ease-out) 0.44s both; }
 .hero-box--white { animation: boxRise 0.9s var(--ease-out) 0.56s both; }
@@ -412,8 +414,65 @@ to { opacity: 1; transform: translateY(0); } }
 .bp-choice-card:has(input:checked) { border-color: var(--wine); background-color: var(--wine); color: var(--text-on-wine); }
 .bp-choice-card:has(input:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; }
 .bp-studio .fields-row--2, .bp-studio .fields-row--3 { align-items: end; }
-.footer-replay-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.footer-replay-btn:hover { color: var(--wine); }
+[hidden] { display: none !important; }
+.event-section { background-color: var(--bg); }
+.event-shell { background-color: var(--surface); border: 1px solid var(--gold-line); border-top: 3px solid var(--box-burgundy); border-radius: var(--radius-card); padding: var(--space-3); box-shadow: var(--shadow-soft); }
+@media (min-width: 768px) { .event-shell { padding: var(--space-5); } }
+.event-head { max-width: 680px; margin-bottom: var(--space-4); }
+.event-badge { display: inline-block; padding: 5px 12px; border: 1px solid var(--gold-line); border-radius: 3px; background-color: var(--gold-soft); color: var(--gold); font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: var(--space-2); }
+.event-sub { margin-top: var(--space-1); color: var(--muted); font-size: 17px; }
+.event-gallery { display: grid; grid-template-columns: 1fr; gap: var(--space-2); margin-bottom: var(--space-4); align-items: stretch; }
+@media (min-width: 720px) { .event-gallery { grid-template-columns: 1fr 1fr; gap: var(--space-3); } }
+.event-photo-frame { margin: 0; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--gold-line); background-color: var(--bg); }
+.event-photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: center; }
+.event-countdown { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; border: 1px solid var(--gold-line); border-radius: var(--radius-card); background-color: var(--bg); margin-bottom: var(--space-4); }
+@media (min-width: 640px) { .event-countdown { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: var(--space-2) var(--space-3); } }
+.event-countdown-label { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 480px) { .event-countdown-label { font-size: 13px; } }
+.countdown-grid { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; max-width: 100%; }
+@media (min-width: 480px) { .countdown-grid { gap: 8px; } }
+.countdown-unit { display: inline-flex; flex-direction: column; align-items: center; min-width: 46px; padding: 5px 6px; border-radius: 4px; border: 1px solid var(--line); background-color: var(--surface); }
+@media (min-width: 480px) { .countdown-unit { min-width: 54px; padding: 6px 8px; } }
+.countdown-num { font-family: var(--font-display); font-size: 1.32rem; font-weight: 600; line-height: 1.05; color: var(--wine); font-variant-numeric: tabular-nums; }
+@media (min-width: 480px) { .countdown-num { font-size: 1.55rem; } }
+.countdown-lbl { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+@media (min-width: 480px) { .countdown-lbl { font-size: 10.5px; letter-spacing: 0.12em; } }
+.countdown-sep { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold); font-weight: 600; line-height: 1; }
+@media (min-width: 480px) { .countdown-sep { font-size: 1.35rem; } }
+.event-body-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); align-items: start; }
+@media (min-width: 820px) { .event-body-grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-5); } }
+.event-list-title { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.event-confirm-note { margin-top: var(--space-2); font-size: 14.5px; color: var(--muted); }
+.event-offer-card { background-color: var(--bg); border: 1px solid var(--gold-line); border-radius: var(--radius-card); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.event-price-label { font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.event-price-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.2; color: var(--wine); margin-top: 2px; }
+.event-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.event-tag { font-size: 13px; padding: 4px 10px; border: 1px solid var(--gold-line); border-radius: 3px; color: var(--ink); background-color: var(--surface); }
+.event-trust-line { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.event-closed-card { background-color: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-3); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+@media (min-width: 640px) { .event-closed-card { flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); } }
+.event-closed-text { color: var(--muted); font-size: 16px; }
+.event-modal-backdrop { position: fixed; inset: 0; z-index: 920; background-color: rgba(24, 10, 14, 0.64); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.event-modal { position: relative; width: 100%; max-width: 660px; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; background-color: var(--surface); color: var(--ink); border: 1px solid var(--gold-line); border-top: 3px solid var(--box-burgundy); border-radius: var(--radius-card); padding: 20px 16px 18px; box-shadow: 0 24px 60px rgba(20, 6, 10, 0.36); }
+@media (min-width: 640px) { .event-modal { padding: 30px 28px 26px; } }
+.event-modal-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background-color: var(--bg); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; line-height: 1; }
+.event-modal-close:hover { border-color: var(--wine); color: var(--wine); }
+.event-modal-head { padding-right: 44px; margin-bottom: 10px; }
+@media (min-width: 640px) { .event-modal-head { margin-bottom: var(--space-2); } }
+.event-modal-title { font-size: clamp(1.45rem, 5vw, 2.2rem); margin-top: 4px; }
+.event-modal-desc { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+@media (min-width: 640px) { .event-modal-desc { margin-top: 8px; font-size: 15.5px; line-height: 1.55; } }
+.event-modal-images { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 12px; align-items: stretch; }
+@media (min-width: 640px) { .event-modal-images { gap: 12px; margin-block: var(--space-2); } }
+.event-modal-images .event-photo-frame img { aspect-ratio: 16 / 10; }
+@media (min-width: 640px) { .event-modal-images .event-photo-frame img { aspect-ratio: 2 / 1; } }
+.event-modal-countdown { margin-bottom: 14px; padding: 10px 12px; }
+@media (min-width: 640px) { .event-modal-countdown { margin-bottom: var(--space-3); padding: var(--space-2) var(--space-3); } }
+.event-modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.event-modal-actions .btn--primary { flex: 1 1 200px; }
+@media (prefers-reduced-motion: no-preference) { @keyframes modalFadeScale { from { opacity: 0; transform: scale(0.97) translateY(8px); }
+to { opacity: 1; transform: scale(1) translateY(0); } }
+.event-modal-backdrop:not([hidden]) .event-modal { animation: modalFadeScale 0.24s var(--ease-out) both; } }
 }
 </style>
 </head>
@@ -517,6 +576,7 @@ to { opacity: 1; transform: translateY(0); } }
       <a href="#top" class="brand-logo" aria-label="MEMORIVA home">MEMORIVA</a>
 
       <nav class="nav-desktop" aria-label="Primary">
+        <a href="#christmas" data-event-nav="christmas-2026">Christmas Edition</a>
         <a href="#collections">Collections</a>
         <a href="#inside">Inside the box</a>
         <a href="#faq">FAQ</a>
@@ -544,6 +604,7 @@ to { opacity: 1; transform: translateY(0); } }
     <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation">
       <div class="container">
         <ul class="nav-mobile-list">
+          <li data-event-nav="christmas-2026"><a href="#christmas">Christmas Edition</a></li>
           <li><a href="#collections">Collections</a></li>
           <li><a href="#inside">Inside the box</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -558,12 +619,12 @@ to { opacity: 1; transform: translateY(0); } }
     <!-- 2. HERO -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="container">
-        <h1 class="hero-wordmark" id="hero-heading">MEMORIVA</h1>
-        <p class="hero-subtitle">PERSONALISED GIFTS &amp; EMOTIONAL MEMORIES</p>
-        <p class="hero-line">We don’t sell gifts. We sell memories and feelings.</p>
+        <p class="hero-subtitle">MEMORIVA · PERSONALISED GIFT BOXES</p>
+        <h1 class="hero-headline" id="hero-heading">A gift box made from your memories.</h1>
+        <p class="hero-sub">Your photos, handwritten letters and a QR card with your song, in a box made just for them. From ₹199. Order on WhatsApp.</p>
 
         <div class="hero-cta-group">
-          <a href="#order" class="btn btn--primary">Place your order</a>
+          <a href="#order" class="btn btn--primary">Build my box</a>
           <a href="#inside" class="text-link">See what’s inside</a>
         </div>
         <p class="hero-quiet">For birthdays, anniversaries, proposals and date nights.</p>
@@ -603,6 +664,94 @@ to { opacity: 1; transform: translateY(0); } }
           <button type="button" class="occasion-chip" data-occasion="Date night" aria-pressed="false">Date night</button>
           <button type="button" class="occasion-chip" data-occasion="Proposal" aria-pressed="false">Proposal</button>
           <button type="button" class="occasion-chip" data-occasion="Thank you" aria-pressed="false">Thank you</button>
+          <button type="button" class="occasion-chip" data-occasion="Christmas" data-event-chip="christmas-2026" aria-pressed="false">Christmas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. LIMITED-TIME EVENT SECTION -->
+    <section id="christmas" class="event-section" aria-labelledby="christmas-heading" data-event-section="christmas-2026">
+      <div class="container">
+        <div class="event-shell" id="event-live-shell">
+          <div class="event-head">
+            <span class="event-badge" id="event-section-badge">LIMITED TIME · CHRISTMAS EDITION</span>
+            <h2 id="christmas-heading">The Christmas Edition</h2>
+            <p class="event-sub" id="event-section-sub">A red-and-gold keepsake box made around your story. Available for a limited time only.</p>
+          </div>
+
+          <div class="event-gallery" id="event-section-gallery">
+            <figure class="event-photo-frame">
+              <img
+                id="event-sec-img-0"
+                src="/assets/christmas_box_closed.jpg"
+                alt="MEMORIVA Christmas Edition burgundy and gold keepsake gift box tied with a satin ribbon and a Merry Christmas tag"
+                width="1280"
+                height="521"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="event-photo-frame">
+              <img
+                id="event-sec-img-1"
+                src="/assets/christmas_box_open.jpg"
+                alt="Inside the open MEMORIVA Christmas Edition box with mug, Santa plush, fairy-light bottle, rose bouquet, photo prints, diary, pen, card, keychain, chocolate and thank-you card"
+                width="1280"
+                height="653"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <div class="event-countdown" id="event-section-countdown">
+            <span class="event-countdown-label">Pre-booking closes in</span>
+            <span class="sr-only">Closes 23 December 12 AM IST</span>
+            <div class="countdown-grid" aria-live="off" data-countdown-target="section">
+              <div class="countdown-unit"><span class="countdown-num" data-cd="days">00</span><span class="countdown-lbl">Days</span></div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit"><span class="countdown-num" data-cd="hours">00</span><span class="countdown-lbl">Hours</span></div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit"><span class="countdown-num" data-cd="min">00</span><span class="countdown-lbl">Min</span></div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit"><span class="countdown-num" data-cd="sec">00</span><span class="countdown-lbl">Sec</span></div>
+            </div>
+          </div>
+
+          <div class="event-body-grid">
+            <div>
+              <p class="event-list-title">What’s inside</p>
+              <ul class="inside-list" id="event-section-items">
+                <li>Christmas gift box with ribbon and “Merry Christmas” tag</li>
+                <li>MEMORIVA Christmas mug</li>
+                <li>Santa plush</li>
+                <li>Fairy-light glass bottle</li>
+                <li>Rose bouquet</li>
+                <li>Personalised polaroid-style photo prints</li>
+                <li>MEMORIVA diary with gold pen</li>
+                <li>Merry Christmas card</li>
+                <li>Christmas tree keychain</li>
+                <li>A chocolate</li>
+                <li>A personal thank-you / message card</li>
+              </ul>
+              <p class="event-confirm-note">Final contents are confirmed with you on WhatsApp before we make your box.</p>
+            </div>
+
+            <aside class="event-offer-card">
+              <div>
+                <p class="event-price-label">Edition price</p>
+                <p class="event-price-value" id="event-section-price">Price confirmed on WhatsApp</p>
+              </div>
+              <div class="event-tags" id="event-section-tags" hidden></div>
+              <button type="button" class="btn btn--primary btn--full" id="event-section-cta">Pre-book my Christmas box</button>
+              <p class="event-trust-line">Pre-booking only. No payment on this website. Payment details are shared on WhatsApp after we confirm your order.</p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="event-closed-card" id="event-closed-note" hidden>
+          <p class="event-closed-text" id="event-closed-copy">Christmas Edition pre-booking has closed. Message us on WhatsApp for any last questions.</p>
+          <a href="#order" id="event-closed-wa" class="text-link" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
         </div>
       </div>
     </section>
@@ -1126,8 +1275,8 @@ to { opacity: 1; transform: translateY(0); } }
     <!-- 11. QUOTE BAND -->
     <section class="quote-band" aria-label="Brand philosophy">
       <div class="container">
-        <p class="quote-primary">“Beautiful memories, made under your budget.”</p>
-        <p class="quote-secondary">“We don’t sell gifts, we sell feelings.”</p>
+        <p class="quote-primary">“Beautiful memories, from ₹199.”</p>
+        <p class="quote-secondary">“We don’t sell gifts. We sell memories and feelings.”</p>
       </div>
     </section>
 
@@ -1135,7 +1284,7 @@ to { opacity: 1; transform: translateY(0); } }
     <section id="order" aria-labelledby="order-heading">
       <div class="container">
         <div class="section-head">
-          <p class="order-closing">Don’t waste your time. Just place your order.</p>
+          <p class="order-closing">Ready when you are. We confirm every detail with you on WhatsApp before anything is made.</p>
           <h2 id="order-heading">Prepare your WhatsApp order</h2>
           <p class="section-lead">Three short steps. Takes less than a minute.</p>
         </div>
@@ -1153,7 +1302,7 @@ to { opacity: 1; transform: translateY(0); } }
           <fieldset class="form-step">
             <legend>Step 1 · Box and occasion</legend>
 
-            <div class="radio-cards" role="radiogroup" aria-label="Choose your gift box">
+            <div class="radio-cards has-event-card" id="order-radio-cards" role="radiogroup" aria-label="Choose your gift box">
               <label class="radio-card">
                 <input type="radio" name="box" value="Classic" checked />
                 <span class="radio-card-top">
@@ -1180,6 +1329,15 @@ to { opacity: 1; transform: translateY(0); } }
                 </span>
                 <span class="radio-card-sub">Burgundy · 6 photos</span>
               </label>
+
+              <label class="radio-card" data-event-box="christmas-2026">
+                <input type="radio" name="box" value="Christmas Edition" />
+                <span class="radio-card-top">
+                  <span class="radio-card-name">Christmas Edition</span>
+                  <span class="radio-card-price price-figure" id="order-event-price">Pre-booking</span>
+                </span>
+                <span class="radio-card-sub">Red &amp; gold · Limited edition</span>
+              </label>
             </div>
 
             <div class="fields-row fields-row--2">
@@ -1193,6 +1351,7 @@ to { opacity: 1; transform: translateY(0); } }
                   <option value="Proposal">Proposal</option>
                   <option value="Thank you">Thank you</option>
                   <option value="Just because">Just because</option>
+                  <option value="Christmas" data-event-occasion="christmas-2026">Christmas</option>
                 </select>
                 <span class="field-error" id="err-occasion" aria-live="polite"></span>
               </div>
@@ -1587,7 +1746,6 @@ to { opacity: 1; transform: translateY(0); } }
 
       <div class="footer-policy">
         <span>Made to order in India · Every personalised box is confirmed on WhatsApp before production.</span>
-        <button type="button" id="replay-intro-btn" class="footer-replay-btn">Replay welcome</button>
       </div>
     </div>
   </footer>
@@ -1604,9 +1762,113 @@ to { opacity: 1; transform: translateY(0); } }
     >WhatsApp</a>
   </aside>
 
+  <!-- 15. EVENT ENTRY POPUP -->
+  <div class="event-modal-backdrop" id="event-popup-backdrop" hidden>
+    <div
+      class="event-modal"
+      id="event-popup-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="event-popup-title"
+      tabindex="-1"
+    >
+      <button type="button" class="event-modal-close" id="event-popup-close" aria-label="Close Christmas Edition popup">
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="event-modal-head">
+        <span class="event-badge" id="event-popup-eyebrow">LIMITED EDITION · PRE-BOOKING NOW OPEN</span>
+        <h2 class="event-modal-title" id="event-popup-title">Christmas Edition Pre-Booking Is Open</h2>
+        <p class="event-modal-desc" id="event-popup-desc">A limited Christmas box made around your story: a gift for your love, packed with surprises, and a message that speaks for you. Pre-book now and we’ll confirm every detail on WhatsApp before anything is made.</p>
+      </div>
+
+      <div class="event-modal-images" id="event-popup-images">
+        <figure class="event-photo-frame">
+          <img
+            id="event-pop-img-0"
+            src="/assets/christmas_box_closed.jpg"
+            alt="MEMORIVA Christmas Edition burgundy and gold keepsake gift box tied with a satin ribbon and a Merry Christmas tag"
+            width="1280"
+            height="521"
+            decoding="async"
+          />
+        </figure>
+        <figure class="event-photo-frame">
+          <img
+            id="event-pop-img-1"
+            src="/assets/christmas_box_open.jpg"
+            alt="Inside the open MEMORIVA Christmas Edition box with mug, Santa plush, fairy-light bottle, rose bouquet, photo prints, diary, pen, card, keychain, chocolate and thank-you card"
+            width="1280"
+            height="653"
+            decoding="async"
+          />
+        </figure>
+      </div>
+
+      <div class="event-countdown event-modal-countdown" id="event-popup-countdown">
+        <span class="event-countdown-label">Pre-booking closes in</span>
+        <span class="sr-only">Closes 23 December 12 AM IST</span>
+        <div class="countdown-grid" aria-live="off" data-countdown-target="popup">
+          <div class="countdown-unit"><span class="countdown-num" data-cd="days">00</span><span class="countdown-lbl">Days</span></div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit"><span class="countdown-num" data-cd="hours">00</span><span class="countdown-lbl">Hours</span></div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit"><span class="countdown-num" data-cd="min">00</span><span class="countdown-lbl">Min</span></div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit"><span class="countdown-num" data-cd="sec">00</span><span class="countdown-lbl">Sec</span></div>
+        </div>
+      </div>
+
+      <div class="event-modal-actions">
+        <button type="button" class="btn btn--primary" id="event-popup-cta">Pre-book my Christmas box</button>
+        <button type="button" class="text-link" id="event-popup-later">Maybe later</button>
+      </div>
+    </div>
+  </div>
+
   <script>
 (function () {
 "use strict";
+const EVENTS = [{
+  id: "christmas-2026",
+  name: "Christmas Edition",
+  navLabel: "Christmas Edition",
+  occasionLabel: "Christmas",
+  active: true,
+  popupEndsAt: "2026-12-23T00:00:00+05:30",
+  eyebrow: "LIMITED EDITION · PRE-BOOKING NOW OPEN",
+  title: "Christmas Edition Pre-Booking Is Open",
+  description: "A limited Christmas box made around your story: a gift for your love, packed with surprises, and a message that speaks for you. Pre-book now and we\u2019ll confirm every detail on WhatsApp before anything is made.",
+  badge: "LIMITED TIME · CHRISTMAS EDITION",
+  sectionHeading: "The Christmas Edition",
+  sectionSub: "A red-and-gold keepsake box made around your story. Available for a limited time only.",
+  images: ["/assets/christmas_box_closed.jpg", "/assets/christmas_box_open.jpg"],
+  imageAlts: [
+    "MEMORIVA Christmas Edition burgundy and gold keepsake gift box tied with a satin ribbon and a Merry Christmas tag",
+    "Inside the open MEMORIVA Christmas Edition box with mug, Santa plush, fairy-light bottle, rose bouquet, photo prints, diary, pen, card, keychain, chocolate and thank-you card"
+  ],
+  imageDimensions: [{ width: 1280, height: 521 }, { width: 1280, height: 653 }],
+  price: "[PRICE: owner to confirm]",
+  section: "#christmas",
+  ctaLabel: "Pre-book my Christmas box",
+  closedNote: "Christmas Edition pre-booking has closed. Message us on WhatsApp for any last questions.",
+  orderCardMeta: "Red & gold · Limited edition",
+  whatsappBoxLine: "Christmas Edition (Pre-booking)",
+  tags: [],
+  items: [
+    "Christmas gift box with ribbon and \u201cMerry Christmas\u201d tag",
+    "MEMORIVA Christmas mug",
+    "Santa plush",
+    "Fairy-light glass bottle",
+    "Rose bouquet",
+    "Personalised polaroid-style photo prints",
+    "MEMORIVA diary with gold pen",
+    "Merry Christmas card",
+    "Christmas tree keychain",
+    "A chocolate",
+    "A personal thank-you / message card"
+  ]
+}];
 var BOXES = {
 Classic: {
 name: "Classic",
@@ -1756,8 +2018,64 @@ focusEl.focus();
 }, prefersReducedMotion() ? 0 : 420);
 }
 }
+function getActiveEvent() {
+for (var i = 0; i < EVENTS.length; i++) {
+if (EVENTS[i] && EVENTS[i].active) return EVENTS[i];
+}
+return EVENTS[0] || null;
+}
+function getEventDeadlineMs(evt) {
+if (!evt || !evt.popupEndsAt) return 0;
+var parsed = Date.parse(evt.popupEndsAt);
+return isNaN(parsed) ? 0 : parsed;
+}
+function isEventLive(evt) {
+return Boolean(evt && evt.active && Date.now() < getEventDeadlineMs(evt));
+}
+function getEventDisplayPrice(evt) {
+if (!evt || !evt.price || evt.price.indexOf("[PRICE") === 0) return "Price confirmed on WhatsApp";
+return evt.price;
+}
+function getEventCardPrice(evt) {
+if (!evt || !evt.price || evt.price.indexOf("[PRICE") === 0) return "Pre-booking";
+return evt.price;
+}
+function getBoxInfo(boxName) {
+if (BOXES[boxName]) return BOXES[boxName];
+for (var i = 0; i < EVENTS.length; i++) {
+var evt = EVENTS[i];
+if (isEventLive(evt) && evt.name === boxName) {
+return {
+name: evt.name,
+price: getEventDisplayPrice(evt),
+whatsappBoxLine: evt.whatsappBoxLine || (evt.name + " (Pre-booking)"),
+occasionLabel: evt.occasionLabel || ""
+};
+}
+}
+return null;
+}
+function applyEventPreselection(evt, shouldScrollToOrder) {
+if (!evt || !isEventLive(evt)) return;
+var radio = document.querySelector('input[name="box"][value="' + evt.name + '"]');
+if (radio) {
+radio.checked = true;
+}
+if (occasionSelect && evt.occasionLabel) {
+occasionSelect.value = evt.occasionLabel;
+clearFieldError(occasionSelect, "err-occasion");
+occasionChips.forEach(function (c) {
+c.setAttribute("aria-pressed", String(c.getAttribute("data-occasion") === evt.occasionLabel));
+});
+}
+updateProgress();
+saveDraft();
+if (shouldScrollToOrder) {
+scrollToOrder(radio || occasionSelect);
+}
+}
 function selectBoxInForm(boxName) {
-if (!BOXES[boxName]) return;
+if (!getBoxInfo(boxName)) return;
 var radio = document.querySelector('input[name="box"][value="' + boxName + '"]');
 if (radio) {
 radio.checked = true;
@@ -2018,11 +2336,14 @@ var raw = window.localStorage.getItem(STORAGE_KEY);
 if (!raw) return;
 var data = JSON.parse(raw);
 if (!data || typeof data !== "object") return;
-if (data.box && BOXES[data.box]) {
+if (data.box && getBoxInfo(data.box)) {
 var radio = document.querySelector('input[name="box"][value="' + data.box + '"]');
 if (radio) radio.checked = true;
 }
-if (occasionSelect && typeof data.occasion === "string") occasionSelect.value = data.occasion;
+if (occasionSelect && typeof data.occasion === "string") {
+var opt = occasionSelect.querySelector('option[value="' + data.occasion.replace(/"/g, "") + '"]');
+if (opt && !opt.disabled && !opt.hidden) occasionSelect.value = data.occasion;
+}
 if (dateInput && typeof data.date === "string") dateInput.value = data.date;
 if (nameInput && typeof data.name === "string") nameInput.value = data.name;
 if (contactInput && typeof data.contact === "string") contactInput.value = data.contact;
@@ -2045,12 +2366,13 @@ var errEl = document.getElementById(errorId);
 if (errEl) errEl.textContent = message;
 }
 function buildOrderMessage(data) {
-var boxInfo = BOXES[data.box] || BOXES.Classic;
+var boxInfo = getBoxInfo(data.box) || BOXES.Classic;
+var boxLine = boxInfo.whatsappBoxLine ? boxInfo.whatsappBoxLine : boxInfo.name + " (" + boxInfo.price + ")";
 var dateText = data.date || "Flexible";
 var storyText = data.story || "I'll share the details soon";
 return [
 "Hello MEMORIVA, I'd like to order a personalised gift.",
-"Box: " + boxInfo.name + " (" + boxInfo.price + ")",
+"Box: " + boxLine,
 "Occasion: " + data.occasion,
 "Needed by: " + dateText,
 "Name: " + data.name,
@@ -2157,7 +2479,7 @@ if (errorsBanner) {
 errorsBanner.hidden = true;
 errorsBanner.textContent = "";
 }
-var boxInfo = BOXES[data.box] || BOXES.Classic;
+var boxInfo = getBoxInfo(data.box) || BOXES.Classic;
 var message = buildOrderMessage(data);
 lastGeneratedMessage = message;
 if (sumBox) sumBox.textContent = boxInfo.name;
@@ -2167,7 +2489,8 @@ if (sumDate) sumDate.textContent = data.date || "Flexible";
 if (messagePreview) messagePreview.textContent = message;
 if (sendWhatsappBtn) sendWhatsappBtn.href = buildWaUrl(message);
 if (sendEmailBtn) {
-var subject = "MEMORIVA Order — " + boxInfo.name + " (" + boxInfo.price + ")";
+var subjectLabel = boxInfo.whatsappBoxLine ? boxInfo.whatsappBoxLine : boxInfo.name + " (" + boxInfo.price + ")";
+var subject = "MEMORIVA Order — " + subjectLabel;
 sendEmailBtn.href = "mailto:" + EMAIL_ADDR + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
 }
 if (copyFeedback) copyFeedback.textContent = "";
@@ -2732,12 +3055,296 @@ if (footerEl) barObserver.observe(footerEl);
 } catch (e) {
 }
 }
-var replayIntroBtn = document.getElementById("replay-intro-btn");
-if (replayIntroBtn) {
-replayIntroBtn.addEventListener("click", function () {
-window.dispatchEvent(new CustomEvent("memoriva:replay-intro"));
+function initEvents() {
+var evt = getActiveEvent();
+var popupBackdrop = document.getElementById("event-popup-backdrop");
+var popupDialog = document.getElementById("event-popup-dialog");
+var popupCloseBtn = document.getElementById("event-popup-close");
+var popupLaterBtn = document.getElementById("event-popup-later");
+var popupCtaBtn = document.getElementById("event-popup-cta");
+var sectionEl = document.getElementById("christmas");
+var liveShell = document.getElementById("event-live-shell");
+var closedNote = document.getElementById("event-closed-note");
+var closedWa = document.getElementById("event-closed-wa");
+var sectionCtaBtn = document.getElementById("event-section-cta");
+var radioCardsEl = document.getElementById("order-radio-cards");
+var navLinks = document.querySelectorAll("[data-event-nav]");
+var chipEls = document.querySelectorAll("[data-event-chip]");
+var boxCardEls = document.querySelectorAll("[data-event-box]");
+var occasionOptEls = document.querySelectorAll("[data-event-occasion]");
+var countdownGrids = document.querySelectorAll("[data-countdown-target]");
+var countdownTimer = null;
+var prevBodyOverflow = "";
+var prevHtmlOverflow = "";
+var lastFocusedEl = null;
+
+function sessionKey() {
+return "memoriva_event_popup_dismissed_" + (evt ? evt.id : "event");
+}
+function wasDismissedThisSession() {
+try {
+return window.sessionStorage.getItem(sessionKey()) === "1";
+} catch (e) {
+return false;
+}
+}
+function markDismissedThisSession() {
+try {
+window.sessionStorage.setItem(sessionKey(), "1");
+} catch (e) {
+}
+}
+function populateFromConfig() {
+if (!evt) return;
+var setTxt = function (id, val) {
+var el = document.getElementById(id);
+if (el && val) el.textContent = val;
+};
+setTxt("event-popup-eyebrow", evt.eyebrow);
+setTxt("event-popup-title", evt.title);
+setTxt("event-popup-desc", evt.description);
+setTxt("event-popup-cta", evt.ctaLabel);
+setTxt("event-section-badge", evt.badge);
+setTxt("christmas-heading", evt.sectionHeading);
+setTxt("event-section-sub", evt.sectionSub);
+setTxt("event-section-cta", evt.ctaLabel);
+setTxt("event-section-price", getEventDisplayPrice(evt));
+setTxt("order-event-price", getEventCardPrice(evt));
+setTxt("event-closed-copy", evt.closedNote);
+if (popupCloseBtn) popupCloseBtn.setAttribute("aria-label", "Close " + evt.name + " popup");
+if (closedWa) closedWa.href = buildWaUrl("Hello MEMORIVA, I\u2019d like to ask about the " + evt.name + ".");
+[0, 1].forEach(function (idx) {
+var src = evt.images && evt.images[idx];
+var alt = evt.imageAlts && evt.imageAlts[idx];
+var dim = evt.imageDimensions && evt.imageDimensions[idx];
+["event-sec-img-" + idx, "event-pop-img-" + idx].forEach(function (imgId) {
+var img = document.getElementById(imgId);
+if (!img || !src) return;
+img.src = src;
+if (alt) img.alt = alt;
+if (dim) {
+img.width = dim.width;
+img.height = dim.height;
+}
+});
+});
+var itemsList = document.getElementById("event-section-items");
+if (itemsList && Array.isArray(evt.items) && evt.items.length) {
+itemsList.innerHTML = "";
+evt.items.forEach(function (itemText) {
+var li = document.createElement("li");
+li.textContent = itemText;
+itemsList.appendChild(li);
 });
 }
+var tagsWrap = document.getElementById("event-section-tags");
+if (tagsWrap) {
+tagsWrap.innerHTML = "";
+if (Array.isArray(evt.tags) && evt.tags.length > 0) {
+evt.tags.forEach(function (tagText) {
+var span = document.createElement("span");
+span.className = "event-tag";
+span.textContent = tagText;
+tagsWrap.appendChild(span);
+});
+tagsWrap.hidden = false;
+} else {
+tagsWrap.hidden = true;
+}
+}
+}
+function pad2(n) {
+return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+}
+function updateCountdownDisplay() {
+if (!evt) return false;
+var diffMs = getEventDeadlineMs(evt) - Date.now();
+if (diffMs <= 0) return false;
+var totalSec = Math.floor(diffMs / 1000);
+var days = Math.floor(totalSec / 86400);
+var hours = Math.floor((totalSec % 86400) / 3600);
+var min = Math.floor((totalSec % 3600) / 60);
+var sec = totalSec % 60;
+countdownGrids.forEach(function (grid) {
+var dEl = grid.querySelector('[data-cd="days"]');
+var hEl = grid.querySelector('[data-cd="hours"]');
+var mEl = grid.querySelector('[data-cd="min"]');
+var sEl = grid.querySelector('[data-cd="sec"]');
+if (dEl) dEl.textContent = pad2(days);
+if (hEl) hEl.textContent = pad2(hours);
+if (mEl) mEl.textContent = pad2(min);
+if (sEl) sEl.textContent = pad2(sec);
+});
+return true;
+}
+function isPopupOpen() {
+return Boolean(popupBackdrop && !popupBackdrop.hidden);
+}
+function closeEventPopup(rememberDismiss, skipRestoreFocus) {
+if (!popupBackdrop || popupBackdrop.hidden) return;
+if (rememberDismiss) markDismissedThisSession();
+popupBackdrop.hidden = true;
+document.body.style.overflow = prevBodyOverflow;
+document.documentElement.style.overflow = prevHtmlOverflow;
+if (!skipRestoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === "function" && lastFocusedEl.isConnected) {
+try {
+lastFocusedEl.focus({ preventScroll: true });
+} catch (e) {
+lastFocusedEl.focus();
+}
+}
+}
+function openEventPopup() {
+if (!evt || !isEventLive(evt) || wasDismissedThisSession() || isPopupOpen() || !popupBackdrop) return;
+if (activeBoxPage) return;
+lastFocusedEl = document.activeElement;
+prevBodyOverflow = document.body.style.overflow;
+prevHtmlOverflow = document.documentElement.style.overflow;
+document.body.style.overflow = "hidden";
+document.documentElement.style.overflow = "hidden";
+updateCountdownDisplay();
+popupBackdrop.hidden = false;
+setTimeout(function () {
+var target = popupCloseBtn || popupDialog;
+if (target && typeof target.focus === "function") {
+try {
+target.focus({ preventScroll: true });
+} catch (e) {
+target.focus();
+}
+}
+}, 20);
+}
+function syncEventState() {
+var live = isEventLive(evt);
+navLinks.forEach(function (el) { el.hidden = !live; });
+chipEls.forEach(function (el) {
+el.hidden = !live;
+if (!live && el.getAttribute("aria-pressed") === "true") {
+el.setAttribute("aria-pressed", "false");
+}
+});
+boxCardEls.forEach(function (el) {
+el.hidden = !live;
+if (!live) {
+var input = el.querySelector('input[type="radio"]');
+if (input && input.checked) {
+var classicRadio = document.querySelector('input[name="box"][value="Classic"]');
+if (classicRadio) classicRadio.checked = true;
+}
+}
+});
+if (radioCardsEl) radioCardsEl.classList.toggle("has-event-card", live);
+occasionOptEls.forEach(function (opt) {
+opt.hidden = !live;
+opt.disabled = !live;
+if (!live && occasionSelect && occasionSelect.value === opt.value) {
+occasionSelect.value = "";
+}
+});
+if (sectionEl) {
+if (!evt || !evt.active) {
+sectionEl.hidden = true;
+} else {
+sectionEl.hidden = false;
+if (liveShell) liveShell.hidden = !live;
+if (closedNote) closedNote.hidden = live;
+}
+}
+if (!live) {
+closeEventPopup(false, false);
+if (countdownTimer) {
+clearInterval(countdownTimer);
+countdownTimer = null;
+}
+updateProgress();
+return false;
+}
+return updateCountdownDisplay();
+}
+populateFromConfig();
+if (popupCloseBtn) popupCloseBtn.addEventListener("click", function () { closeEventPopup(true, false); });
+if (popupLaterBtn) popupLaterBtn.addEventListener("click", function () { closeEventPopup(true, false); });
+if (popupBackdrop) {
+popupBackdrop.addEventListener("click", function (e) {
+if (e.target === popupBackdrop) closeEventPopup(true, false);
+});
+}
+document.addEventListener("keydown", function (e) {
+if (!isPopupOpen()) return;
+if (e.key === "Escape") {
+e.preventDefault();
+closeEventPopup(true, false);
+return;
+}
+if (e.key === "Tab" && popupDialog) {
+var focusable = Array.prototype.slice.call(
+popupDialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+).filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+if (!focusable.length) return;
+var first = focusable[0];
+var last = focusable[focusable.length - 1];
+if (e.shiftKey && (document.activeElement === first || document.activeElement === popupDialog)) {
+e.preventDefault();
+last.focus();
+} else if (!e.shiftKey && document.activeElement === last) {
+e.preventDefault();
+first.focus();
+}
+}
+});
+if (popupCtaBtn) {
+popupCtaBtn.addEventListener("click", function () {
+closeEventPopup(true, true);
+applyEventPreselection(evt, false);
+var targetSection = document.getElementById((evt.section || "#christmas").replace(/^#/, ""));
+if (targetSection) {
+try {
+targetSection.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+} catch (err) {
+targetSection.scrollIntoView();
+}
+setTimeout(function () {
+if (sectionCtaBtn && typeof sectionCtaBtn.focus === "function") {
+try {
+sectionCtaBtn.focus({ preventScroll: true });
+} catch (e) {
+sectionCtaBtn.focus();
+}
+}
+}, prefersReducedMotion() ? 0 : 420);
+}
+});
+}
+if (sectionCtaBtn) {
+sectionCtaBtn.addEventListener("click", function () {
+applyEventPreselection(evt, true);
+});
+}
+var stillLive = syncEventState();
+if (stillLive) {
+countdownTimer = window.setInterval(function () {
+if (!updateCountdownDisplay()) {
+syncEventState();
+}
+}, 1000);
+var schedulePopup = function (delayMs) {
+window.setTimeout(function () {
+if (!isEventLive(evt) || wasDismissedThisSession()) return;
+if (document.querySelector("[data-intro-phase]")) return;
+openEventPopup();
+}, delayMs);
+};
+if (document.querySelector("[data-intro-phase]")) {
+window.addEventListener("memoriva:intro-done", function () {
+schedulePopup(900);
+}, { once: true });
+} else {
+schedulePopup(1000);
+}
+}
+}
+initEvents();
 resolveHashRoute();
 })();
 </script>

@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+[data-testid="paper-surface"] input {
+  color-scheme: light;
+  background-color: rgba(255, 252, 248, 0.94);
+  color: #2a1218;
+}
+
+[data-testid="paper-surface"] input:-webkit-autofill,
+[data-testid="paper-surface"] input:-webkit-autofill:hover,
+[data-testid="paper-surface"] input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fffcf8 inset;
+  -webkit-text-fill-color: #2a1218;
+  caret-color: #2a1218;
+  transition: background-color 5000s ease-in-out 0s;
+}

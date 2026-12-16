@@ -122,6 +122,39 @@ export function isIntroCompletedWithProfile(
   return introDoneFlag === '1' && hasValidProfile;
 }
 
+export function mapSupabaseAuthError(
+  rawMessage: string,
+  status: number | undefined,
+  mode: AuthCardMode
+): string {
+  const msg = (rawMessage || '').toLowerCase();
+
+  if (status === 429 || msg.includes('rate limit')) {
+    return mode === 'signup'
+      ? 'Too many sign-up emails were sent recently. Please wait a few minutes or switch to Sign in if you already have an account.'
+      : 'Too many sign-in attempts right now. Please wait a moment and try again.';
+  }
+
+  if (msg.includes('email not confirmed') || msg.includes('not confirmed')) {
+    return 'Please open the confirmation link sent to your email before signing in.';
+  }
+
+  if (mode === 'signup') {
+    if (msg.includes('already registered') || msg.includes('already exists')) {
+      return 'An account with this email already exists. Please switch to Sign in or check your password.';
+    }
+    if (msg.includes('password')) {
+      return 'Please choose a password with at least 6 characters.';
+    }
+    if (msg.includes('invalid') && msg.includes('email')) {
+      return 'Please enter a valid email address.';
+    }
+    return rawMessage || 'Could not complete sign-up right now. Please try again.';
+  }
+
+  return 'Incorrect email or password. Please try again.';
+}
+
 export function nextCountdownValue(current: number): { next: number; finished: boolean } {
   if (current <= 0) return { next: 0, finished: true };
   const next = current - 1;

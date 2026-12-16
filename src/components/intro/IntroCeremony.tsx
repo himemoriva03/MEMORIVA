@@ -173,6 +173,7 @@ export const IntroCeremony: React.FC<IntroCeremonyProps> = ({ onProfileCreated }
 
     const finishTimer = window.setTimeout(() => {
       setPhase('done');
+      window.dispatchEvent(new CustomEvent('memoriva:intro-done'));
     }, 2400);
 
     return () => window.clearTimeout(finishTimer);

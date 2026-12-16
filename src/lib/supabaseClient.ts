@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
-import { USER_SCHEMA_LIMITS } from '../introRules';
+import { USER_SCHEMA_LIMITS, mapSupabaseAuthError } from '../introRules';
 
 declare const __MEMORIVA_SUPABASE_URL__: string;
 declare const __MEMORIVA_SUPABASE_ANON_KEY__: string;
@@ -100,8 +100,11 @@ export async function signUpVisitor(
 
     if (error) {
       const msg = (error.message || '').toLowerCase();
+      const isExistingUser =
+        msg.includes('already registered') || msg.includes('already exists');
+      const isRateLimited = error.status === 429 || msg.includes('rate limit');
 
-      if (msg.includes('already registered') || msg.includes('already exists')) {
+      if (isExistingUser || isRateLimited) {
         const signInRes = await supabase.auth.signInWithPassword({
           email: safeEmail,
           password,
@@ -116,33 +119,6 @@ export async function signUpVisitor(
             email: safeEmail,
           };
         }
-        return {
-          ok: false,
-          mode: 'supabase',
-          name: safeName,
-          email: safeEmail,
-          errorMessage: 'An account with this email already exists. Please check your password.',
-        };
-      }
-
-      if (msg.includes('password')) {
-        return {
-          ok: false,
-          mode: 'supabase',
-          name: safeName,
-          email: safeEmail,
-          errorMessage: 'Please choose a password with at least 6 characters.',
-        };
-      }
-
-      if (msg.includes('invalid') && msg.includes('email')) {
-        return {
-          ok: false,
-          mode: 'supabase',
-          name: safeName,
-          email: safeEmail,
-          errorMessage: 'Please enter a valid email address.',
-        };
       }
 
       return {
@@ -150,7 +126,7 @@ export async function signUpVisitor(
         mode: 'supabase',
         name: safeName,
         email: safeEmail,
-        errorMessage: error.message || 'Could not complete sign-up right now. Please try again.',
+        errorMessage: mapSupabaseAuthError(error.message || '', error.status, 'signup'),
       };
     }
 
@@ -255,7 +231,7 @@ export async function signInVisitor(
         mode: 'supabase',
         name: fallbackName,
         email: safeEmail,
-        errorMessage: 'Incorrect email or password. Please try again.',
+        errorMessage: mapSupabaseAuthError(error?.message || '', error?.status, 'signin'),
       };
     }
 

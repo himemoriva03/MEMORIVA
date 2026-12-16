@@ -325,6 +325,7 @@ export const GiftBoxAuthStage: React.FC<GiftBoxAuthStageProps> = ({
             data-testid="paper-surface"
             className="relative z-20 overflow-hidden rounded-[6px] border border-[#d6c2ae] px-5 py-6 sm:px-7 sm:py-7"
             style={{
+              colorScheme: 'light',
               backgroundColor: '#f8f0e6',
               backgroundImage: `linear-gradient(155deg, rgba(255, 252, 247, 0.72), rgba(246, 236, 224, 0.76)), url("${PAPER_GRAIN_TEXTURE}")`,
               backgroundSize: '100% 100%, 240px 240px',

@@ -5,6 +5,7 @@ import {
   createBurstGifts,
   generateLoveBubbles,
   isIntroCompletedWithProfile,
+  mapSupabaseAuthError,
   nextCountdownValue,
   shouldRunIntroCeremony,
   validateSignInForm,
@@ -70,6 +71,21 @@ test('isIntroCompletedWithProfile requires both done flag and a valid stored pro
   assert.equal(isIntroCompletedWithProfile('1', false), false);
   assert.equal(isIntroCompletedWithProfile(null, true), false);
   assert.equal(isIntroCompletedWithProfile('1', true), true);
+});
+
+test('mapSupabaseAuthError formats rate limit and unconfirmed email clearly', () => {
+  assert.match(
+    mapSupabaseAuthError('email rate limit exceeded', 429, 'signup'),
+    /Too many sign-up emails/i
+  );
+  assert.match(
+    mapSupabaseAuthError('Email not confirmed', 400, 'signin'),
+    /confirmation link/i
+  );
+  assert.match(
+    mapSupabaseAuthError('Invalid login credentials', 400, 'signin'),
+    /Incorrect email or password/i
+  );
 });
 
 test('nextCountdownValue counts down cleanly from 5 to 0', () => {

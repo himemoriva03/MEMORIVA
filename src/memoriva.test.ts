@@ -189,7 +189,16 @@ test('Dedicated personalised box pages exist for Classic, Premium, and Luxury', 
 test('Christmas Edition event config, compressed assets, placement, accessibility, and copy rules hold', () => {
   assert.ok(html.includes('const EVENTS = [{'), 'EVENTS config array must exist at top of main script');
   assert.ok(html.includes('popupEndsAt: "2026-12-23T00:00:00+05:30"'), 'Exact IST deadline timestamp must exist');
+  assert.ok(html.includes('originalPrice: 1999'), 'EVENTS config must define originalPrice: 1999');
+  assert.ok(html.includes('offerPrice: 1399'), 'EVENTS config must define offerPrice: 1399');
+  assert.ok(html.includes('offerBadge: "Limited-time offer"'), 'EVENTS config must define offerBadge');
   assert.ok(html.includes('whatsappBoxLine: "Christmas Edition (Pre-booking)"'), 'Order builder must format Christmas Edition line');
+  assert.equal(html.includes('[PRICE:'), false, 'Price placeholder should be replaced by real event pricing');
+
+  // Verify no hard-coded event prices outside EVENTS config
+  const htmlWithoutEvents = html.replace(/const EVENTS = \[\{[\s\S]*?\}\];/, '');
+  assert.equal(htmlWithoutEvents.includes('1999'), false, '1999 must only come from EVENTS.originalPrice');
+  assert.equal(htmlWithoutEvents.includes('1399'), false, '1399 must only come from EVENTS.offerPrice');
 
   // Verify section order: hero -> occasions -> christmas -> helper
   const heroIdx = html.indexOf('id="top"');
@@ -201,6 +210,7 @@ test('Christmas Edition event config, compressed assets, placement, accessibilit
 
   // Verify accessible dialog & non-spammy countdown
   assert.ok(html.includes('id="event-popup-dialog"'));
+  assert.ok(html.includes('id="event-popup-price"'));
   assert.ok(html.includes('aria-labelledby="event-popup-title"'));
   assert.ok(html.includes('aria-live="off" data-countdown-target="popup"'));
   assert.ok(html.includes('Closes 23 December 12 AM IST'));

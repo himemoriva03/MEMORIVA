@@ -288,9 +288,11 @@ section { padding-block: var(--space-7); scroll-margin-top: 76px; }
 .radio-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .radio-card:has(input:checked) { border-color: var(--wine); background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--wine); }
 .radio-card:has(input:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px; }
-.radio-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.radio-card-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
 .radio-card-name { font-weight: 500; color: var(--ink); }
 .radio-card-price { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--wine); }
+.radio-card-price-offer { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.radio-price-old { font-family: var(--font-body); font-size: 0.9rem; font-weight: 400; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; opacity: 0.88; font-variant-numeric: tabular-nums; }
 .radio-card-sub { font-size: 14px; color: var(--muted); }
 .fields-row { display: grid; grid-template-columns: 1fr; gap: var(--space-2); }
 @media (min-width: 640px) { .fields-row--2 { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
@@ -444,8 +446,17 @@ to { opacity: 1; transform: translateY(0); } }
 .event-list-title { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 .event-confirm-note { margin-top: var(--space-2); font-size: 14.5px; color: var(--muted); }
 .event-offer-card { background-color: var(--bg); border: 1px solid var(--gold-line); border-radius: var(--radius-card); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
-.event-price-label { font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.event-price-value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.2; color: var(--wine); margin-top: 2px; }
+.event-price-label { font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.event-price-value { margin-top: 2px; }
+.event-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.event-price-old { font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; opacity: 0.88; font-variant-numeric: tabular-nums; }
+.event-price-now { font-family: var(--font-display); font-size: clamp(1.95rem, 4.5vw, 2.35rem); font-weight: 600; line-height: 1.05; color: var(--wine); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.event-offer-badge { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid var(--gold-line); border-radius: 3px; background-color: var(--gold-soft); color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; white-space: nowrap; align-self: center; }
+.event-price-save { margin-top: 4px; font-size: 13.5px; font-weight: 500; color: var(--gold); letter-spacing: 0.02em; }
+.event-modal-price-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 9px 12px; margin-bottom: 10px; border: 1px solid var(--gold-line); border-radius: var(--radius-card); background-color: var(--bg); }
+.event-modal-price-box .event-price-now { font-size: 1.75rem; }
+.event-modal-price-box .event-price-save { margin-top: 0; }
+@media (min-width: 640px) { .event-modal-price-box { padding: 10px 14px; margin-bottom: 12px; } .event-modal-price-box .event-price-now { font-size: 2.05rem; } }
 .event-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .event-tag { font-size: 13px; padding: 4px 10px; border: 1px solid var(--gold-line); border-radius: 3px; color: var(--ink); background-color: var(--surface); }
 .event-trust-line { font-size: 14px; line-height: 1.55; color: var(--muted); }
@@ -462,7 +473,7 @@ to { opacity: 1; transform: translateY(0); } }
 .event-modal-title { font-size: clamp(1.45rem, 5vw, 2.2rem); margin-top: 4px; }
 .event-modal-desc { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 @media (min-width: 640px) { .event-modal-desc { margin-top: 8px; font-size: 15.5px; line-height: 1.55; } }
-.event-modal-images { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 12px; align-items: stretch; }
+.event-modal-images { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 10px 12px; align-items: stretch; }
 @media (min-width: 640px) { .event-modal-images { gap: 12px; margin-block: var(--space-2); } }
 .event-modal-images .event-photo-frame img { aspect-ratio: 16 / 10; }
 @media (min-width: 640px) { .event-modal-images .event-photo-frame img { aspect-ratio: 2 / 1; } }
@@ -738,9 +749,9 @@ to { opacity: 1; transform: scale(1) translateY(0); } }
             </div>
 
             <aside class="event-offer-card">
-              <div>
+              <div data-event-offer-block="christmas-2026">
                 <p class="event-price-label">Edition price</p>
-                <p class="event-price-value" id="event-section-price">Price confirmed on WhatsApp</p>
+                <div class="event-price-value" id="event-section-price"></div>
               </div>
               <div class="event-tags" id="event-section-tags" hidden></div>
               <button type="button" class="btn btn--primary btn--full" id="event-section-cta">Pre-book my Christmas box</button>
@@ -1334,7 +1345,7 @@ to { opacity: 1; transform: scale(1) translateY(0); } }
                 <input type="radio" name="box" value="Christmas Edition" />
                 <span class="radio-card-top">
                   <span class="radio-card-name">Christmas Edition</span>
-                  <span class="radio-card-price price-figure" id="order-event-price">Pre-booking</span>
+                  <span class="radio-card-price radio-card-price-offer price-figure" id="order-event-price">Pre-booking</span>
                 </span>
                 <span class="radio-card-sub">Red &amp; gold · Limited edition</span>
               </label>
@@ -1782,6 +1793,8 @@ to { opacity: 1; transform: scale(1) translateY(0); } }
         <p class="event-modal-desc" id="event-popup-desc">A limited Christmas box made around your story: a gift for your love, packed with surprises, and a message that speaks for you. Pre-book now and we’ll confirm every detail on WhatsApp before anything is made.</p>
       </div>
 
+      <div class="event-modal-price-box" id="event-popup-price" data-event-offer-block="christmas-2026"></div>
+
       <div class="event-modal-images" id="event-popup-images">
         <figure class="event-photo-frame">
           <img
@@ -1848,7 +1861,9 @@ const EVENTS = [{
     "Inside the open MEMORIVA Christmas Edition box with mug, Santa plush, fairy-light bottle, rose bouquet, photo prints, diary, pen, card, keychain, chocolate and thank-you card"
   ],
   imageDimensions: [{ width: 1280, height: 521 }, { width: 1280, height: 653 }],
-  price: "[PRICE: owner to confirm]",
+  originalPrice: 1999,
+  offerPrice: 1399,
+  offerBadge: "Limited-time offer",
   section: "#christmas",
   ctaLabel: "Pre-book my Christmas box",
   closedNote: "Christmas Edition pre-booking has closed. Message us on WhatsApp for any last questions.",
@@ -2032,24 +2047,122 @@ return isNaN(parsed) ? 0 : parsed;
 function isEventLive(evt) {
 return Boolean(evt && evt.active && Date.now() < getEventDeadlineMs(evt));
 }
-function getEventDisplayPrice(evt) {
-if (!evt || !evt.price || evt.price.indexOf("[PRICE") === 0) return "Price confirmed on WhatsApp";
-return evt.price;
+function formatRupee(amount) {
+var n = Number(amount);
+if (!isFinite(n) || n <= 0) return "";
+return "\u20B9" + Math.round(n);
 }
-function getEventCardPrice(evt) {
-if (!evt || !evt.price || evt.price.indexOf("[PRICE") === 0) return "Pre-booking";
-return evt.price;
+function getEventPricing(evt) {
+if (!evt) return null;
+var orig = Number(evt.originalPrice);
+var offer = Number(evt.offerPrice);
+if (isFinite(offer) && offer > 0 && isFinite(orig) && orig > offer) {
+return {
+originalText: formatRupee(orig),
+offerText: formatRupee(offer),
+savingsText: "Save " + formatRupee(orig - offer),
+badgeText: evt.offerBadge || "Limited-time offer",
+srText: "Original price " + formatRupee(orig) + ", now " + formatRupee(offer),
+whatsappPriceLine: formatRupee(offer) + " (" + (evt.occasionLabel || evt.name) + " offer, was " + formatRupee(orig) + ")"
+};
+}
+if (isFinite(offer) && offer > 0) {
+return {
+originalText: "",
+offerText: formatRupee(offer),
+savingsText: "",
+badgeText: evt.offerBadge || "Limited-time offer",
+srText: formatRupee(offer),
+whatsappPriceLine: formatRupee(offer)
+};
+}
+return null;
+}
+function renderEventOfferBlock(container, evt) {
+if (!container) return;
+var p = getEventPricing(evt);
+container.innerHTML = "";
+if (!p) {
+container.textContent = "Price confirmed on WhatsApp";
+return;
+}
+if (p.srText) {
+var sr = document.createElement("span");
+sr.className = "sr-only";
+sr.textContent = p.srText;
+container.appendChild(sr);
+}
+var row = document.createElement("div");
+row.className = "event-price-row";
+if (p.originalText) {
+var delEl = document.createElement("del");
+delEl.className = "event-price-old";
+delEl.setAttribute("aria-hidden", "true");
+delEl.textContent = p.originalText;
+row.appendChild(delEl);
+}
+var nowEl = document.createElement("strong");
+nowEl.className = "event-price-now price-figure";
+nowEl.setAttribute("aria-hidden", "true");
+nowEl.textContent = p.offerText;
+row.appendChild(nowEl);
+if (p.badgeText) {
+var badgeEl = document.createElement("span");
+badgeEl.className = "event-offer-badge";
+badgeEl.textContent = p.badgeText;
+row.appendChild(badgeEl);
+}
+container.appendChild(row);
+if (p.savingsText) {
+var saveEl = document.createElement("p");
+saveEl.className = "event-price-save";
+saveEl.textContent = p.savingsText;
+container.appendChild(saveEl);
+}
+}
+function renderEventCompactPrice(container, evt, oldClassName) {
+if (!container) return;
+var p = getEventPricing(evt);
+container.innerHTML = "";
+if (!p) {
+container.textContent = "Pre-booking";
+return;
+}
+if (p.srText) {
+var sr = document.createElement("span");
+sr.className = "sr-only";
+sr.textContent = p.srText;
+container.appendChild(sr);
+}
+if (p.originalText) {
+var delEl = document.createElement("del");
+delEl.className = oldClassName || "radio-price-old";
+delEl.setAttribute("aria-hidden", "true");
+delEl.textContent = p.originalText;
+container.appendChild(delEl);
+container.appendChild(document.createTextNode(" "));
+}
+var nowEl = document.createElement("span");
+nowEl.className = "price-figure";
+nowEl.setAttribute("aria-hidden", "true");
+nowEl.textContent = p.offerText;
+container.appendChild(nowEl);
 }
 function getBoxInfo(boxName) {
 if (BOXES[boxName]) return BOXES[boxName];
 for (var i = 0; i < EVENTS.length; i++) {
 var evt = EVENTS[i];
 if (isEventLive(evt) && evt.name === boxName) {
+var p = getEventPricing(evt);
 return {
 name: evt.name,
-price: getEventDisplayPrice(evt),
+price: p ? p.offerText : "Price confirmed on WhatsApp",
+originalPriceText: p ? p.originalText : "",
+srPriceText: p ? p.srText : "",
+whatsappPriceLine: p ? p.whatsappPriceLine : "",
 whatsappBoxLine: evt.whatsappBoxLine || (evt.name + " (Pre-booking)"),
-occasionLabel: evt.occasionLabel || ""
+occasionLabel: evt.occasionLabel || "",
+eventRef: evt
 };
 }
 }
@@ -2370,9 +2483,14 @@ var boxInfo = getBoxInfo(data.box) || BOXES.Classic;
 var boxLine = boxInfo.whatsappBoxLine ? boxInfo.whatsappBoxLine : boxInfo.name + " (" + boxInfo.price + ")";
 var dateText = data.date || "Flexible";
 var storyText = data.story || "I'll share the details soon";
-return [
+var lines = [
 "Hello MEMORIVA, I'd like to order a personalised gift.",
-"Box: " + boxLine,
+"Box: " + boxLine
+];
+if (boxInfo.whatsappPriceLine) {
+lines.push("Price: " + boxInfo.whatsappPriceLine);
+}
+lines.push(
 "Occasion: " + data.occasion,
 "Needed by: " + dateText,
 "Name: " + data.name,
@@ -2380,7 +2498,8 @@ return [
 "City: " + data.city,
 "My story: " + storyText,
 "I'll send my photos here next."
-].join("\n");
+);
+return lines.join("\n");
 }
 var dateHint = document.getElementById("hint-date");
 function getTodayIso() {
@@ -2483,7 +2602,13 @@ var boxInfo = getBoxInfo(data.box) || BOXES.Classic;
 var message = buildOrderMessage(data);
 lastGeneratedMessage = message;
 if (sumBox) sumBox.textContent = boxInfo.name;
-if (sumPrice) sumPrice.textContent = boxInfo.price;
+if (sumPrice) {
+if (boxInfo.eventRef) {
+renderEventCompactPrice(sumPrice, boxInfo.eventRef, "radio-price-old");
+} else {
+sumPrice.textContent = boxInfo.price;
+}
+}
 if (sumOccasion) sumOccasion.textContent = data.occasion;
 if (sumDate) sumDate.textContent = data.date || "Flexible";
 if (messagePreview) messagePreview.textContent = message;
@@ -3072,6 +3197,7 @@ var navLinks = document.querySelectorAll("[data-event-nav]");
 var chipEls = document.querySelectorAll("[data-event-chip]");
 var boxCardEls = document.querySelectorAll("[data-event-box]");
 var occasionOptEls = document.querySelectorAll("[data-event-occasion]");
+var offerBlocks = document.querySelectorAll("[data-event-offer-block]");
 var countdownGrids = document.querySelectorAll("[data-countdown-target]");
 var countdownTimer = null;
 var prevBodyOverflow = "";
@@ -3108,8 +3234,9 @@ setTxt("event-section-badge", evt.badge);
 setTxt("christmas-heading", evt.sectionHeading);
 setTxt("event-section-sub", evt.sectionSub);
 setTxt("event-section-cta", evt.ctaLabel);
-setTxt("event-section-price", getEventDisplayPrice(evt));
-setTxt("order-event-price", getEventCardPrice(evt));
+renderEventOfferBlock(document.getElementById("event-popup-price"), evt);
+renderEventOfferBlock(document.getElementById("event-section-price"), evt);
+renderEventCompactPrice(document.getElementById("order-event-price"), evt, "radio-price-old");
 setTxt("event-closed-copy", evt.closedNote);
 if (popupCloseBtn) popupCloseBtn.setAttribute("aria-label", "Close " + evt.name + " popup");
 if (closedWa) closedWa.href = buildWaUrl("Hello MEMORIVA, I\u2019d like to ask about the " + evt.name + ".");
@@ -3242,6 +3369,7 @@ if (!live && occasionSelect && occasionSelect.value === opt.value) {
 occasionSelect.value = "";
 }
 });
+offerBlocks.forEach(function (el) { el.hidden = !live; });
 if (sectionEl) {
 if (!evt || !evt.active) {
 sectionEl.hidden = true;
@@ -3253,6 +3381,9 @@ if (closedNote) closedNote.hidden = live;
 }
 if (!live) {
 closeEventPopup(false, false);
+if (orderSummary && !orderSummary.hidden && sumBox && evt && sumBox.textContent === evt.name) {
+orderSummary.hidden = true;
+}
 if (countdownTimer) {
 clearInterval(countdownTimer);
 countdownTimer = null;
